@@ -25,6 +25,7 @@ import java.io.OutputStream;
 public class MainActivity extends Activity {
 
     private static final int BG = 0xFFF7F7F8;
+    private static final int STATUSBAR = 0xFFFFFFFF;
     private static final String HOME_URL =
         "file:///android_asset/index.html";
     private static final int FILE_CHOOSER_REQUEST = 1001;
@@ -139,7 +140,7 @@ public class MainActivity extends Activity {
 
     private void applyChrome() {
         getWindow().setBackgroundDrawable(new ColorDrawable(BG));
-        getWindow().setStatusBarColor(BG);
+        getWindow().setStatusBarColor(STATUSBAR);
         getWindow().setNavigationBarColor(BG);
 
         int flags = 0;
