@@ -41,18 +41,20 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 - It contains no statistics, push, crash-reporting or advertising SDK.
 - The sponsor page includes external links to third-party services (PayPal, Ko-fi); those pages are governed by their own privacy policies.
 
-## What's new (current version 2.95 / versionCode 295)
+## What's new (current version 2.97 / versionCode 297)
 
-- Reordering now uses an explicit "Reorder" entry at the bottom-right of each category list: enter sort mode, move items up/down with the arrow buttons, tap Done to save or Cancel to discard.
-- The editor top bar's back and save buttons align to the body's 18px side padding.
+- Reordering uses an explicit "Reorder" entry at the bottom-right of each category list: enter sort mode, move items up/down with the arrow buttons, tap Done to save or Cancel to discard.
+- Pinned (primary) and completed items are locked out of reordering; other items cannot cross them, and completed items hide their number badge in sort mode.
+- The Reorder entry has a border, and its spacing moves below the button.
+- The editor back arrow tip aligns with the left edge of the body text.
 
 ## Store links
 
 | Field | Value |
 | --- | --- |
 | Privacy policy URL | https://jvxuan.github.io/ewp/privacy-en.html |
-| Source / release page | https://github.com/jvxuan/ewp/releases/tag/v2.95 |
-| APK to upload | `../../PEW-release-v2.95.apk` (versionCode 295, release-signed, CN=PEW) |
+| Source / release page | https://github.com/jvxuan/ewp/releases/tag/v2.97 |
+| APK to upload | `../../PEW-release-v2.97.apk` (versionCode 297, release-signed, CN=PEW) |
 
 ## Permissions declaration (for the console)
 

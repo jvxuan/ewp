@@ -1,7 +1,7 @@
-# APKPure 上架提交单 · PEW v2.95
+# APKPure 上架提交单 · PEW v2.97
 
 > 你负责在 APKPure 控制台点上传与提交，这份单子把每个字段该填什么、传哪个文件、审核注意点全部列好，照着抄即可。
-> 生成时间：2026-12-01 ｜ 版本：2.95（versionCode 295）
+> 生成时间：2026-12-01 ｜ 版本：2.97（versionCode 297）
 
 ## 0. 先确认两件事
 
@@ -12,17 +12,17 @@
 
 | 项 | 值 |
 | --- | --- |
-| 文件 | `PEW-release-v2.95.apk`（项目根目录） |
+| 文件 | `PEW-release-v2.97.apk`（项目根目录） |
 | 大小 | 107,442 字节 |
-| SHA-256 | `000e5dacb68af83caa92b909043004f22fb03c2dde6ec4822a68d9b2f2b36d4b` |
-| versionCode | 295 |
-| versionName | 2.95 |
+| SHA-256 | `852a5c35627295c8abd8e95c12248ea0d05ff2c156a31747795477fa85d0eb54` |
+| versionCode | 297 |
+| versionName | 2.97 |
 | 包名 | `com.yizhizuo.app` |
 | 签名 | release，CN=PEW，v1+v2 方案 |
 | 证书 SHA-256 | `cf36628edbb7dd7c22d21b24a7a07520aa7e63793fa0e9d78d081d3a7704e74e` |
 | minSdk / targetSdk | 21（Android 5.0）/ 34 |
 | 权限 | 仅 `android.permission.INTERNET` |
-| Release 链接 | https://github.com/jvxuan/ewp/releases/tag/v2.95 |
+| Release 链接 | https://github.com/jvxuan/ewp/releases/tag/v2.97 |
 
 APKPure 拒绝 debug 签名包；这一版是 release 签名，且证书与 v2.71/v2.72/v2.73 完全一致，后续升级不会出现签名冲突。
 
@@ -52,9 +52,11 @@ Lightweight to-do and notes helper for daily tasks, work follow-ups and personal
 
 PEW is a lightweight to-do and notes tool for personal organization. It keeps three separate sections so you can sort everyday items, work follow-ups and personal payments without mixing them up.
 
-**What's new（2.95）**
-- Reordering now uses an explicit "Reorder" entry at the bottom-right of each category list: enter sort mode, move items up/down with the arrow buttons, tap Done to save or Cancel to discard.
-- The editor top bar's back and save buttons align to the body's 18px side padding.
+**What's new（2.97）**
+- Reordering uses an explicit "Reorder" entry at the bottom-right of each category list: enter sort mode, move items up/down with the arrow buttons, tap Done to save or Cancel to discard.
+- Pinned (primary) and completed items are locked out of reordering; other items cannot cross them, and completed items hide their number badge in sort mode.
+- The Reorder entry has a border, and its spacing moves below the button.
+- The editor back arrow tip aligns with the left edge of the body text.
 
 ## 4. 图像素材
 
