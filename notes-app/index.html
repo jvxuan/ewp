@@ -878,7 +878,7 @@ function bindCard(box,n,onClick,persistFn,idx,overview,cat,table,rows){
   const left=overview||hideIdx
     ? ""
     : `<span class="nc-index">${idx+1}</span>`;
-  const check=(overview||(sorting&&!n.pinned))?"":`<input type="checkbox" ${n.done?"checked":""}/>`;
+  const check=(overview||(sorting&&!n.pinned&&!n.done))?"":`<input type="checkbox" ${n.done?"checked":""}/>`;
   let right="";
   if(!overview&&sorting&&!locked){
     const blocked=r=>r&&(r.pinned||r.done);
@@ -1110,7 +1110,7 @@ function renderHomeList(){
       const downOff=idx===rows.length-1||blocked(rows[idx+1]);
       right=moveCtl(t.id,idx,rows.length,upOff,downOff);
     }
-    const check=(overview||(sorting&&!t.pinned))?"":`<input type="checkbox" ${t.done?"checked":""}/>`;
+    const check=(overview||(sorting&&!t.pinned&&!t.done))?"":`<input type="checkbox" ${t.done?"checked":""}/>`;
     if(overview){
       row.innerHTML=`
         <div class="tr-body"><div class="tr-cat">${esc(catLabel(cat))}:</div><div class="tr-text">${esc(t.text)}</div>${t.note?`<div class="tr-note">${esc(t.note)}</div>`:""}</div>`;
