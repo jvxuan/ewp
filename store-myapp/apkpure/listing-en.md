@@ -41,19 +41,19 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 - It contains no statistics, push, crash-reporting or advertising SDK.
 - The sponsor page includes external links to third-party services (PayPal, Ko-fi); those pages are governed by their own privacy policies.
 
-## What's new (current version 2.99 / versionCode 299)
+## What's new (current version 3.00 / versionCode 300)
 
-- Completed items hide their number badge at all times (the record block stays in place); they stay locked out of reordering.
+- Fixed sort priority: a pinned (primary) item always stays at the top, ahead of manual order; pinned and completed items are locked out of reordering.
+- Completed items hide their number badge at all times (the record block stays in place).
 - The "Reorder" entry button uses a light-gray background with tighter padding.
-- Pinned (primary) items also hide their number in sort mode and never show move arrows.
 
 ## Store links
 
 | Field | Value |
 | --- | --- |
 | Privacy policy URL | https://jvxuan.github.io/ewp/privacy-en.html |
-| Source / release page | https://github.com/jvxuan/ewp/releases/tag/v2.99 |
-| APK to upload | `../../PEW-release-v2.99.apk` (versionCode 299, release-signed, CN=PEW) |
+| Source / release page | https://github.com/jvxuan/ewp/releases/tag/v3.00 |
+| APK to upload | `../../PEW-release-v3.00.apk` (versionCode 300, release-signed, CN=PEW) |
 
 ## Permissions declaration (for the console)
 

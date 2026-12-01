@@ -1,7 +1,7 @@
-# APKPure 上架提交单 · PEW v2.99
+# APKPure 上架提交单 · PEW v3.00
 
 > 你负责在 APKPure 控制台点上传与提交，这份单子把每个字段该填什么、传哪个文件、审核注意点全部列好，照着抄即可。
-> 生成时间：2026-12-01 ｜ 版本：2.99（versionCode 299）
+> 生成时间：2026-12-01 ｜ 版本：3.00（versionCode 300）
 
 ## 0. 先确认两件事
 
@@ -12,17 +12,17 @@
 
 | 项 | 值 |
 | --- | --- |
-| 文件 | `PEW-release-v2.99.apk`（项目根目录） |
+| 文件 | `PEW-release-v3.00.apk`（项目根目录） |
 | 大小 | 107,442 字节 |
-| SHA-256 | `87970707ae96f0f79695575f79c2b5c51862231f415ac9180226308bbb5c5d99` |
-| versionCode | 299 |
-| versionName | 2.99 |
+| SHA-256 | `efda5805d4c81da5914fb33a86fe6b3fabd950da9933565a2f44aa6e18effffb` |
+| versionCode | 300 |
+| versionName | 3.00 |
 | 包名 | `com.yizhizuo.app` |
 | 签名 | release，CN=PEW，v1+v2 方案 |
 | 证书 SHA-256 | `cf36628edbb7dd7c22d21b24a7a07520aa7e63793fa0e9d78d081d3a7704e74e` |
 | minSdk / targetSdk | 21（Android 5.0）/ 34 |
 | 权限 | 仅 `android.permission.INTERNET` |
-| Release 链接 | https://github.com/jvxuan/ewp/releases/tag/v2.99 |
+| Release 链接 | https://github.com/jvxuan/ewp/releases/tag/v3.00 |
 
 APKPure 拒绝 debug 签名包；这一版是 release 签名，且证书与 v2.71/v2.72/v2.73 完全一致，后续升级不会出现签名冲突。
 
@@ -52,10 +52,10 @@ Lightweight to-do and notes helper for daily tasks, work follow-ups and personal
 
 PEW is a lightweight to-do and notes tool for personal organization. It keeps three separate sections so you can sort everyday items, work follow-ups and personal payments without mixing them up.
 
-**What's new（2.99）**
-- Completed items hide their number badge at all times (the record block stays in place); they stay locked out of reordering.
+**What's new（3.00）**
+- Fixed sort priority: a pinned (primary) item always stays at the top, ahead of manual order; pinned and completed items are locked out of reordering.
+- Completed items hide their number badge at all times (the record block stays in place).
 - The "Reorder" entry button uses a light-gray background with tighter padding.
-- Pinned (primary) items also hide their number in sort mode and never show move arrows.
 
 ## 4. 图像素材
 
