@@ -1,7 +1,7 @@
-# APKPure 上架提交单 · PEW v3.06
+# APKPure 上架提交单 · PEW v3.08
 
 > 你负责在 APKPure 控制台点上传与提交，这份单子把每个字段该填什么、传哪个文件、审核注意点全部列好，照着抄即可。
-> 生成时间：2026-12-01 ｜ 版本：3.06（versionCode 306）
+> 生成时间：2026-12-01 ｜ 版本：3.08（versionCode 308）
 
 ## 0. 先确认两件事
 
@@ -12,17 +12,17 @@
 
 | 项 | 值 |
 | --- | --- |
-| 文件 | `PEW-release-v3.06.apk`（项目根目录） |
+| 文件 | `PEW-release-v3.08.apk`（项目根目录） |
 | 大小 | 107,442 字节 |
-| SHA-256 | `52ed64568f2dc2ade2ead46e3042608472646f4e5cce4c28f25804747c3156d4` |
-| versionCode | 306 |
-| versionName | 3.06 |
+| SHA-256 | `ada3f9aff00fbecbfdc3cda9e70776bb1859adf895b4a245a61764cf79c7f8a6` |
+| versionCode | 308 |
+| versionName | 3.08 |
 | 包名 | `com.yizhizuo.app` |
 | 签名 | release，CN=PEW，v1+v2 方案 |
 | 证书 SHA-256 | `cf36628edbb7dd7c22d21b24a7a07520aa7e63793fa0e9d78d081d3a7704e74e` |
 | minSdk / targetSdk | 21（Android 5.0）/ 34 |
 | 权限 | 仅 `android.permission.INTERNET` |
-| Release 链接 | https://github.com/jvxuan/ewp/releases/tag/v3.06 |
+| Release 链接 | https://github.com/jvxuan/ewp/releases/tag/v3.08 |
 
 APKPure 拒绝 debug 签名包；这一版是 release 签名，且证书与 v2.71/v2.72/v2.73 完全一致，后续升级不会出现签名冲突。
 
@@ -52,8 +52,10 @@ Lightweight to-do and notes helper for daily tasks, work follow-ups and personal
 
 PEW is a lightweight to-do and notes tool for personal organization. It keeps three separate sections so you can sort everyday items, work follow-ups and personal payments without mixing them up.
 
-**What's new（3.06）**
-- The category management panel on every page now has a cross (×) close button in the top-right corner.
+**What's new（3.08）**
+- In sort mode, reorderable items get a primary yellow border; locked items keep their original frame.
+- The "Reorder" entry button and the Cancel/Done buttons in sort mode use 5px 7px padding with 24px line height.
+- The category management panel on every page has a cross (×) close button in the top-right corner.
 
 ## 4. 图像素材
 
