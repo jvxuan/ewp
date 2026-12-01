@@ -41,17 +41,19 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 - It contains no statistics, push, crash-reporting or advertising SDK.
 - The sponsor page includes external links to third-party services (PayPal, Ko-fi); those pages are governed by their own privacy policies.
 
-## What's new (current version 3.16 / versionCode 316)
+## What's new (current version 3.18 / versionCode 318)
 
-- The "Reorder" entry only appears when the current category has more than one movable record (not pinned, not done); it hides when there is one or no movable record.
+- On load, each category without a pinned record gets its first unfinished record pinned automatically.
+- A new record is pinned by default when the category is empty or has no pinned record; if a pin already exists, the new record follows the manual "Pin" checkbox.
+- The add button's outer circle frame is enlarged one step for a more balanced look.
 
 ## Store links
 
 | Field | Value |
 | --- | --- |
 | Privacy policy URL | https://jvxuan.github.io/ewp/privacy-en.html |
-| Source / release page | https://github.com/jvxuan/ewp/releases/tag/v3.16 |
-| APK to upload | `../../PEW-release-v3.16.apk` (versionCode 316, release-signed, CN=PEW) |
+| Source / release page | https://github.com/jvxuan/ewp/releases/tag/v3.18 |
+| APK to upload | `../../PEW-release-v3.18.apk` (versionCode 318, release-signed, CN=PEW) |
 
 ## Permissions declaration (for the console)
 
