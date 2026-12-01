@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PEW 数据看板</title>
+<style>
+  :root{--bg:#f7f7f8;--panel:#fff;--border:#e8e8e8;--text:#0d0d0d;--muted:#8e8e8e;--brand:#F3D08B;--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:var(--bg);color:var(--text);padding:20px;max-width:880px;margin:0 auto}
+  h1{font-size:20px;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+  .card .num{font-size:26px;font-weight:700}
+  .card .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  .box{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+  .box h3{font-size:14px;margin-bottom:10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td{padding:6px 4px;border-bottom:1px solid var(--bg)}
+  td:last-child{text-align:right;color:var(--muted)}
+  .login{max-width:320px;margin:80px auto;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+  .login h2{font-size:16px;margin-bottom:14px}
+  input{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;outline:none;margin-bottom:12px}
+  button{border:none;background:var(--text);color:#fff;border-radius:10px;padding:11px 14px;font-size:14px;cursor:pointer}
+  .ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .err{color:#d33;font-size:12px;margin-top:8px;display:none}
+  .recent td{font-size:12px}
+  @media(max-width:600px){.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div id="login-view" class="login" hidden>
+    <h2>PEW 看板登录</h2>
+    <input id="pwd" type="password" placeholder="管理员密码" />
+    <button id="login-btn" style="width:100%">登录</button>
+    <div class="err" id="login-err">密码错误</div>
+  </div>
+
+  <div id="dash-view" hidden>
+    <div class="row">
+      <div><h1>PEW 数据看板</h1><div class="sub">终端使用统计 · 仅本机聚合数据</div></div>
+      <button class="ghost" id="logout">退出</button>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="grid">
+      <div class="box"><h3>页面访问</h3><table id="by-tab"></table></div>
+      <div class="box"><h3>应用版本</h3><table id="by-version"></table></div>
+      <div class="box"><h3>系统 / 环境</h3><table id="by-os"></table></div>
+      <div class="box"><h3>事件类型</h3><table id="by-event"></table></div>
+    </div>
+    <div class="box"><h3>最近记录</h3><table id="recent"></table></div>
+  </div>
+
+<script>
+const $=id=>document.getElementById(id);
+const API=''; // 同源部署留空；跨域填后端地址，如 https://pew-stats.example.com
+let session=localStorage.getItem('pew_admin_session')||'';
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function table(el,rows){
+  el.innerHTML=(rows&&rows.length)?rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join(''):'<tr><td colspan="2" style="color:var(--muted)">暂无数据</td></tr>';
+}
+function fmt(ts){const d=new Date(ts);return d.toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});}
+
+async function loadStats(){
+  const r=await fetch(API+'/api/stats',{headers:{Authorization:'Bearer '+session}});
+  if(r.status===401){logout();return;}
+  const j=await r.json(); if(!j.ok)return;
+  const s=j.stats;
+  $('cards').innerHTML=[['累计事件',s.totalEvents],['活跃设备',s.uniqueDevices],['近7日活跃',s.active7d]]
+    .map(([l,n])=>`<div class="card"><div class="num">${n}</div><div class="lbl">${l}</div></div>`).join('');
+  table($('by-tab'),s.byTab); table($('by-version'),s.byVersion);
+  table($('by-os'),s.byOS); table($('by-event'),s.byEvent);
+  $('recent').innerHTML=s.recent.length?s.recent.map(x=>`<tr><td>${fmt(x.ts)}</td><td>${esc(x.event)} · ${esc(x.tab)}</td><td>${esc(x.appVersion)} / ${esc(x.os)}</td></tr>`).join(''):'<tr><td colspan="3" style="color:var(--muted)">暂无数据</td></tr>';
+}
+function logout(){session='';localStorage.removeItem('pew_admin_session');showLogin();}
+function showLogin(){$('login-view').hidden=false;$('dash-view').hidden=true;}
+function showDash(){$('login-view').hidden=true;$('dash-view').hidden=false;loadStats();}
+
+$('login-btn').onclick=async()=>{
+  const r=await fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:$('pwd').value})});
+  const j=await r.json();
+  if(j.ok){session=j.session;localStorage.setItem('pew_admin_session',session);showDash();}
+  else{$('login-err').style.display='block';}
+};
+$('logout').onclick=logout;
+if(session)showDash();else showLogin();
+</script>
+</body>
+</html>
