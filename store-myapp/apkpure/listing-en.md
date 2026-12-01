@@ -41,18 +41,19 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 - It contains no statistics, push, crash-reporting or advertising SDK.
 - The sponsor page includes external links to third-party services (PayPal, Ko-fi); those pages are governed by their own privacy policies.
 
-## What's new (current version 3.12 / versionCode 312)
+## What's new (current version 3.14 / versionCode 314)
 
-- The "Reorder" entry button now has a light grey background (fixes the white background overridden by the generic button style).
-- On the About page, the spacing between the two dots and the yellow vertical bar in the logo is increased.
+- Sort buttons (the "Reorder" entry and Cancel/Done) use 4px 10px padding with a 24px line height.
+- The top-right add button is now a thin-stroked circled plus, matching the stroke weight of the category icon on its left.
+- The launcher logo's two dots and yellow vertical bar have increased spacing.
 
 ## Store links
 
 | Field | Value |
 | --- | --- |
 | Privacy policy URL | https://jvxuan.github.io/ewp/privacy-en.html |
-| Source / release page | https://github.com/jvxuan/ewp/releases/tag/v3.12 |
-| APK to upload | `../../PEW-release-v3.12.apk` (versionCode 312, release-signed, CN=PEW) |
+| Source / release page | https://github.com/jvxuan/ewp/releases/tag/v3.14 |
+| APK to upload | `../../PEW-release-v3.14.apk` (versionCode 314, release-signed, CN=PEW) |
 
 ## Permissions declaration (for the console)
 
