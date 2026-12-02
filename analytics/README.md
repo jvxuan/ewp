@@ -57,6 +57,8 @@ SUPABASE_URL=https://shldimmblqotgiluyhex.supabase.co SUPABASE_KEY=eyJ... \
 
 三项都应为 OK：anon 能写入、anon 读不到明细、anon 调不到聚合函数。探针行用脚本末尾给出的 SQL 清理。
 
+> 已验证项目 `shldimmblqotgiluyhex`：anon 写入 201、anon 读取 401、anon 调 `pew_stats` 401。
+
 ## 隐私合规（启用前必须做）
 
 - App 内"我们未集成统计分析 SDK"这类表述要改：现在会上报到 Supabase（境外托管），需在隐私政策写明采集项、目的、存储位置，并保留关闭入口。
