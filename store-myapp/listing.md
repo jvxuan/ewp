@@ -1,6 +1,6 @@
 # 应用宝（腾讯应用开放平台）提审填写素材 · PEW
 
-> 包名：`com.yizhizuo.app` ｜ 当前版本：3.18（versionCode 318，release 签名）
+> 包名：`com.yizhizuo.app` ｜ 当前版本：3.19（versionCode 319，release 签名）
 > 说明：以下文案按后台字段整理；带「待填」的项需在注册开发者主体、软著/备案下来后补齐。
 
 ## 一、基础信息
