@@ -10,7 +10,7 @@
 
 ## 上线四步
 
-1. **建项目**：supabase.com 新建 Project，记下 Project URL 与 anon public key（Project Settings → API）。
+1. **建项目**：supabase.com 新建 Project，记下 Project URL 与 **Publishable key**（新版 Dashboard → Project Settings → API；旧版叫 anon public key，`eyJ...` 开头）。
 2. **建表**：SQL Editor 新建查询，粘贴 `supabase/schema.sql` 全部内容并 Run。
 3. **建管理员**：Authentication → Users → Add user（填邮箱密码，勾 Auto Confirm）；再到 Providers → Email 关闭 `Enable Sign-ups`（anon key 是公开的，开放注册等于谁都能读数据）。
 4. **接前端**：把 Project URL 和 anon key 填进 `notes-app/index.html` 顶部的 `STATS_URL` / `STATS_KEY`，重新发布 H5 / 打包 APK。两项任一为空时全部静默，不发请求。

@@ -43,7 +43,6 @@ create policy "pew anon insert" on public.pew_events
     and coalesce(char_length(screen), 0) <= 16
     and coalesce(char_length(lang), 0) <= 24
     and jsonb_typeof(counts) = 'object'
-    and (select count(*) from jsonb_object_keys(counts)) <= 20
   );
 
 -- 只有登录后的管理员能读取明细
