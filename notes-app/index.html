@@ -762,6 +762,40 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function textFromHtml(h){const d=document.createElement("div");d.innerHTML=h||"";return(d.textContent||"").trim();}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 
+/* ---------- 统计上报（STATS_URL 为空时静默不上报；仅在同意隐私政策后调用） ---------- */
+const STATS_URL=''; // 部署后端后填公网地址，例如 https://pew-stats.example.com
+const ANALYTICS_DID='pew-analytics-did';
+const ANALYTICS_INSTALLED='pew-installed';
+function analyticsDid(){
+  let id=localStorage.getItem(ANALYTICS_DID);
+  if(!id){ id='d-'+(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)); localStorage.setItem(ANALYTICS_DID,id); }
+  return id;
+}
+function analyticsEnv(){
+  const ua=navigator.userAgent; let os='unknown';
+  if(/Android/.test(ua))os='Android'; else if(/iPhone|iPad/.test(ua))os='iOS';
+  else if(/Windows/.test(ua))os='Windows'; else if(/Mac OS X/.test(ua))os='macOS'; else if(/Linux/.test(ua))os='Linux';
+  let browser='unknown';
+  if(/Edg\//.test(ua))browser='Edge'; else if(/Chrome\//.test(ua))browser='Chrome'; else if(/Safari\//.test(ua))browser='Safari';
+  return {os,browser,screen:(screen.width||0)+'x'+(screen.height||0),lang:navigator.language||''};
+}
+function entryCounts(){ return {todo:live(state.todos).length,note:live(state.notes).length,work:live(state.workNotes).length}; }
+function PEWTrack(event,tab,counts){
+  if(!STATS_URL)return;
+  const payload=Object.assign({did:analyticsDid(),event,tab:tab||'',appVersion:(typeof APP_VERSION!=='undefined'?APP_VERSION:'')},analyticsEnv(),{counts:counts||{}});
+  try{
+    if(navigator.sendBeacon){ navigator.sendBeacon(STATS_URL+'/api/collect',new Blob([JSON.stringify(payload)],{type:'application/json'})); }
+    else{ fetch(STATS_URL+'/api/collect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}); }
+  }catch(_){ /* 上报失败不影响主流程 */ }
+}
+function trackTab(){ if(load(CONSENT_KEY)==='agreed') PEWTrack('tab',state.tab,entryCounts()); }
+function trackBoot(){
+  if(load(CONSENT_KEY)!=='agreed')return;
+  const installed=localStorage.getItem(ANALYTICS_INSTALLED);
+  PEWTrack(installed?'launch':'install',state.tab,entryCounts());
+  if(!installed)localStorage.setItem(ANALYTICS_INSTALLED,'1');
+}
+
 /* ---------- 语言 ---------- */
 function applyStaticText(){
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
@@ -1223,6 +1257,7 @@ function switchTab(tab){
   $("#top-title").textContent=t(TITLE_KEY[tab]);
   $("#top-action").style.display = (tab==="home"||tab==="notes"||tab==="work") ? "flex" : "none";
   $("#top-add").style.display = (tab==="home"||tab==="notes"||tab==="work") ? "flex" : "none";
+  trackTab();
 }
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
 
@@ -1477,6 +1512,7 @@ function openConsent(){
 function agreeConsent(){
   save(CONSENT_KEY,"agreed");
   $("#consent").hidden=true;
+  trackBoot();
 }
 function renderTrash(){
   const cards=$("#trash-cards"); cards.innerHTML="";
@@ -1823,6 +1859,7 @@ function init(){
   renderAll();
   renderTabbar();
   switchTab("home");
+  trackBoot();
   if(load(CONSENT_KEY)!=="agreed") openConsent();
 }
 init();

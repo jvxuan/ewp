@@ -28,6 +28,11 @@
   .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
   .err{color:#d33;font-size:12px;margin-top:8px;display:none}
   .recent td{font-size:12px}
+  .bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;color:var(--muted)}
+  .bar-row .day{width:74px;flex-shrink:0}
+  .bar-track{flex:1;height:10px;background:var(--bg);border-radius:6px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--brand);border-radius:6px}
+  .bar-row .num{width:32px;text-align:right;color:var(--text)}
   @media(max-width:600px){.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -45,6 +50,7 @@
       <button class="ghost" id="logout">退出</button>
     </div>
     <div class="cards" id="cards"></div>
+    <div class="box"><h3>近 14 日活跃设备</h3><div id="daily"></div></div>
     <div class="grid">
       <div class="box"><h3>页面访问</h3><table id="by-tab"></table></div>
       <div class="box"><h3>应用版本</h3><table id="by-version"></table></div>
@@ -74,6 +80,11 @@ async function loadStats(){
     .map(([l,n])=>`<div class="card"><div class="num">${n}</div><div class="lbl">${l}</div></div>`).join('');
   table($('by-tab'),s.byTab); table($('by-version'),s.byVersion);
   table($('by-os'),s.byOS); table($('by-event'),s.byEvent);
+  const maxD=(s.daily||[]).reduce((m,d)=>Math.max(m,d.active),0)||1;
+  $('daily').innerHTML=(s.daily&&s.daily.length)?s.daily.map(d=>`
+    <div class="bar-row"><span class="day">${esc(d.day.slice(5))}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(d.active/maxD*100)}%"></div></div>
+      <span class="num">${d.active}</span></div>`).join(''):'<div style="color:var(--muted)">暂无数据</div>';
   $('recent').innerHTML=s.recent.length?s.recent.map(x=>`<tr><td>${fmt(x.ts)}</td><td>${esc(x.event)} · ${esc(x.tab)}</td><td>${esc(x.appVersion)} / ${esc(x.os)}</td></tr>`).join(''):'<tr><td colspan="3" style="color:var(--muted)">暂无数据</td></tr>';
 }
 function logout(){session='';localStorage.removeItem('pew_admin_session');showLogin();}

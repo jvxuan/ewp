@@ -1,15 +1,16 @@
-/* PEW 终端统计上报脚本（嵌入 H5）。
+/* PEW 终端统计上报脚本（嵌入 H5 的参考副本，内联实现见 notes-app/index.html）。
  * 部署后端后，把 STATS_URL 改成你的后端地址；并在用户同意隐私政策后再调用 PEWTrack。
  * 只上报非身份标识的环境与使用聚合数据，不上报任何待办/便签文字内容。
  */
 (function () {
   const STATS_URL = ''; // 例如 https://pew-stats.example.com
   const DID_KEY = 'pew-analytics-did';
+  const INSTALLED_KEY = 'pew-installed';
 
   function did() {
     let id = localStorage.getItem(DID_KEY);
     if (!id) {
-      id = 'd-' + crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36);
+      id = 'd-' + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
       localStorage.setItem(DID_KEY, id);
     }
     return id;
