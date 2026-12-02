@@ -22,7 +22,7 @@
 | 证书 SHA-256 | `cf36628edbb7dd7c22d21b24a7a07520aa7e63793fa0e9d78d081d3a7704e74e` |
 | minSdk / targetSdk | 21（Android 5.0）/ 34 |
 | 权限 | 仅 `android.permission.INTERNET` |
-| Release 链接 | https://github.com/jvxuan/ewp/releases/tag/v3.21 |
+| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.21 |
 
 APKPure 拒绝 debug 签名包；这一版是 release 签名，且证书与 v2.71/v2.72/v2.73 完全一致，后续升级不会出现签名冲突。
 
@@ -36,9 +36,9 @@ APKPure 拒绝 debug 签名包；这一版是 release 签名，且证书与 v2.7
 | Content rating | Everyone |
 | Supported languages | English, Simplified Chinese, Traditional Chinese |
 | Developer name | PEW（个人开发者，与隐私页主体一致） |
-| Contact / support | https://github.com/jvxuan/ewp/issues |
-| Privacy policy URL | https://jvxuan.github.io/ewp/privacy-en.html |
-| Website / source | https://github.com/jvxuan/ewp |
+| Contact / support | https://github.com/jvxuan/pew/issues |
+| Privacy policy URL | https://jvxuan.github.io/pew/privacy-en.html |
+| Website / source | https://github.com/jvxuan/pew |
 | Contains ads | No |
 | In-app purchases | No（赞助页是外部链接，不产生应用内交易） |
 | Data collected | None（数据仅存本机，详见隐私政策） |

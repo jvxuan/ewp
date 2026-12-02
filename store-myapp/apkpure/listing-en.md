@@ -50,8 +50,8 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 
 | Field | Value |
 | --- | --- |
-| Privacy policy URL | https://jvxuan.github.io/ewp/privacy-en.html |
-| Source / release page | https://github.com/jvxuan/ewp/releases/tag/v3.21 |
+| Privacy policy URL | https://jvxuan.github.io/pew/privacy-en.html |
+| Source / release page | https://github.com/jvxuan/pew/releases/tag/v3.21 |
 | APK to upload | `../../PEW-release-v3.21.apk` (versionCode 321, release-signed, CN=PEW) |
 
 ## Permissions declaration (for the console)

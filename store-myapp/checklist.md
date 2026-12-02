@@ -36,8 +36,8 @@
 
 ```bash
 keytool -genkeypair -v \
-  -keystore ewp-release.keystore \
-  -alias ewp-release \
+  -keystore pew-release.keystore \
+  -alias pew-release \
   -keyalg RSA -keysize 2048 -validity 36500
 ```
 
@@ -45,7 +45,7 @@ keytool -genkeypair -v \
 
 ```bash
 zipalign -f 4 unsigned.apk aligned.apk
-apksigner sign --ks ewp-release.keystore --ks-key-alias ewp-release --out PEW-release-vX.XX.apk aligned.apk
+apksigner sign --ks pew-release.keystore --ks-key-alias pew-release --out PEW-release-vX.XX.apk aligned.apk
 apksigner verify --print-certs PEW-release-vX.XX.apk
 ```
 

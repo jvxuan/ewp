@@ -50,7 +50,7 @@ PEW 是一款轻量的待办与记录工具，面向个人日常整理，内置�
 - 应用内赞助页包含外链跳转（PayPal.me、Ko-fi），跳转后由对应第三方页面及其隐私政策约束。
 
 ## 五、隐私政策
-- 已托管可公网访问的静态页：https://jvxuan.github.io/ewp/privacy.html （英文版 https://jvxuan.github.io/ewp/privacy-en.html ）
+- 已托管可公网访问的静态页：https://jvxuan.github.io/pew/privacy.html （英文版 https://jvxuan.github.io/pew/privacy-en.html ）
 - 源文件：`privacy-policy.html`（与 `docs/privacy.html` 同步）。
 - 后台「隐私政策 URL」需填写可公网访问、可被自动解析的静态页面地址；不可用博客、云笔记、图片、Word、iframe 嵌套。
 - 应用内首次启动隐私弹窗（同意/拒绝）与设置页常驻「隐私政策」入口已在 v2.45 H5 实现；后台仍需填写可公网解析的隐私政策 URL（静态页托管后提供）。
@@ -62,4 +62,4 @@ PEW 是一款轻量的待办与记录工具，面向个人日常整理，内置�
 - 软件著作权登记证书编号 / 证书图片：【待资质下来后上传】
 - APP 备案号：【备案通过后由后台按主体证件号 + 包名自动核验】
 - 隐私政策生效日期：2026-11-28
-- 联系方式：https://github.com/jvxuan/ewp/issues
+- 联系方式：https://github.com/jvxuan/pew/issues
