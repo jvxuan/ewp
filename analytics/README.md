@@ -69,3 +69,4 @@ SUPABASE_URL=https://shldimmblqotgiluyhex.supabase.co SUPABASE_KEY=eyJ... \
 
 - `schema.sql` 已按 PostgREST/Auth 实际请求格式对齐；SQL 需在 SQL Editor 实跑确认（本机无 PostgreSQL 实例）。
 - 客户端已用本地 mock（模拟 Auth + PostgREST + RLS 校验）跑通：登录失败提示、登录成功渲染（3 张卡片、14 日趋势、分布表、最近记录）、埋点按 `install → tab → tab` 顺序写入并通过字段校验，无 JS 报错。
+- 2026-12-02 线上收尾：`disable_signup:true`（公开注册已关，探针注册返回 422 `signup_disabled`）；`external.email:true` 保留，管理员 `jvxuan@gmail.com` 密码登录 200；H5 v3.22 已上线并接入匿名上报，APK/Release v3.22 已发布。
