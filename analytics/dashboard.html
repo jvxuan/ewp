@@ -15,18 +15,21 @@
   .card .num{font-size:26px;font-weight:700}
   .card .lbl{font-size:12px;color:var(--muted);margin-top:4px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
-  .box{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+  .box{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px}
   .box h3{font-size:14px;margin-bottom:10px}
   table{width:100%;border-collapse:collapse;font-size:13px}
   td{padding:6px 4px;border-bottom:1px solid var(--bg)}
   td:last-child{text-align:right;color:var(--muted)}
-  .login{max-width:320px;margin:80px auto;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+  .login{max-width:340px;margin:60px auto;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
   .login h2{font-size:16px;margin-bottom:14px}
+  label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
   input{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;outline:none;margin-bottom:12px}
+  input:focus{border-color:#c9c9c9}
   button{border:none;background:var(--text);color:#fff;border-radius:10px;padding:11px 14px;font-size:14px;cursor:pointer}
   .ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
   .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
   .err{color:#d33;font-size:12px;margin-top:8px;display:none}
+  .hint{color:var(--muted);font-size:12px;line-height:1.7;margin-top:10px}
   .recent td{font-size:12px}
   .bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;color:var(--muted)}
   .bar-row .day{width:74px;flex-shrink:0}
@@ -37,20 +40,30 @@
 </style>
 </head>
 <body>
+  <!-- 第一次用：先填项目地址与 anon key，再填管理员账号 -->
   <div id="login-view" class="login" hidden>
     <h2>PEW 看板登录</h2>
-    <input id="pwd" type="password" placeholder="管理员密码" />
+    <label>Supabase 项目地址</label>
+    <input id="cfg-url" placeholder="https://xxxx.supabase.co" />
+    <label>Supabase anon public key</label>
+    <input id="cfg-key" placeholder="eyJhbGciOi..." />
+    <label>管理员邮箱</label>
+    <input id="email" type="email" placeholder="you@example.com" autocomplete="username" />
+    <label>密码</label>
+    <input id="pwd" type="password" placeholder="管理员密码" autocomplete="current-password" />
     <button id="login-btn" style="width:100%">登录</button>
-    <div class="err" id="login-err">密码错误</div>
+    <div class="err" id="login-err"></div>
+    <div class="hint">地址和 anon key 可在 Supabase Dashboard → Project Settings → API 找到；这两项只存在本机浏览器。</div>
   </div>
 
   <div id="dash-view" hidden>
     <div class="row">
-      <div><h1>PEW 数据看板</h1><div class="sub">终端使用统计 · 仅本机聚合数据</div></div>
-      <button class="ghost" id="logout">退出</button>
+      <div><h1>PEW 数据看板</h1><div class="sub" id="sub">来自 Supabase 的匿名使用统计</div></div>
+      <div><button class="ghost" id="refresh">刷新</button> <button class="ghost" id="logout">退出</button></div>
     </div>
     <div class="cards" id="cards"></div>
     <div class="box"><h3>近 14 日活跃设备</h3><div id="daily"></div></div>
+    <div class="box"><h3>数据规模</h3><table id="counts"></table></div>
     <div class="grid">
       <div class="box"><h3>页面访问</h3><table id="by-tab"></table></div>
       <div class="box"><h3>应用版本</h3><table id="by-version"></table></div>
@@ -62,22 +75,50 @@
 
 <script>
 const $=id=>document.getElementById(id);
-const API=''; // 同源部署留空；跨域填后端地址，如 https://pew-stats.example.com
-let session=localStorage.getItem('pew_admin_session')||'';
+const LS='pew-sb-config';
+let cfg=JSON.parse(localStorage.getItem(LS)||'{}');
+let session=JSON.parse(localStorage.getItem('pew-sb-session')||'null');
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function table(el,rows){
-  el.innerHTML=(rows&&rows.length)?rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join(''):'<tr><td colspan="2" style="color:var(--muted)">暂无数据</td></tr>';
+  el.innerHTML=(rows&&rows.length)?rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join(''):'<tr><td colspan="2" style="color:var(--muted)">暂无数据</td></tr>';
 }
 function fmt(ts){const d=new Date(ts);return d.toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});}
+function fail(msg){$('login-err').textContent=msg;$('login-err').style.display='block';}
+
+async function auth(path,body,token){
+  const h={'apikey':cfg.key,'Content-Type':'application/json'};
+  if(token)h['Authorization']='Bearer '+token;
+  const r=await fetch(cfg.url+'/auth/v1/'+path,{method:'POST',headers:h,body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error_description||j.msg||j.error||('HTTP '+r.status));
+  return j;
+}
+function saveSession(t){session=t;localStorage.setItem('pew-sb-session',JSON.stringify(t));}
+
+async function ensureToken(){
+  if(!session)return null;
+  if(session.expires_at&&Date.now()<session.expires_at-60_000)return session.access_token;
+  if(!session.refresh_token)return null;
+  try{
+    const j=await auth('token?grant_type=refresh_token',{refresh_token:session.refresh_token});
+    saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+j.expires_in*1000});
+    return j.access_token;
+  }catch(_){return null;}
+}
 
 async function loadStats(){
-  const r=await fetch(API+'/api/stats',{headers:{Authorization:'Bearer '+session}});
-  if(r.status===401){logout();return;}
-  const j=await r.json(); if(!j.ok)return;
-  const s=j.stats;
+  const token=await ensureToken();
+  if(!token){logout();return;}
+  const r=await fetch(cfg.url+'/rest/v1/rpc/pew_stats',{method:'POST',headers:{'apikey':cfg.key,'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:'{}'});
+  if(r.status===401||r.status===403){logout();return;}
+  if(!r.ok){$('sub').textContent='读取失败：HTTP '+r.status+'（检查是否已执行 schema.sql、账号是否已确认）';return;}
+  const s=await r.json();
+  $('sub').textContent='来自 Supabase 的匿名使用统计 · 更新于 '+new Date().toLocaleTimeString('zh-CN');
   $('cards').innerHTML=[['累计事件',s.totalEvents],['活跃设备',s.uniqueDevices],['近7日活跃',s.active7d]]
-    .map(([l,n])=>`<div class="card"><div class="num">${n}</div><div class="lbl">${l}</div></div>`).join('');
+    .map(([l,n])=>`<div class="card"><div class="num">${n==null?'—':n}</div><div class="lbl">${l}</div></div>`).join('');
+  const ct=s.countTotals||{};
+  table($('counts'),[['支付 / 待办',ct.todo||0],['执行 / 便签',ct.note||0],['工作',ct.work||0],['合计条目',(ct.todo||0)+(ct.note||0)+(ct.work||0)]]);
   table($('by-tab'),s.byTab); table($('by-version'),s.byVersion);
   table($('by-os'),s.byOS); table($('by-event'),s.byEvent);
   const maxD=(s.daily||[]).reduce((m,d)=>Math.max(m,d.active),0)||1;
@@ -85,20 +126,30 @@ async function loadStats(){
     <div class="bar-row"><span class="day">${esc(d.day.slice(5))}</span>
       <div class="bar-track"><div class="bar-fill" style="width:${Math.round(d.active/maxD*100)}%"></div></div>
       <span class="num">${d.active}</span></div>`).join(''):'<div style="color:var(--muted)">暂无数据</div>';
-  $('recent').innerHTML=s.recent.length?s.recent.map(x=>`<tr><td>${fmt(x.ts)}</td><td>${esc(x.event)} · ${esc(x.tab)}</td><td>${esc(x.appVersion)} / ${esc(x.os)}</td></tr>`).join(''):'<tr><td colspan="3" style="color:var(--muted)">暂无数据</td></tr>';
+  const rec=s.recent||[];
+  $('recent').innerHTML=rec.length?rec.map(x=>`<tr><td>${fmt(x.ts)}</td><td>${esc(x.event)} · ${esc(x.tab)}</td><td>${esc(x.app_version)} / ${esc(x.os)}</td></tr>`).join(''):'<tr><td colspan="3" style="color:var(--muted)">暂无数据</td></tr>';
 }
-function logout(){session='';localStorage.removeItem('pew_admin_session');showLogin();}
-function showLogin(){$('login-view').hidden=false;$('dash-view').hidden=true;}
+function logout(){session=null;localStorage.removeItem('pew-sb-session');showLogin();}
+function showLogin(){$('login-view').hidden=false;$('dash-view').hidden=true;
+  $('cfg-url').value=cfg.url||'';$('cfg-key').value=cfg.key||'';}
 function showDash(){$('login-view').hidden=true;$('dash-view').hidden=false;loadStats();}
 
 $('login-btn').onclick=async()=>{
-  const r=await fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:$('pwd').value})});
-  const j=await r.json();
-  if(j.ok){session=j.session;localStorage.setItem('pew_admin_session',session);showDash();}
-  else{$('login-err').style.display='block';}
+  const url=$('cfg-url').value.trim().replace(/\/$/,'');
+  const key=$('cfg-key').value.trim();
+  if(!url||!key){fail('请先填项目地址和 anon key');return;}
+  cfg={url,key};localStorage.setItem(LS,JSON.stringify(cfg));
+  $('login-btn').disabled=true;$('login-btn').textContent='登录中…';
+  try{
+    const j=await auth('token?grant_type=password',{email:$('email').value.trim(),password:$('pwd').value});
+    saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+j.expires_in*1000});
+    $('login-err').style.display='none';showDash();
+  }catch(e){fail('登录失败：'+e.message);}
+  finally{$('login-btn').disabled=false;$('login-btn').textContent='登录';}
 };
 $('logout').onclick=logout;
-if(session)showDash();else showLogin();
+$('refresh').onclick=loadStats;
+if(session&&cfg.url)showDash();else showLogin();
 </script>
 </body>
 </html>

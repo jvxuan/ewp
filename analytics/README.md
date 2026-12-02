@@ -1,45 +1,58 @@
-# PEW 服务端统计（终端数据 + 独立登录看板）
+# PEW 统计后端（Supabase + 静态看板）
 
-## 组成
-- `server.js`：零依赖 Node 后端，JSON 文件存储，提供上报接口、登录鉴权、看板数据接口与健康检查。
-- `dashboard.html`：独立看板页面，密码登录后查看累计事件、活跃设备、近 7 日活跃、近 14 日活跃趋势、按页面/版本/系统/事件分布及最近记录。
-- `pew-tracker.js`：嵌入 H5 上报脚本的参考副本；内联实现已并入 `notes-app/index.html`。
+纯前端 App（WebView 直接加载 H5）不走服务器，客户端用 Supabase REST 接口写入，看板用 Supabase Auth 登录后调用聚合函数。**不需要买 VPS、不需要守进程。**
 
-## 采集字段
-- 设备环境：操作系统、浏览器、屏幕分辨率、系统语言、应用版本。
-- 使用行为：事件类型（`install` 首次安装 / `launch` 启动 / `tab` 板块切换）、所在板块（支付/执行/工作/设置）。
-- 可选汇总：各表条目数量（不含文字内容）。
-- 设备标识 `did`：本机随机生成的匿名 ID，仅用于去重统计，不关联实名信息。
+## 文件
+- `supabase/schema.sql`：一次性建表脚本（表 + RLS + 聚合函数 + 清理函数）。
+- `dashboard.html`：静态看板，浏览器直接打开；首次填项目地址、anon key、管理员邮箱密码。
+- `pew-tracker.js`：H5 内联上报代码的参考副本（真实实现已内联在 `notes-app/index.html`）。
+- `server.js`：早期自托管 Node 版，保留作备选；Supabase 方案不需要它。
 
-## 接口
-| 方法 | 路径 | 鉴权 | 说明 |
-| --- | --- | --- | --- |
-| POST | `/api/collect` | 公开 | 客户端上报一条聚合记录 |
-| POST | `/api/login` | 公开 | 校验管理员密码，返回会话令牌 |
-| GET | `/api/stats` | Bearer 会话 | 看板聚合数据 |
-| GET | `/api/health` | 公开 | 健康检查（记录数、运行时长） |
-| GET | `/` | — | 看板页面 |
+## 上线四步
 
-## 部署（任意一台有公网的 VPS / Node 环境）
-1. 安装 Node 18+。
-2. 上传本目录，设置环境变量后启动：
-   ```bash
-   ADMIN_TOKEN=改成你的看板密码 PORT=3000 DATA_FILE=./data.json node server.js
-   ```
-   - 建议用 pm2 / systemd 常驻，前面挂 Nginx 反代并配 HTTPS。
-   - `data.json` 为数据库文件，定期备份；后端只保留最近 90 天记录。
-3. 打开看板地址，用 `ADMIN_TOKEN` 登录。
+1. **建项目**：supabase.com 新建 Project，记下 Project URL 与 anon public key（Project Settings → API）。
+2. **建表**：SQL Editor 新建查询，粘贴 `supabase/schema.sql` 全部内容并 Run。
+3. **建管理员**：Authentication → Users → Add user（填邮箱密码，勾 Auto Confirm）；再到 Providers → Email 关闭 `Enable Sign-ups`（anon key 是公开的，开放注册等于谁都能读数据）。
+4. **接前端**：把 Project URL 和 anon key 填进 `notes-app/index.html` 顶部的 `STATS_URL` / `STATS_KEY`，重新发布 H5 / 打包 APK。两项任一为空时全部静默，不发请求。
 
-## 前端接入状态
-- 上报逻辑已内联进 `notes-app/index.html`：
-  - 启动且已同意隐私政策：`trackBoot()` 上报 `install`（首次）或 `launch`。
-  - 切换板块：`trackTab()` 上报 `tab`，附带三表条目计数。
-  - 同意隐私政策后补报一次首次安装事件。
-- `STATS_URL` 为空时所有上报静默不发出，不影响主流程；后端上线后把地址填入 `STATS_URL`。
+看板：浏览器打开 `dashboard.html`，填同样两个值 + 管理员账号即可看到数据；配置只存本机 localStorage。
 
-## 隐私合规（必须同步）
-- 隐私政策需补充：会收集设备型号/系统/浏览器/分辨率/语言、应用版本、启动与页面访问等聚合统计数据，用于改进应用；不采集条目文字内容；提供退出/关闭统计的选项。
-- 看板接口必须通过 `ADMIN_TOKEN` 登录访问；后端地址不要写成公开可读。
+## 采集什么
 
-## 待确认
-- 本环境无常驻后端与公网运行时，代码已就绪并通过本地接口自测，但尚未上线。需要你提供后端环境（VPS 或 BaaS）后再部署；若改用 LeanCloud / 腾讯云开发 / Supabase，上报与看板接口需按对应平台 SDK 适配。
+| 字段 | 内容 |
+| --- | --- |
+| `did` | 本机随机生成的匿名 ID（`pew-analytics-did`），只用于设备去重 |
+| `event` | `install` 首次安装 / `launch` 启动 / `tab` 板块切换 |
+| `tab` | 当前板块（home / notes / work / settings） |
+| `app_version` | 应用版本号，例如 3.21 |
+| `os` / `browser` / `screen` / `lang` | 系统、浏览器、分辨率、系统语言 |
+| `counts` | 三表条目数量 `{todo,note,work}`，**不含任何条目文字** |
+
+上报时机：仅在用户同意隐私政策后。首次启动报 `install`（本机 `pew-installed` 标记），之后每次启动报 `launch`，切换板块报 `tab`。
+
+## 权限模型
+
+- `anon` 角色：只有 `insert` 权限，且 RLS 校验字段长度、事件白名单、`counts` 必须是对象且键数 ≤20 —— 拿 anon key 也读不到任何数据。
+- `authenticated` 角色：可读明细、可调 `pew_stats()` 聚合函数。
+- `pew_stats()` 是 `security definer` 函数，已 `revoke` anon、只 `grant` 给 authenticated。
+
+## 数据保留
+
+默认保留 90 天。可在 Dashboard → Database → Extensions 启用 `pg_cron` 后执行：
+
+```sql
+select cron.schedule('pew-purge', '17 3 * * *', $$ select public.pew_purge(90) $$);
+```
+
+不启用也行，需要时在 SQL Editor 跑一次 `select public.pew_purge(90);`。
+
+## 隐私合规（启用前必须做）
+
+- App 内"我们未集成统计分析 SDK"这类表述要改：现在会上报到 Supabase（境外托管），需在隐私政策写明采集项、目的、存储位置，并保留关闭入口。
+- 不采集条目文字内容这一点要在政策里明确，作为卖点写清楚。
+- 建议在设置页加"关闭匿名统计"开关，关闭后 `PEWTrack` 直接 return。
+
+## 验证记录
+
+- `schema.sql` 已按 PostgREST/Auth 实际请求格式对齐；SQL 需在 SQL Editor 实跑确认（本机无 PostgreSQL 实例）。
+- 客户端已用本地 mock（模拟 Auth + PostgREST + RLS 校验）跑通：登录失败提示、登录成功渲染（3 张卡片、14 日趋势、分布表、最近记录）、埋点按 `install → tab → tab` 顺序写入并通过字段校验，无 JS 报错。

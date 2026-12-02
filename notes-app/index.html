@@ -762,8 +762,9 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function textFromHtml(h){const d=document.createElement("div");d.innerHTML=h||"";return(d.textContent||"").trim();}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 
-/* ---------- 统计上报（STATS_URL 为空时静默不上报；仅在同意隐私政策后调用） ---------- */
-const STATS_URL=''; // 部署后端后填公网地址，例如 https://pew-stats.example.com
+/* ---------- 统计上报（Supabase，两项都为空时静默不上报；仅在同意隐私政策后调用） ---------- */
+const STATS_URL='';       // Supabase 项目地址，例如 https://abcdefg.supabase.co
+const STATS_KEY='';       // Supabase anon public key（公开密钥，可打包进 App）
 const ANALYTICS_DID='pew-analytics-did';
 const ANALYTICS_INSTALLED='pew-installed';
 function analyticsDid(){
@@ -781,19 +782,35 @@ function analyticsEnv(){
 }
 function entryCounts(){ return {todo:live(state.todos).length,note:live(state.notes).length,work:live(state.workNotes).length}; }
 function PEWTrack(event,tab,counts){
-  if(!STATS_URL)return;
-  const payload=Object.assign({did:analyticsDid(),event,tab:tab||'',appVersion:(typeof APP_VERSION!=='undefined'?APP_VERSION:'')},analyticsEnv(),{counts:counts||{}});
+  if(!STATS_URL||!STATS_KEY)return;
+  const env=analyticsEnv();
+  const row={
+    did:analyticsDid(), event, tab:tab||'',
+    app_version:(typeof APP_VERSION!=='undefined'?APP_VERSION:''),
+    os:env.os, browser:env.browser, screen:env.screen, lang:env.lang,
+    counts:counts||{}
+  };
   try{
-    if(navigator.sendBeacon){ navigator.sendBeacon(STATS_URL+'/api/collect',new Blob([JSON.stringify(payload)],{type:'application/json'})); }
-    else{ fetch(STATS_URL+'/api/collect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}); }
+    fetch(STATS_URL+'/rest/v1/pew_events',{
+      method:'POST', keepalive:true,
+      headers:{
+        'apikey':STATS_KEY,
+        'Authorization':'Bearer '+STATS_KEY,
+        'Content-Type':'application/json',
+        'Prefer':'return=minimal'
+      },
+      body:JSON.stringify(row)
+    }).catch(()=>{ /* 上报失败不影响主流程 */ });
   }catch(_){ /* 上报失败不影响主流程 */ }
 }
-function trackTab(){ if(load(CONSENT_KEY)==='agreed') PEWTrack('tab',state.tab,entryCounts()); }
+let PEW_TAB_READY=false;
+function trackTab(){ if(!PEW_TAB_READY)return; if(load(CONSENT_KEY)==='agreed') PEWTrack('tab',state.tab,entryCounts()); }
 function trackBoot(){
   if(load(CONSENT_KEY)!=='agreed')return;
   const installed=localStorage.getItem(ANALYTICS_INSTALLED);
   PEWTrack(installed?'launch':'install',state.tab,entryCounts());
   if(!installed)localStorage.setItem(ANALYTICS_INSTALLED,'1');
+  PEW_TAB_READY=true;
 }
 
 /* ---------- 语言 ---------- */
