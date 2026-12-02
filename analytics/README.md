@@ -46,6 +46,17 @@ select cron.schedule('pew-purge', '17 3 * * *', $$ select public.pew_purge(90) $
 
 不启用也行，需要时在 SQL Editor 跑一次 `select public.pew_purge(90);`。
 
+## 上线自检
+
+拿到 anon key 后跑：
+
+```bash
+SUPABASE_URL=https://shldimmblqotgiluyhex.supabase.co SUPABASE_KEY=eyJ... \
+  node analytics/supabase/verify.js
+```
+
+三项都应为 OK：anon 能写入、anon 读不到明细、anon 调不到聚合函数。探针行用脚本末尾给出的 SQL 清理。
+
 ## 隐私合规（启用前必须做）
 
 - App 内"我们未集成统计分析 SDK"这类表述要改：现在会上报到 Supabase（境外托管），需在隐私政策写明采集项、目的、存储位置，并保留关闭入口。

@@ -763,7 +763,7 @@ function textFromHtml(h){const d=document.createElement("div");d.innerHTML=h||""
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 
 /* ---------- 统计上报（Supabase，两项都为空时静默不上报；仅在同意隐私政策后调用） ---------- */
-const STATS_URL='';       // Supabase 项目地址，例如 https://abcdefg.supabase.co
+const STATS_URL='https://shldimmblqotgiluyhex.supabase.co';       // Supabase 项目地址
 const STATS_KEY='';       // Supabase anon public key（公开密钥，可打包进 App）
 const ANALYTICS_DID='pew-analytics-did';
 const ANALYTICS_INSTALLED='pew-installed';
