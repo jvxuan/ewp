@@ -225,6 +225,7 @@ button{font-family:inherit;cursor:pointer}
 .lang-switch{display:flex;gap:6px}
 .lang-opt{border:1px solid var(--border);background:var(--panel);color:var(--muted)}
 .lang-opt.active{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:600}
+.btn.small.active{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:600}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap}
 
 .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(30,34,40,.92);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:999}
@@ -306,6 +307,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="setting-row"><span class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></span><span class="row-label" data-i18n="setting.backup">数据备份</span><button class="row-arrow" id="btn-backup" aria-label="查看"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
     <div class="setting-row"><span class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M9.5 6V4.5h5V6M6.5 6.5l1 13h9l1-13M10 10v6M14 10v6"/></svg></span><span class="row-label" data-i18n="setting.trash">回收站</span><button class="row-arrow" id="btn-trash" aria-label="查看"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
     <div class="setting-row"><span class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.3A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7 2.5C19 15.7 12 20 12 20z"/></svg></span><span class="row-label" data-i18n="setting.sponsor">赞助支持</span><button class="row-arrow" id="btn-sponsor" aria-label="支持"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+    <div class="setting-row"><span class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="row-label" data-i18n="setting.analytics">匿名统计</span><button class="btn small" id="analytics-toggle"></button></div>
     <div class="setting-row"><span class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5.5 6v5c0 4.2 2.8 7.3 6.5 9.5 3.7-2.2 6.5-5.3 6.5-9.5V6z"/><path d="m9 11.8 2.2 2.2 3.8-3.8"/></svg></span><span class="row-label" data-i18n="setting.privacy">隐私政策</span><button class="row-arrow" id="btn-privacy" aria-label="查看"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
     <div class="setting-row"><span class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="row-label" data-i18n="setting.about">关于</span><button class="row-arrow" id="btn-about" aria-label="查看"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
   </section>
@@ -533,8 +535,8 @@ const I18N={
     "tab.notes":"执行","tab.work":"工作","tab.home":"支付","tab.settings":"设置",
     "action.manage":"管理分类","action.new":"新建","action.back":"返回","action.save":"保存","action.delete":"删除","action.rename":"修改","editor.pinned":"首要",
     "ph.todo":"待办内容…","ph.record":"记录内容…","ph.note":"补充说明 (可选)","ph.untitled":"无标题","ph.start":"开始记录…","ph.newCat":"输入新分类名称","ph.renameCat":"输入分类名称",
-    "setting.language":"语言","setting.backup":"数据备份","setting.exportAll":"导出全部数据（JSON）","setting.export":"导出","setting.exportHint":"文件保存在手机「下载」目录（Download）","setting.importAll":"导入备份（JSON）","setting.import":"导入","setting.clearAll":"清空本地全部数据","setting.clear":"清空","setting.about":"关于","setting.navOrder":"导航排序","setting.privacy":"隐私政策","setting.cloudSync":"同步到云端","common.comingSoon":"开发中..","about.desc":"一款个人记事助理<br>记录支付/执行/工作的待办事项<br>突出首要<br><span class=\"about-note\">（数据保存在本机 离线可用）</span>","about.meta":"开源仓库：github.com/jvxuan/ewp","about.version":"版本",
-    "privacy.title":"隐私政策","privacy.summary":"PEW 是一款本地待办与记录工具，不要求注册账号，你的记录默认只保存在本机，不上传云端。请阅读并同意隐私政策后继续使用。",
+    "setting.language":"语言","setting.backup":"数据备份","setting.exportAll":"导出全部数据（JSON）","setting.export":"导出","setting.exportHint":"文件保存在手机「下载」目录（Download）","setting.importAll":"导入备份（JSON）","setting.import":"导入","setting.clearAll":"清空本地全部数据","setting.clear":"清空","setting.about":"关于","setting.navOrder":"导航排序","setting.privacy":"隐私政策","setting.analytics":"匿名统计","analytics.on":"开启","analytics.off":"关闭","analytics.toastOn":"已开启匿名统计","analytics.toastOff":"已关闭匿名统计","setting.cloudSync":"同步到云端","common.comingSoon":"开发中..","about.desc":"一款个人记事助理<br>记录支付/执行/工作的待办事项<br>突出首要<br><span class=\"about-note\">（数据保存在本机 离线可用）</span>","about.meta":"开源仓库：github.com/jvxuan/ewp","about.version":"版本",
+    "privacy.title":"隐私政策","privacy.summary":"PEW 是一款本地待办与记录工具，不要求注册账号。你录入的内容仅保存在本机；在你同意后，仅会上传匿名使用统计（不含条目文字）。请阅读并同意隐私政策后继续使用。",
     "consent.agree":"同意并继续","consent.decline":"拒绝","consent.declineNotice":"同意隐私政策后才能使用本应用","consent.readMore":"查看完整隐私政策",
     "setting.sponsor":"赞助支持","sponsor.support":"支持","sponsor.thanksMain":"感谢你使用 PEW，若觉得有帮助，","sponsor.thanksCta":"欢迎请作者喝杯咖啡 ☕","sponsor.wechat":"微信","sponsor.alipay":"支付宝","sponsor.international":"国际","sponsor.copy":"复制","sponsor.copied":"已复制","sponsor.empty":"该渠道收款方式待补充","sponsor.paypal":"PayPal","sponsor.kofi":"Ko-fi","sponsor.crypto":"加密钱包",
     "cat.all":"首要","cat.uncat":"未分类",
@@ -560,8 +562,8 @@ const I18N={
     "tab.notes":"Execute","tab.work":"Work","tab.home":"Pay","tab.settings":"Settings",
     "action.manage":"Manage categories","action.new":"New","action.back":"Back","action.save":"Save","action.delete":"Delete","action.rename":"Rename","editor.pinned":"Primary",
     "ph.todo":"Todo…","ph.record":"Note…","ph.note":"Note (optional)","ph.untitled":"Untitled","ph.start":"Start writing…","ph.newCat":"New category name","ph.renameCat":"Enter category name",
-    "setting.language":"Language","setting.backup":"Data backup","setting.exportAll":"Export all data (JSON)","setting.export":"Export","setting.exportHint":"Saved to the phone’s Downloads folder","setting.importAll":"Import backup (JSON)","setting.import":"Import","setting.clearAll":"Clear all local data","setting.clear":"Clear","setting.about":"About","setting.navOrder":"Navigation order","setting.privacy":"Privacy Policy","setting.cloudSync":"Cloud sync","common.comingSoon":"Coming soon..","about.desc":"A personal note assistant<br>Track pay / execute / work todos<br>with priorities highlighted<br><span class=\"about-note\">(Data stays on your device and works offline)</span>","about.meta":"Open source: github.com/jvxuan/ewp","about.version":"Version",
-    "privacy.title":"Privacy Policy","privacy.summary":"PEW is a local todo and notes tool that does not require an account. Your records are kept only on this device by default and are not uploaded to the cloud. Please review and agree to the privacy policy to continue.",
+    "setting.language":"Language","setting.backup":"Data backup","setting.exportAll":"Export all data (JSON)","setting.export":"Export","setting.exportHint":"Saved to the phone’s Downloads folder","setting.importAll":"Import backup (JSON)","setting.import":"Import","setting.clearAll":"Clear all local data","setting.clear":"Clear","setting.about":"About","setting.navOrder":"Navigation order","setting.privacy":"Privacy Policy","setting.analytics":"Anonymous stats","analytics.on":"On","analytics.off":"Off","analytics.toastOn":"Anonymous stats enabled","analytics.toastOff":"Anonymous stats disabled","setting.cloudSync":"Cloud sync","common.comingSoon":"Coming soon..","about.desc":"A personal note assistant<br>Track pay / execute / work todos<br>with priorities highlighted<br><span class=\"about-note\">(Data stays on your device and works offline)</span>","about.meta":"Open source: github.com/jvxuan/ewp","about.version":"Version",
+    "privacy.title":"Privacy Policy","privacy.summary":"PEW is a local todo and notes tool that does not require an account. What you enter stays on this device; after you agree, only anonymous usage statistics (no note or todo text) are sent. Please review and agree to the privacy policy to continue.",
     "consent.agree":"Agree and continue","consent.decline":"Decline","consent.declineNotice":"You must agree to the privacy policy to use this app","consent.readMore":"Read full privacy policy",
     "setting.sponsor":"Sponsor","sponsor.support":"Support","sponsor.thanksMain":"Thanks for using PEW. If it helps, ","sponsor.thanksCta":"buy me a coffee ☕","sponsor.wechat":"WeChat","sponsor.alipay":"Alipay","sponsor.international":"International","sponsor.copy":"Copy","sponsor.copied":"Copied","sponsor.empty":"Payment method coming soon","sponsor.paypal":"PayPal","sponsor.kofi":"Ko-fi","sponsor.crypto":"Crypto",
     "cat.all":"Primary","cat.uncat":"Uncategorized",
@@ -587,8 +589,8 @@ const I18N={
     "tab.notes":"執行","tab.work":"工作","tab.home":"支付","tab.settings":"設定",
     "action.manage":"管理分類","action.new":"新增","action.back":"返回","action.save":"儲存","action.delete":"刪除","action.rename":"修改",
     "ph.todo":"待辦內容…","ph.record":"記錄內容…","ph.note":"補充說明 (可選)","ph.untitled":"無標題","ph.start":"開始記錄…","ph.newCat":"輸入新分類名稱","ph.renameCat":"輸入分類名稱",
-    "setting.language":"語言","setting.backup":"資料備份","setting.exportAll":"匯出全部資料（JSON）","setting.export":"匯出","setting.exportHint":"檔案儲存在手機「下載」資料夾（Download）","setting.importAll":"匯入備份（JSON）","setting.import":"匯入","setting.clearAll":"清空本地全部資料","setting.clear":"清空","setting.about":"關於","setting.navOrder":"導覽排序","setting.privacy":"隱私政策","setting.cloudSync":"同步到雲端","common.comingSoon":"開發中..","about.desc":"一款個人記事助理<br>記錄支付/執行/工作的待辦事項<br>突出首要<br><span class=\"about-note\">（資料儲存在本機 離線可用）</span>","about.meta":"開源倉庫：github.com/jvxuan/ewp","about.version":"版本",
-    "privacy.title":"隱私政策","privacy.summary":"PEW 是一款本地待辦與記錄工具，不需註冊帳號，你的記錄預設只儲存在本機，不會上傳雲端。請閱讀並同意隱私政策後繼續使用。",
+    "setting.language":"語言","setting.backup":"資料備份","setting.exportAll":"匯出全部資料（JSON）","setting.export":"匯出","setting.exportHint":"檔案儲存在手機「下載」資料夾（Download）","setting.importAll":"匯入備份（JSON）","setting.import":"匯入","setting.clearAll":"清空本地全部資料","setting.clear":"清空","setting.about":"關於","setting.navOrder":"導覽排序","setting.privacy":"隱私政策","setting.analytics":"匿名統計","analytics.on":"開啟","analytics.off":"關閉","analytics.toastOn":"已開啟匿名統計","analytics.toastOff":"已關閉匿名統計","setting.cloudSync":"同步到雲端","common.comingSoon":"開發中..","about.desc":"一款個人記事助理<br>記錄支付/執行/工作的待辦事項<br>突出首要<br><span class=\"about-note\">（資料儲存在本機 離線可用）</span>","about.meta":"開源倉庫：github.com/jvxuan/ewp","about.version":"版本",
+    "privacy.title":"隱私政策","privacy.summary":"PEW 是一款本地待辦與記錄工具，不需註冊帳號。你輸入的內容僅儲存在本機；在你同意後，僅會上傳匿名使用統計（不含條目文字）。請閱讀並同意隱私政策後繼續使用。",
     "consent.agree":"同意並繼續","consent.decline":"拒絕","consent.declineNotice":"同意隱私政策後才能使用本應用程式","consent.readMore":"檢視完整隱私政策",
     "setting.sponsor":"贊助支持","sponsor.support":"支持","sponsor.thanksMain":"感謝你使用 PEW，若覺得有幫助，","sponsor.thanksCta":"歡迎請作者喝杯咖啡 ☕","sponsor.wechat":"微信","sponsor.alipay":"支付寶","sponsor.international":"國際","sponsor.copy":"複製","sponsor.copied":"已複製","sponsor.empty":"此渠道收款方式待補充","sponsor.paypal":"PayPal","sponsor.kofi":"Ko-fi","sponsor.crypto":"加密錢包",
     "cat.all":"首要","cat.uncat":"未分類",
@@ -625,7 +627,7 @@ const PRIVACY={
         "未申请定位、相机、相册/存储读取、通讯录、麦克风、传感器、推送通知等敏感权限。"
       ]},
       {h:"第三方服务与外链", items:[
-        "应用自身未集成统计分析、推送、崩溃上报或广告类第三方 SDK。",
+        "在你同意隐私政策后，应用会通过 Supabase 收集匿名使用统计：设备系统、浏览器、屏幕分辨率、系统语言、应用版本、启动与页面切换次数、各列表条目数量；不含任何待办或笔记文字，也不关联身份信息。可在设置中随时关闭匿名统计。",
         "赞助页面可能包含 PayPal、Ko-fi 等外部链接，跳转后由对应第三方页面及其隐私政策约束。"
       ]},
       {h:"数据备份、导出与删除", items:[
@@ -651,7 +653,7 @@ const PRIVACY={
         "No location, camera, photos/storage, contacts, microphone, sensors, or push notification permissions are requested."
       ]},
       {h:"Third-party services and links", items:[
-        "The App does not integrate analytics, push, crash reporting, or advertising SDKs.",
+        "After you agree, the App sends anonymous usage statistics to Supabase: OS, browser, screen resolution, system language, app version, launches and page switches, and item counts per list. No todo or note text is collected and nothing is tied to your identity. You can turn this off anytime in Settings.",
         "The sponsor page may include external links to PayPal, Ko-fi, or similar services; after tapping through, that third party’s own privacy policy applies."
       ]},
       {h:"Backup, export, and deletion", items:[
@@ -677,7 +679,7 @@ const PRIVACY={
         "未申請定位、相機、相片/儲存讀取、通訊錄、麥克風、感測器、推送通知等敏感權限。"
       ]},
       {h:"第三方服務與外部連結", items:[
-        "應用自身未整合統計分析、推送、當機回報或廣告類第三方 SDK。",
+        "在你同意隱私政策後，應用會透過 Supabase 收集匿名使用統計：裝置系統、瀏覽器、螢幕解析度、系統語言、應用版本、啟動與頁面切換次數、各列表條目數量；不含任何待辦或筆記文字，也不關聯身分資訊。可在設定中隨時關閉匿名統計。",
         "贊助頁面可能包含 PayPal、Ko-fi 等外部連結，跳轉後由對應第三方頁面及其隱私政策約束。"
       ]},
       {h:"資料備份、匯出與刪除", items:[
@@ -765,6 +767,7 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 /* ---------- 统计上报（Supabase，两项都为空时静默不上报；仅在同意隐私政策后调用） ---------- */
 const STATS_URL='https://shldimmblqotgiluyhex.supabase.co';       // Supabase 项目地址
 const STATS_KEY='sb_publishable__QN_48AMvnZsUk8DJZ9U6A_mtl9pUgB';       // Supabase publishable key（公开密钥，可打包进 App）
+const ANALYTICS_KEY='notes-app-v1-analytics';
 const ANALYTICS_DID='pew-analytics-did';
 const ANALYTICS_INSTALLED='pew-installed';
 function analyticsDid(){
@@ -783,6 +786,7 @@ function analyticsEnv(){
 function entryCounts(){ return {todo:live(state.todos).length,note:live(state.notes).length,work:live(state.workNotes).length}; }
 function PEWTrack(event,tab,counts){
   if(!STATS_URL||!STATS_KEY)return;
+  if(load(ANALYTICS_KEY)==='off')return;
   const env=analyticsEnv();
   const row={
     did:analyticsDid(), event, tab:tab||'',
@@ -819,6 +823,14 @@ function applyStaticText(){
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
   document.querySelectorAll("[data-i18n-title]").forEach(el=>{el.title=t(el.dataset.i18nTitle);});
   document.querySelectorAll("#lang-switch .lang-opt").forEach(b=>b.classList.toggle("active",b.dataset.lang===state.lang));
+  renderAnalyticsToggle();
+}
+function analyticsOptedOut(){ return load(ANALYTICS_KEY)==='off'; }
+function renderAnalyticsToggle(){
+  const btn=$("#analytics-toggle"); if(!btn)return;
+  const on=!analyticsOptedOut();
+  btn.textContent=t(on?'analytics.on':'analytics.off');
+  btn.classList.toggle('active',on);
 }
 function setLang(lang){
   if(!I18N[lang])lang="zh";
@@ -1812,6 +1824,12 @@ function bind(){
   $("#btn-backup").addEventListener("click",openBackup);
   $("#backup-back").addEventListener("click",closeBackup);
   $("#btn-privacy").addEventListener("click",openPrivacy);
+  $("#analytics-toggle").addEventListener("click",()=>{
+    const off=!analyticsOptedOut();
+    save(ANALYTICS_KEY,off?'off':'on');
+    renderAnalyticsToggle();
+    toast(t(off?'analytics.toastOff':'analytics.toastOn'));
+  });
   $("#privacy-back").addEventListener("click",closePrivacy);
   $("#btn-about").addEventListener("click",openAbout);
   $("#about-back").addEventListener("click",closeAbout);
