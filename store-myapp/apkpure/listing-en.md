@@ -41,19 +41,18 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 - It contains no statistics, push, crash-reporting or advertising SDK.
 - The sponsor page includes external links to third-party services (PayPal, Ko-fi); those pages are governed by their own privacy policies.
 
-## What's new (current version 3.20 / versionCode 320)
+## What's new (current version 3.21 / versionCode 321)
 
-- The sort button line height is increased by 1px.
-- The "Primary" option in the editor gets an outer frame, with the label before the checkbox.
-- Category management on every page now uses up/down move buttons instead of drag-and-drop.
+- The sort button line height is set to 24px.
+- The "Primary" option frame in the editor hugs its content instead of stretching across the row.
 
 ## Store links
 
 | Field | Value |
 | --- | --- |
 | Privacy policy URL | https://jvxuan.github.io/ewp/privacy-en.html |
-| Source / release page | https://github.com/jvxuan/ewp/releases/tag/v3.20 |
-| APK to upload | `../../PEW-release-v3.20.apk` (versionCode 320, release-signed, CN=PEW) |
+| Source / release page | https://github.com/jvxuan/ewp/releases/tag/v3.21 |
+| APK to upload | `../../PEW-release-v3.21.apk` (versionCode 321, release-signed, CN=PEW) |
 
 ## Permissions declaration (for the console)
 
