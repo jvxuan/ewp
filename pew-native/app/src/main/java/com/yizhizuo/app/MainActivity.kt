@@ -82,7 +82,7 @@ class MainActivity : AppCompatActivity() {
         val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
         nav.setOnItemSelectedListener { item ->
             if (item.itemId == R.id.nav_settings) {
-                Toast.makeText(this, R.string.common_coming_soon, Toast.LENGTH_SHORT).show()
+                startActivity(Intent(this, SettingsActivity::class.java))
                 return@setOnItemSelectedListener false
             }
             resetSort()

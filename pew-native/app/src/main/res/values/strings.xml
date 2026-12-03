@@ -45,4 +45,11 @@
     <string name="toast_cat_deleted">已删除分类</string>
     <string name="modal_rename_cat">重命名分类</string>
     <string name="modal_del_cat">删除分类</string>
+    <string name="setting_language">语言</string>
+    <string name="setting_navOrder">导航排序</string>
+    <string name="setting_backup">数据备份</string>
+    <string name="setting_trash">回收站</string>
+    <string name="setting_sponsor">赞助支持</string>
+    <string name="setting_privacy">隐私保护</string>
+    <string name="setting_about">关于</string>
 </resources>

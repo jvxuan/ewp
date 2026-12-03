@@ -45,4 +45,11 @@
     <string name="toast_cat_deleted">Category deleted</string>
     <string name="modal_rename_cat">Rename category</string>
     <string name="modal_del_cat">Delete category</string>
+    <string name="setting_language">Language</string>
+    <string name="setting_navOrder">Tab order</string>
+    <string name="setting_backup">Backup</string>
+    <string name="setting_trash">Trash</string>
+    <string name="setting_sponsor">Support</string>
+    <string name="setting_privacy">Privacy</string>
+    <string name="setting_about">About</string>
 </resources>
