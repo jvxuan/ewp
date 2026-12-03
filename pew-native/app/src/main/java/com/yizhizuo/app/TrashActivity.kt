@@ -17,7 +17,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-class TrashActivity : AppCompatActivity() {
+class TrashActivity : BaseActivity() {
 
     private lateinit var repository: ItemRepository
     private lateinit var adapter: TrashAdapter

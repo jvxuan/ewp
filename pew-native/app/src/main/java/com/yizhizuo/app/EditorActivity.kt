@@ -12,7 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 
-class EditorActivity : AppCompatActivity() {
+class EditorActivity : BaseActivity() {
 
     private lateinit var repository: ItemRepository
     private var existing: ItemEntity? = null

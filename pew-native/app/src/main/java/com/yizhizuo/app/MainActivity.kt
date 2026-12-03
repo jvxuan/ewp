@@ -13,7 +13,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -22,7 +21,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
 
     private lateinit var repository: ItemRepository
     private lateinit var adapter: ItemAdapter
@@ -100,6 +99,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         applyTitle()
+        applyNavOrder(nav)
         refresh()
     }
 
@@ -116,6 +116,38 @@ class MainActivity : AppCompatActivity() {
                 else -> R.string.nav_todo
             }
         )
+    }
+
+    private fun navItemId(key: String): Int = when (key) {
+        "note" -> R.id.nav_note
+        "work" -> R.id.nav_work
+        else -> R.id.nav_todo
+    }
+
+    private fun navLabelRes(key: String): Int = when (key) {
+        "note" -> R.string.nav_note
+        "work" -> R.string.nav_work
+        else -> R.string.nav_todo
+    }
+
+    private fun navIcon(key: String): Int = when (key) {
+        "note" -> R.drawable.ic_tab_notes
+        "work" -> R.drawable.ic_tab_work
+        else -> R.drawable.ic_tab_home
+    }
+
+    private fun applyNavOrder(nav: BottomNavigationView) {
+        lifecycleScope.launch {
+            val order = PrefsStore.loadNavOrder(this@MainActivity)
+            val menu = nav.menu
+            menu.clear()
+            order.forEachIndexed { idx, key ->
+                menu.add(android.view.Menu.NONE, navItemId(key), idx, navLabelRes(key))
+                    .setIcon(navIcon(key))
+            }
+            menu.add(android.view.Menu.NONE, R.id.nav_settings, order.size, R.string.nav_settings)
+                .setIcon(R.drawable.ic_tab_settings)
+        }
     }
 
     private fun refresh() {

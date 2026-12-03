@@ -66,4 +66,8 @@
     <string name="backup_import_msg">导入将覆盖当前本地全部记录，确定继续？</string>
     <string name="setting_clear_all">清空本地全部数据</string>
     <string name="clear_msg">将永久清空本地全部记录（含回收站），此操作不可恢复。确定继续？</string>
+    <string name="lang_system">跟随系统</string>
+    <string name="lang_zh">简体中文</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
 </resources>

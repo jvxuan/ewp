@@ -66,4 +66,8 @@
     <string name="backup_import_msg">匯入將覆蓋目前本機全部記錄，確定繼續？</string>
     <string name="setting_clear_all">清空本機全部資料</string>
     <string name="clear_msg">將永久清空本機全部記錄（含回收筒），此操作無法復原。確定繼續？</string>
+    <string name="lang_system">跟隨系統</string>
+    <string name="lang_zh">簡體中文</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
 </resources>

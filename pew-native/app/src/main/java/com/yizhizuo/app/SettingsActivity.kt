@@ -2,16 +2,18 @@ package com.yizhizuo.app
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
+import android.widget.Button
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 
-class SettingsActivity : AppCompatActivity() {
+class SettingsActivity : BaseActivity() {
 
     private lateinit var list: LinearLayout
     private lateinit var repository: ItemRepository
@@ -24,8 +26,8 @@ class SettingsActivity : AppCompatActivity() {
         list = findViewById(R.id.settings_list)
         findViewById<android.widget.ImageButton>(R.id.btn_back).setOnClickListener { finish() }
 
-        addRow(R.string.setting_language) { comingSoon() }
-        addRow(R.string.setting_navOrder) { comingSoon() }
+        addRow(R.string.setting_language) { showLangPicker() }
+        addRow(R.string.setting_navOrder) { showNavOrderPicker() }
         addRow(R.string.setting_backup) {
             startActivity(Intent(this, BackupActivity::class.java))
         }
@@ -52,6 +54,70 @@ class SettingsActivity : AppCompatActivity() {
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
+    }
+
+    private fun showLangPicker() {
+        val keys = listOf(LangPrefs.KEY_SYSTEM, LangPrefs.KEY_ZH, LangPrefs.KEY_ZH_TW, LangPrefs.KEY_EN)
+        val labels = listOf(
+            getString(R.string.lang_system), getString(R.string.lang_zh),
+            getString(R.string.lang_zh_tw), getString(R.string.lang_en)
+        )
+        AlertDialog.Builder(this)
+            .setTitle(R.string.setting_language)
+            .setItems(labels.toTypedArray()) { _, which ->
+                val chosen = keys[which]
+                lifecycleScope.launch {
+                    PrefsStore.saveLang(this@SettingsActivity, chosen)
+                    LangPrefs.current = chosen
+                    recreate()
+                }
+            }
+            .show()
+    }
+
+    private fun navLabel(key: String): String = when (key) {
+        "note" -> getString(R.string.nav_note)
+        "work" -> getString(R.string.nav_work)
+        else -> getString(R.string.nav_todo)
+    }
+
+    private fun showNavOrderPicker() {
+        lifecycleScope.launch {
+            val keys = PrefsStore.loadNavOrder(this@SettingsActivity).toMutableList()
+            val dialog = android.app.Dialog(this@SettingsActivity)
+            dialog.setContentView(R.layout.nav_order_dialog)
+            val list = dialog.findViewById<LinearLayout>(R.id.no_list)
+
+            renderNavOrderRows(list, keys)
+
+            dialog.findViewById<Button>(R.id.no_done).setOnClickListener {
+                lifecycleScope.launch {
+                    PrefsStore.saveNavOrder(this@SettingsActivity, keys)
+                }
+                dialog.dismiss()
+            }
+            dialog.show()
+        }
+    }
+
+    private fun renderNavOrderRows(list: LinearLayout, keys: MutableList<String>) {
+        list.removeAllViews()
+        keys.forEachIndexed { idx, key ->
+            val row = LayoutInflater.from(this).inflate(R.layout.cm_item, list, false)
+            row.findViewById<TextView>(R.id.cm_name).text = navLabel(key)
+            row.findViewById<ImageButton>(R.id.cm_up).isEnabled = idx > 0
+            row.findViewById<ImageButton>(R.id.cm_down).isEnabled = idx < keys.size - 1
+            row.findViewById<ImageButton>(R.id.cm_up).setOnClickListener { moveNavItem(keys, list, idx, -1) }
+            row.findViewById<ImageButton>(R.id.cm_down).setOnClickListener { moveNavItem(keys, list, idx, 1) }
+            list.addView(row)
+        }
+    }
+
+    private fun moveNavItem(keys: MutableList<String>, list: LinearLayout, idx: Int, dir: Int) {
+        val j = idx + dir
+        if (j < 0 || j >= keys.size) return
+        val t = keys[idx]; keys[idx] = keys[j]; keys[j] = t
+        renderNavOrderRows(list, keys)
     }
 
     private fun addRow(labelRes: Int, action: () -> Unit) {
