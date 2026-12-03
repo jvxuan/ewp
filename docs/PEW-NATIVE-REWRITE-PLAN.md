@@ -189,15 +189,22 @@
 - **设置/子页**：设置骨架；回收站入口接通；关于页（静态文案 + 仓库链接 + 版本号）；备份页（导出 JSON 到下载目录、导入 JSON 覆盖本地，格式兼容 H5 备份三表结构）。
 - **资源**：五档启动器图标接入（mdpi/hdpi/xhdpi/xxhdpi/xxxhdpi）；品牌色 `#F3D08B`。
 
-### 待办（M3 / M4，未开工）
+### 已补齐（本轮对齐 H5 v3.32）
 
-- 应用内语言切换（DataStore 存 locale，全局 Context 注入，设置页三选一）。
-- 隐私同意弹窗 + 匿名统计开关 + Supabase 上报（离线默认关；报文仅 did/event/app_version/os/screen/lang）。
-- 赞助页：微信/支付宝收款码 + PayPal/Ko-fi 外链跳转（需素材）。
-- 导航排序：前三（支付/执行/工作）可排序，设置固定第四；DataStore 持久化。
-- 清空本地全部数据（H5 `clearAll`）入口。
-- release 签名打包（复用 `.keystore/pew-release.keystore`，DN `CN=PEW, OU=Mobile, O=PEW, L=Foshan, ST=Guangdong, C=CN`）。
-- 真机/emulator 像素回归：当前仅 aapt2 badging + apksigner 静态校验，间距/字号/选中态需设备回验。
+- 应用内语言切换（DataStore 存 locale，BaseActivity 注入，设置页三选一）。
+- 隐私同意弹窗 + 匿名统计开关 + Supabase 上报（离线默认关；报文 did/event/app_version/os/browser/screen/lang）。
+- 赞助页：微信/支付宝收款码（drawable PNG）+ PayPal/Ko-fi 外链跳转 + 复制地址；三语渠道标签。
+- 导航排序：前三可上下移动，设置固定第四；DataStore 持久化。
+- 清空本地全部数据入口（二次确认）。
+- 启动兜底置顶（对齐 H5 `ensurePinnedPerCategory`：每分类无置顶未完成条目时，首条未完成自动置顶）。
+- 隐私政策静态页（三语章节正文，intro + sections + contact）；隐私中心政策入口跳转该页。
+- 备份页「同步到云端 / 开发中」占位行。
+
+### 待办（M4 收尾）
+
+- release 签名打包（复用 `.keystore/pew-release.keystore`，DN `CN=PEW, OU=Mobile, O=PEW, L=Foshan, ST=Guangdong, C=CN`；versionCode 332 / versionName 3.32）。
+- 真机/emulator 像素回归：当前仅 aapt2 badging + apksigner 静态校验；语言 locale 注入、底导动态重排、备份 SAF 读写、清空后刷新链路均仅编译期校验，需设备回验。
+- 次要文案缺口（不影响主流程）：空态文案 H5 分 homeAll/homeCat/notesAll/notesCat 四组，原生统一为两句；备份导出目录提示 `exportHint`（H5 本身未渲染元素）。
 
 ### 环境约束（已验证走不通）
 
