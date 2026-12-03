@@ -1,14 +1,18 @@
 package com.yizhizuo.app
 
 import android.content.Intent
+import android.app.Dialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.Button
+import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -72,7 +76,7 @@ class MainActivity : AppCompatActivity() {
             )
         }
         findViewById<ImageButton>(R.id.btn_manage).setOnClickListener {
-            Toast.makeText(this, R.string.common_coming_soon, Toast.LENGTH_SHORT).show()
+            openCatManager()
         }
 
         val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
@@ -295,6 +299,94 @@ class MainActivity : AppCompatActivity() {
         if (!id.isNullOrBlank()) intent.putExtra(EditorActivity.EXTRA_ID, id)
         startActivity(intent)
     }
+
+    /** 当前页分类池：标配分类 + 记录中已出现的自定义分类。 */
+    private fun catPool(): List<String> {
+        val preset = ItemRepository.presetCats(currentKind)
+        val existing = active.map { it.category }.filter { it.isNotBlank() }.distinct()
+        return LinkedHashSet<String>().apply { addAll(preset); addAll(existing) }.toList()
+    }
+
+    private fun openCatManager() {
+        val dialog = Dialog(this)
+        dialog.setContentView(R.layout.cat_manager)
+        val list = dialog.findViewById<LinearLayout>(R.id.cm_list)
+        val input = dialog.findViewById<EditText>(R.id.cm_input)
+
+        dialog.findViewById<ImageButton>(R.id.cm_close).setOnClickListener { dialog.dismiss() }
+
+        fun renderList() {
+            list.removeAllViews()
+            val cats = catPool()
+            cats.forEachIndexed { idx, c ->
+                val row = LayoutInflater.from(this)
+                    .inflate(R.layout.cm_item, list, false)
+                row.findViewById<TextView>(R.id.cm_name).text = CatLabels.label(this, c)
+                row.findViewById<ImageButton>(R.id.cm_up).isEnabled = idx > 0
+                row.findViewById<ImageButton>(R.id.cm_down).isEnabled = idx < cats.size - 1
+                row.findViewById<ImageButton>(R.id.cm_rename).setOnClickListener { renameCat(c) }
+                row.findViewById<ImageButton>(R.id.cm_del).setOnClickListener { deleteCat(c, cats) }
+                list.addView(row)
+            }
+        }
+
+        dialog.findViewById<Button>(R.id.cm_add).setOnClickListener {
+            val name = input.text.toString().trim()
+            if (name.isBlank()) {
+                toast(R.string.toast_name_empty); return@setOnClickListener
+            }
+            if (catPool().any { it == name || CatLabels.label(this, it) == name }) {
+                toast(R.string.toast_cat_exists); return@setOnClickListener
+            }
+            input.setText("")
+            Toast.makeText(this, R.string.common_coming_soon, Toast.LENGTH_SHORT).show()
+        }
+
+        renderList()
+        dialog.show()
+    }
+
+    private fun renameCat(from: String) {
+        val current = CatLabels.label(this, from)
+        val input = EditText(this).apply { setText(current); setPadding(dp(14), dp(10), dp(14), dp(10)) }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.modal_rename_cat)
+            .setView(input)
+            .setPositiveButton(R.string.confirm) { _, _ ->
+                val to = input.text.toString().trim()
+                if (to.isBlank()) { toast(R.string.toast_name_empty); return@setPositiveButton }
+                if (to == from || to == current) return@setPositiveButton
+                if (catPool().any { it == to || CatLabels.label(this, it) == to }) {
+                    toast(R.string.toast_cat_exists); return@setPositiveButton
+                }
+                lifecycleScope.launch {
+                    repository.renameCategory(currentKind, from, to)
+                    toast(R.string.toast_renamed)
+                    refresh()
+                }
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun deleteCat(cat: String, cats: List<String>) {
+        if (cats.size <= 1) { toast(R.string.toast_one_cat); return }
+        val fallback = cats.first { it != cat }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.modal_del_cat)
+            .setMessage(getString(R.string.trash_forever_msg))
+            .setPositiveButton(R.string.delete) { _, _ ->
+                lifecycleScope.launch {
+                    repository.deleteCategory(currentKind, cat, fallback)
+                    toast(R.string.toast_cat_deleted)
+                    refresh()
+                }
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun toast(res: Int) = Toast.makeText(this, res, Toast.LENGTH_SHORT).show()
 
     private fun sortCmp(a: ItemEntity, b: ItemEntity): Int {
         if (a.done != b.done) return if (a.done) 1 else -1

@@ -127,6 +127,18 @@ class ItemRepository(private val dao: ItemDao) {
     suspend fun existingCategories(kind: String): List<String> =
         dao.allActive().filter { it.kind == kind }.map { it.category }.distinct()
 
+    /** 分类改名：同步当前表内所有记录的分类归属。 */
+    suspend fun renameCategory(kind: String, from: String, to: String) {
+        dao.allActive().filter { it.kind == kind && it.category == from }
+            .forEach { dao.upsert(it.copy(category = to)) }
+    }
+
+    /** 删除分类：当前表内记录归入兜底分类。 */
+    suspend fun deleteCategory(kind: String, cat: String, fallback: String) {
+        dao.allActive().filter { it.kind == kind && it.category == cat }
+            .forEach { dao.upsert(it.copy(category = fallback)) }
+    }
+
     /** 排序模式：交换相邻两条记录的次序。 */
     suspend fun swapOrder(a: ItemEntity, b: ItemEntity) {
         dao.upsert(a.copy(sortOrder = b.sortOrder))

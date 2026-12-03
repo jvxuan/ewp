@@ -37,4 +37,12 @@
     <string name="sort_adjust">Reorder</string>
     <string name="sort_cancel">Cancel</string>
     <string name="sort_done">Done</string>
+    <string name="action_rename">Rename</string>
+    <string name="toast_name_empty">Name cannot be empty</string>
+    <string name="toast_cat_exists">This category already exists</string>
+    <string name="toast_one_cat">Keep at least one category</string>
+    <string name="toast_renamed">Renamed</string>
+    <string name="toast_cat_deleted">Category deleted</string>
+    <string name="modal_rename_cat">Rename category</string>
+    <string name="modal_del_cat">Delete category</string>
 </resources>

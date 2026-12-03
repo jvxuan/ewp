@@ -37,4 +37,12 @@
     <string name="sort_adjust">調整排序</string>
     <string name="sort_cancel">取消</string>
     <string name="sort_done">完成</string>
+    <string name="action_rename">改名</string>
+    <string name="toast_name_empty">名稱不能為空</string>
+    <string name="toast_cat_exists">該分類已存在</string>
+    <string name="toast_one_cat">至少保留一個分類</string>
+    <string name="toast_renamed">已改名</string>
+    <string name="toast_cat_deleted">已刪除分類</string>
+    <string name="modal_rename_cat">重新命名分類</string>
+    <string name="modal_del_cat">刪除分類</string>
 </resources>
