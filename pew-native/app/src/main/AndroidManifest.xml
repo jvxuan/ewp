@@ -37,5 +37,9 @@
         <activity
             android:name=".BackupActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".PrivacyActivity"
+            android:exported="false" />
     </application>
 </manifest>

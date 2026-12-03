@@ -36,7 +36,9 @@ class SettingsActivity : BaseActivity() {
         }
         addRow(R.string.setting_clear_all) { confirmClearAll() }
         addRow(R.string.setting_sponsor) { comingSoon() }
-        addRow(R.string.setting_privacy) { comingSoon() }
+        addRow(R.string.setting_privacy) {
+            startActivity(Intent(this, PrivacyActivity::class.java))
+        }
         addRow(R.string.setting_about) {
             startActivity(Intent(this, AboutActivity::class.java))
         }

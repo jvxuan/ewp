@@ -101,6 +101,24 @@ class MainActivity : BaseActivity() {
         applyTitle()
         applyNavOrder(nav)
         refresh()
+        checkConsent()
+    }
+
+    private fun checkConsent() {
+        lifecycleScope.launch {
+            if (PrefsStore.hasConsent(this@MainActivity)) return@launch
+            AlertDialog.Builder(this@MainActivity)
+                .setTitle(R.string.setting_privacy)
+                .setMessage(R.string.privacy_summary)
+                .setCancelable(false)
+                .setPositiveButton(R.string.consent_agree) { _, _ ->
+                    lifecycleScope.launch { PrefsStore.setConsentAgreed(this@MainActivity, true) }
+                }
+                .setNegativeButton(R.string.consent_decline) { _, _ ->
+                    Toast.makeText(this@MainActivity, R.string.consent_decline_notice, Toast.LENGTH_SHORT).show()
+                }
+                .show()
+        }
     }
 
     override fun onResume() {

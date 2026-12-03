@@ -70,4 +70,14 @@
     <string name="lang_zh">简体中文</string>
     <string name="lang_zh_tw">繁體中文</string>
     <string name="lang_en">English</string>
+    <string name="privacy_summary">PEW 是一款本地待办与记录工具，不要求注册账号。你录入的内容仅保存在本机；在你同意后，仅会上传匿名使用统计（不含条目文字）。请阅读并同意隐私政策后继续使用。</string>
+    <string name="consent_agree">同意并继续</string>
+    <string name="consent_decline">拒绝</string>
+    <string name="consent_decline_notice">需同意隐私政策后才能使用本应用</string>
+    <string name="analytics_on">开启</string>
+    <string name="analytics_off">关闭</string>
+    <string name="analytics_toast_on">已开启信息收集</string>
+    <string name="analytics_toast_off">已关闭信息收集</string>
+    <string name="analytics_desc">开启后仅上传匿名设备与版本信息（系统、浏览器、屏幕、语言、应用版本），不记录页面访问与条目数量，也不含任何条目文字；关闭则不上报任何使用数据。</string>
+    <string name="setting_analytics">信息收集</string>
 </resources>
