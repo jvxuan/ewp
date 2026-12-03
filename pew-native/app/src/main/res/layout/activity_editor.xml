@@ -3,73 +3,129 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#f7f7f8">
+    android:background="@color/bg">
 
-    <EditText
-        android:id="@+id/input_title"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/title"
-        android:textSize="15sp"
-        android:background="@drawable/input_box"
-        android:padding="12dp" />
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@color/panel"
+        android:paddingStart="12dp"
+        android:paddingEnd="16dp">
 
-    <EditText
-        android:id="@+id/input_body"
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/back" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btn_save"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:background="@drawable/btn_primary"
+            android:textColor="@color/panel"
+            android:textSize="13sp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/save" />
+    </LinearLayout>
+
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:hint="@string/body"
-        android:textSize="15sp"
-        android:gravity="top"
-        android:layout_marginTop="12dp"
-        android:background="@drawable/input_box"
-        android:padding="12dp" />
+        android:layout_weight="1">
 
-    <TextView
-        android:id="@+id/cat_picker"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/category"
-        android:textSize="14sp"
-        android:textColor="@color/text"
-        android:background="@drawable/input_box"
-        android:padding="12dp"
-        android:layout_marginTop="12dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-    <Switch
-        android:id="@+id/switch_pinned"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/pinned"
-        android:layout_marginTop="12dp" />
+            <EditText
+                android:id="@+id/input_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/title"
+                android:textSize="15sp"
+                android:background="@drawable/input_box"
+                android:padding="12dp" />
+
+            <EditText
+                android:id="@+id/input_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="180dp"
+                android:hint="@string/body"
+                android:textSize="15sp"
+                android:gravity="top"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/input_box"
+                android:padding="12dp" />
+
+            <LinearLayout
+                android:id="@+id/cat_picker"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/input_box"
+                android:padding="12dp"
+                android:layout_marginTop="12dp">
+
+                <TextView
+                    android:id="@+id/cat_picker_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="14sp"
+                    android:textColor="@color/text" />
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_arrow_down"
+                    android:contentDescription="@string/category" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/input_box"
+                android:padding="10dp"
+                android:layout_marginTop="12dp">
+
+                <Switch
+                    android:id="@+id/switch_pinned"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pinned" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="16dp">
-
-        <Button
-            android:id="@+id/btn_back"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:text="@string/back" />
+        android:padding="16dp">
 
         <Button
             android:id="@+id/btn_delete"
-            android:layout_width="0dp"
-            android:layout_weight="1"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@drawable/btn_normal"
+            android:textColor="@color/danger"
             android:text="@string/delete" />
-
-        <Button
-            android:id="@+id/btn_save"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:text="@string/save" />
     </LinearLayout>
 </LinearLayout>

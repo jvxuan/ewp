@@ -3,6 +3,7 @@ package com.yizhizuo.app
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
@@ -16,8 +17,7 @@ class EditorActivity : AppCompatActivity() {
     private lateinit var repository: ItemRepository
     private var existing: ItemEntity? = null
     private var selectedCat: String? = null
-
-    private lateinit var catPicker: TextView
+    private lateinit var catName: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,7 +27,8 @@ class EditorActivity : AppCompatActivity() {
 
         val titleInput = findViewById<EditText>(R.id.input_title)
         val bodyInput = findViewById<EditText>(R.id.input_body)
-        catPicker = findViewById(R.id.cat_picker)
+        val picker = findViewById<LinearLayout>(R.id.cat_picker)
+        catName = findViewById(R.id.cat_picker_name)
         val pinnedSwitch = findViewById<Switch>(R.id.switch_pinned)
         val kind = intent.getStringExtra(EXTRA_KIND) ?: MainActivity.KIND_TODO
         val itemId = intent.getStringExtra(EXTRA_ID)
@@ -49,7 +50,7 @@ class EditorActivity : AppCompatActivity() {
             refreshCatLabel()
         }
 
-        catPicker.setOnClickListener { openCatPicker(kind) }
+        picker.setOnClickListener { openCatPicker(kind) }
 
         findViewById<Button>(R.id.btn_save).setOnClickListener {
             val title = titleInput.text.toString().trim()
@@ -84,7 +85,7 @@ class EditorActivity : AppCompatActivity() {
     }
 
     private fun refreshCatLabel() {
-        selectedCat?.let { catPicker.text = CatLabels.label(this, it) }
+        selectedCat?.let { catName.text = CatLabels.label(this, it) }
     }
 
     private fun openCatPicker(kind: String) {
