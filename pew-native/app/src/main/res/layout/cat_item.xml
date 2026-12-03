@@ -9,11 +9,12 @@
     android:paddingTop="12dp"
     android:paddingBottom="12dp">
 
-    <View
+    <ImageView
         android:id="@+id/cat_icon"
         android:layout_width="16dp"
         android:layout_height="16dp"
-        android:layout_marginEnd="6dp" />
+        android:layout_marginEnd="6dp"
+        android:contentDescription="null" />
 
     <TextView
         android:id="@+id/cat_name"

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -30,6 +31,10 @@ class MainActivity : AppCompatActivity() {
     private var active: List<ItemEntity> = emptyList()
     private var collectJob: Job? = null
 
+    private var sortMode = false
+    private var sortSnapshot: Map<String, Int?> = emptyMap()
+    private lateinit var sortBar: LinearLayout
+
     companion object {
         const val KIND_TODO = "todo"
         const val KIND_NOTE = "note"
@@ -49,13 +54,15 @@ class MainActivity : AppCompatActivity() {
             onClick = { openEditor(it.id) },
             onToggleDone = { item, checked ->
                 lifecycleScope.launch { repository.toggleDone(item, checked) }
-            }
+            },
+            onMove = { id, dir -> moveRow(id, dir) }
         )
         list.adapter = adapter
 
         emptyView = findViewById(R.id.empty_view)
         topTitle = findViewById(R.id.top_title)
         catBar = findViewById(R.id.cat_bar)
+        sortBar = findViewById(R.id.sort_bar)
 
         findViewById<ImageButton>(R.id.btn_add).setOnClickListener {
             startActivity(
@@ -70,6 +77,7 @@ class MainActivity : AppCompatActivity() {
 
         val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
         nav.setOnItemSelectedListener { item ->
+            resetSort()
             currentKind = when (item.itemId) {
                 R.id.nav_todo -> KIND_TODO
                 R.id.nav_note -> KIND_NOTE
@@ -129,15 +137,27 @@ class MainActivity : AppCompatActivity() {
         val view = LayoutInflater.from(this)
             .inflate(R.layout.cat_item, catBar, false)
         val name = view.findViewById<TextView>(R.id.cat_name)
+        val icon = view.findViewById<ImageView>(R.id.cat_icon)
         name.text = label
+        icon.setImageResource(
+            if (key == ALL_CAT) R.drawable.ic_cat_all else CatIcons.res(key)
+        )
         if (selected) {
-            view.background = getDrawable(R.drawable.cat_item_active)
-            name.setTextColor(getColor(R.color.brand))
+            if (key == ALL_CAT) {
+                view.background = getDrawable(R.drawable.btn_primary)
+                name.setTextColor(getColor(R.color.panel))
+                icon.imageTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.panel))
+            } else {
+                view.background = getDrawable(R.drawable.cat_item_active)
+                name.setTextColor(getColor(R.color.brand))
+                icon.imageTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.brand))
+            }
         } else {
             view.background = null
             name.setTextColor(getColor(R.color.muted))
         }
         view.setOnClickListener {
+            resetSort()
             currentFilter = key
             renderCatBar(); renderList()
         }
@@ -160,8 +180,110 @@ class MainActivity : AppCompatActivity() {
 
     private fun renderList() {
         val rows = visibleRows()
-        adapter.submit(rows)
+        adapter.submit(rows, currentFilter == ALL_CAT, sortMode)
         emptyView.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
+        renderSortBar(rows)
+    }
+
+    /** 排序栏：仅具体分类可排序；可排序记录多于一条才显示入口。 */
+    private fun renderSortBar(rows: List<ItemEntity>) {
+        sortBar.removeAllViews()
+        if (currentFilter == ALL_CAT) {
+            sortBar.visibility = View.GONE
+            return
+        }
+        if (!sortMode) {
+            val movable = rows.count { !it.pinned && !it.done }
+            if (movable <= 1) {
+                sortBar.visibility = View.GONE
+                return
+            }
+            sortBar.visibility = View.VISIBLE
+            sortBar.addView(sortEntryButton())
+            return
+        }
+        sortBar.visibility = View.VISIBLE
+        sortBar.addView(sortCancelButton())
+        sortBar.addView(sortDoneButton())
+    }
+
+    private fun sortEntryButton(): TextView {
+        val b = TextView(this)
+        b.text = getString(R.string.sort_adjust)
+        b.textSize = 12f
+        b.setTextColor(getColor(R.color.text))
+        b.background = getDrawable(R.drawable.btn_sort_entry)
+        b.setPadding(dp(10), dp(5), dp(10), dp(5))
+        b.setOnClickListener { enterSort() }
+        return b
+    }
+
+    private fun sortCancelButton(): TextView {
+        val b = TextView(this)
+        b.text = getString(R.string.sort_cancel)
+        b.textSize = 13f
+        b.setTextColor(getColor(R.color.text))
+        b.background = getDrawable(R.drawable.btn_normal)
+        b.setPadding(dp(14), dp(9), dp(14), dp(9))
+        b.minHeight = dp(36)
+        b.gravity = android.view.Gravity.CENTER
+        b.setOnClickListener { cancelSort() }
+        return b
+    }
+
+    private fun sortDoneButton(): TextView {
+        val b = TextView(this)
+        b.text = getString(R.string.sort_done)
+        b.textSize = 13f
+        b.setTextColor(getColor(R.color.panel))
+        b.background = getDrawable(R.drawable.btn_primary)
+        b.setPadding(dp(14), dp(9), dp(14), dp(9))
+        b.minHeight = dp(36)
+        b.gravity = android.view.Gravity.CENTER
+        b.setOnClickListener { commitSort() }
+        return b
+    }
+
+    private fun dp(v: Int): Int =
+        (v * resources.displayMetrics.density).toInt()
+
+    private fun resetSort() {
+        sortMode = false
+        sortSnapshot = emptyMap()
+    }
+
+    private fun enterSort() {
+        sortSnapshot = active.associate { it.id to it.sortOrder }
+        sortMode = true
+        renderList()
+    }
+
+    private fun cancelSort() {
+        lifecycleScope.launch {
+            repository.restoreOrder(sortSnapshot)
+            resetSort()
+            refresh()
+        }
+    }
+
+    private fun commitSort() {
+        resetSort()
+        renderList()
+    }
+
+    private fun moveRow(id: String, dir: Int) {
+        val rows = visibleRows()
+        val i = rows.indexOfFirst { it.id == id }
+        if (i < 0) return
+        val item = rows[i]
+        if (item.pinned || item.done) return
+        val j = i + dir
+        if (j < 0 || j >= rows.size) return
+        val other = rows[j]
+        if (other.pinned || other.done) return
+        lifecycleScope.launch {
+            repository.swapOrder(item, other)
+        }
     }
 
     private fun openEditor(id: String?) {

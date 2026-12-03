@@ -33,4 +33,7 @@
     <string name="card_untitled">Untitled</string>
     <string name="action_manage">Manage categories</string>
     <string name="common_coming_soon">Coming soon..</string>
+    <string name="sort_adjust">Reorder</string>
+    <string name="sort_cancel">Cancel</string>
+    <string name="sort_done">Done</string>
 </resources>

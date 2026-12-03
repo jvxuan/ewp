@@ -5,19 +5,25 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 class ItemAdapter(
     private val onClick: (ItemEntity) -> Unit,
-    private val onToggleDone: (ItemEntity, Boolean) -> Unit
+    private val onToggleDone: (ItemEntity, Boolean) -> Unit,
+    private val onMove: (String, Int) -> Unit
 ) : RecyclerView.Adapter<ItemAdapter.VH>() {
 
     private val items = mutableListOf<ItemEntity>()
+    private var overview = false
+    private var sortMode = false
 
-    fun submit(list: List<ItemEntity>) {
+    fun submit(list: List<ItemEntity>, overview: Boolean, sortMode: Boolean) {
         items.clear()
         items.addAll(list)
+        this.overview = overview
+        this.sortMode = sortMode
         notifyDataSetChanged()
     }
 
@@ -27,6 +33,9 @@ class ItemAdapter(
         val body: TextView = view.findViewById(R.id.item_body)
         val category: TextView = view.findViewById(R.id.item_category)
         val check: CheckBox = view.findViewById(R.id.chk_done)
+        val moveCtrl: View = view.findViewById(R.id.move_ctrl)
+        val moveUp: ImageButton = view.findViewById(R.id.move_up)
+        val moveDown: ImageButton = view.findViewById(R.id.move_down)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -38,8 +47,17 @@ class ItemAdapter(
     override fun onBindViewHolder(holder: VH, position: Int) {
         val item = items[position]
         val ctx = holder.itemView.context
+        val locked = sortMode && (item.pinned || item.done)
 
         holder.index.text = (position + 1).toString()
+
+        // 总览隐藏勾选；排序态下可排序条目隐藏勾选，锁定条目保留。
+        val showCheck = when {
+            overview -> false
+            sortMode -> locked
+            else -> true
+        }
+        holder.check.visibility = if (showCheck) View.VISIBLE else View.GONE
         holder.check.setOnCheckedChangeListener(null)
         holder.check.isChecked = item.done
 
@@ -57,10 +75,33 @@ class ItemAdapter(
             holder.title.setTextColor(ctx.getColor(R.color.text))
         }
 
-        holder.itemView.background = if (position == 0) {
-            ctx.getDrawable(R.drawable.card_bg_first)
+        // 排序态：非锁定显示上下箭头，黄边框；锁定保持默认。
+        if (sortMode && !overview) {
+            holder.moveCtrl.visibility = if (locked) View.GONE else View.VISIBLE
+            holder.itemView.background = if (!locked) {
+                ctx.getDrawable(R.drawable.card_bg_sort)
+            } else {
+                ctx.getDrawable(R.drawable.card_bg)
+            }
+            if (!locked) {
+                val prev = items.getOrNull(position - 1)
+                val next = items.getOrNull(position + 1)
+                val upBlocked = prev == null || prev.pinned || prev.done
+                val downBlocked = next == null || next.pinned || next.done
+                holder.moveUp.isEnabled = !upBlocked
+                holder.moveDown.isEnabled = !downBlocked
+                holder.moveUp.alpha = if (upBlocked) 0.35f else 1f
+                holder.moveDown.alpha = if (downBlocked) 0.35f else 1f
+                holder.moveUp.setOnClickListener { onMove(item.id, -1) }
+                holder.moveDown.setOnClickListener { onMove(item.id, 1) }
+            }
         } else {
-            ctx.getDrawable(R.drawable.card_bg)
+            holder.moveCtrl.visibility = View.GONE
+            holder.itemView.background = if (position == 0 && !overview) {
+                ctx.getDrawable(R.drawable.card_bg_first)
+            } else {
+                ctx.getDrawable(R.drawable.card_bg)
+            }
         }
 
         holder.check.setOnCheckedChangeListener { _, checked ->

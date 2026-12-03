@@ -85,6 +85,16 @@
                 android:textSize="14sp"
                 android:textColor="@color/muted"
                 android:text="@string/empty" />
+
+            <LinearLayout
+                android:id="@+id/sort_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:orientation="horizontal"
+                android:gravity="end"
+                android:padding="12dp"
+                android:visibility="gone" />
         </FrameLayout>
     </LinearLayout>
 
@@ -92,5 +102,7 @@
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        app:itemIconTint="@color/nav_tint"
+        app:itemTextColor="@color/nav_tint"
         app:menu="@menu/bottom_menu" />
 </LinearLayout>

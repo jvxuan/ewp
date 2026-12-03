@@ -123,5 +123,22 @@ class ItemRepository(private val dao: ItemDao) {
 
     suspend fun findById(id: String): ItemEntity? = dao.findById(id)
 
+    /** 当前表下已使用过的分类 ID（含自定义），用于编辑器分类选择。 */
+    suspend fun existingCategories(kind: String): List<String> =
+        dao.allActive().filter { it.kind == kind }.map { it.category }.distinct()
+
+    /** 排序模式：交换相邻两条记录的次序。 */
+    suspend fun swapOrder(a: ItemEntity, b: ItemEntity) {
+        dao.upsert(a.copy(sortOrder = b.sortOrder))
+        dao.upsert(b.copy(sortOrder = a.sortOrder))
+    }
+
+    /** 取消排序：按进入前的快照回滚次序。 */
+    suspend fun restoreOrder(snapshot: Map<String, Int?>) {
+        dao.allActive().forEach { e ->
+            if (e.id in snapshot) dao.upsert(e.copy(sortOrder = snapshot[e.id] ?: 0))
+        }
+    }
+
     suspend fun trashCount(): Int = dao.trashCount()
 }

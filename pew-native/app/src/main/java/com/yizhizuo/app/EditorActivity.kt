@@ -4,7 +4,9 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Switch
+import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
@@ -13,6 +15,9 @@ class EditorActivity : AppCompatActivity() {
 
     private lateinit var repository: ItemRepository
     private var existing: ItemEntity? = null
+    private var selectedCat: String? = null
+
+    private lateinit var catPicker: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,7 +27,7 @@ class EditorActivity : AppCompatActivity() {
 
         val titleInput = findViewById<EditText>(R.id.input_title)
         val bodyInput = findViewById<EditText>(R.id.input_body)
-        val categoryInput = findViewById<EditText>(R.id.input_category)
+        catPicker = findViewById(R.id.cat_picker)
         val pinnedSwitch = findViewById<Switch>(R.id.switch_pinned)
         val kind = intent.getStringExtra(EXTRA_KIND) ?: MainActivity.KIND_TODO
         val itemId = intent.getStringExtra(EXTRA_ID)
@@ -34,13 +39,17 @@ class EditorActivity : AppCompatActivity() {
                 existing?.let {
                     titleInput.setText(it.title)
                     bodyInput.setText(it.body)
-                    categoryInput.setText(it.category)
+                    selectedCat = it.category
+                    refreshCatLabel()
                     pinnedSwitch.isChecked = it.pinned
                 }
             }
         } else if (!presetCategory.isNullOrBlank() && presetCategory != MainActivity.ALL_CAT) {
-            categoryInput.setText(presetCategory)
+            selectedCat = presetCategory
+            refreshCatLabel()
         }
+
+        catPicker.setOnClickListener { openCatPicker(kind) }
 
         findViewById<Button>(R.id.btn_save).setOnClickListener {
             val title = titleInput.text.toString().trim()
@@ -55,7 +64,7 @@ class EditorActivity : AppCompatActivity() {
                     kind = kind,
                     title = title,
                     body = body,
-                    category = categoryInput.text.toString().trim(),
+                    category = selectedCat ?: ItemRepository.presetCats(kind).firstOrNull() ?: "",
                     pinned = pinnedSwitch.isChecked
                 )
                 Toast.makeText(this@EditorActivity, R.string.toast_saved, Toast.LENGTH_SHORT).show()
@@ -72,6 +81,26 @@ class EditorActivity : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btn_back).setOnClickListener { finish() }
+    }
+
+    private fun refreshCatLabel() {
+        selectedCat?.let { catPicker.text = CatLabels.label(this, it) }
+    }
+
+    private fun openCatPicker(kind: String) {
+        lifecycleScope.launch {
+            val preset = ItemRepository.presetCats(kind)
+            val existing = repository.existingCategories(kind)
+            val candidates = LinkedHashSet<String>().apply { addAll(preset); addAll(existing) }.toList()
+            val labels = candidates.map { CatLabels.label(this@EditorActivity, it) }.toTypedArray()
+            AlertDialog.Builder(this@EditorActivity)
+                .setTitle(R.string.category)
+                .setItems(labels) { _, which ->
+                    selectedCat = candidates[which]
+                    refreshCatLabel()
+                }
+                .show()
+        }
     }
 
     companion object {
