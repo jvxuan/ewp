@@ -67,6 +67,7 @@
                 android:layout_height="18dp"
                 android:rotation="-90"
                 android:src="@drawable/ic_arrow_down"
+                android:tint="#b8b8b8"
                 android:contentDescription="@string/back" />
         </LinearLayout>
 
