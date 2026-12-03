@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PEW</string>
+    <string name="nav_todo">支付</string>
+    <string name="nav_note">執行</string>
+    <string name="nav_work">工作</string>
+    <string name="add">新增</string>
+    <string name="title">標題</string>
+    <string name="body">內容</string>
+    <string name="category">分類</string>
+    <string name="pinned">首要置頂</string>
+    <string name="save">儲存</string>
+    <string name="delete">刪除</string>
+    <string name="back">返回</string>
+</resources>

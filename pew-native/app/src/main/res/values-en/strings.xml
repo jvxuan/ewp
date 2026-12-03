@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PEW</string>
+    <string name="nav_todo">Pay</string>
+    <string name="nav_note">Notes</string>
+    <string name="nav_work">Work</string>
+    <string name="add">Add</string>
+    <string name="title">Title</string>
+    <string name="body">Content</string>
+    <string name="category">Category</string>
+    <string name="pinned">Pin to top</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="back">Back</string>
+</resources>
