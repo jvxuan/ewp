@@ -80,4 +80,15 @@
     <string name="analytics_toast_off">Data collection disabled</string>
     <string name="analytics_desc">When on, only anonymous device and version info (OS, browser, screen, language, app version) is sent; no page visits or item counts are recorded, and no note or todo text is included. When off, no usage data is uploaded.</string>
     <string name="setting_analytics">Data collection</string>
+    <string name="sponsor_thanks_main">Thanks for using PEW. If it helps, </string>
+    <string name="sponsor_thanks_cta">buy me a coffee ☕</string>
+    <string name="sponsor_wechat">WeChat</string>
+    <string name="sponsor_alipay">Alipay</string>
+    <string name="sponsor_international">International</string>
+    <string name="sponsor_copy">Copy</string>
+    <string name="sponsor_copied">Copied</string>
+    <string name="sponsor_empty">Payment method coming soon</string>
+    <string name="sponsor_paypal">PayPal</string>
+    <string name="sponsor_kofi">Ko-fi</string>
+    <string name="sponsor_crypto">Crypto</string>
 </resources>

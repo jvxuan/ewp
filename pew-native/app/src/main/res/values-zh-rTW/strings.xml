@@ -80,4 +80,15 @@
     <string name="analytics_toast_off">已關閉資訊收集</string>
     <string name="analytics_desc">開啟後僅上傳匿名裝置與版本資訊（系統、瀏覽器、螢幕、語言、應用版本），不記錄頁面存取與項目數量，也不含任何項目文字；關閉則不上報任何使用資料。</string>
     <string name="setting_analytics">資訊收集</string>
+    <string name="sponsor_thanks_main">感謝你使用 PEW，若覺得有幫助，</string>
+    <string name="sponsor_thanks_cta">歡迎請作者喝杯咖啡 ☕</string>
+    <string name="sponsor_wechat">微信</string>
+    <string name="sponsor_alipay">支付寶</string>
+    <string name="sponsor_international">國際</string>
+    <string name="sponsor_copy">複製</string>
+    <string name="sponsor_copied">已複製</string>
+    <string name="sponsor_empty">此渠道收款方式待補充</string>
+    <string name="sponsor_paypal">PayPal</string>
+    <string name="sponsor_kofi">Ko-fi</string>
+    <string name="sponsor_crypto">加密錢包</string>
 </resources>
