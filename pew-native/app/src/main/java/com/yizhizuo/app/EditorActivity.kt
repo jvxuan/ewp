@@ -31,6 +31,14 @@ class EditorActivity : BaseActivity() {
         catName = findViewById(R.id.cat_picker_name)
         val pinnedSwitch = findViewById<SwitchCompat>(R.id.switch_pinned)
         val kind = intent.getStringExtra(EXTRA_KIND) ?: MainActivity.KIND_TODO
+
+        if (kind == MainActivity.KIND_TODO) {
+            bodyInput.setTextSize(14f)
+            bodyInput.setTextColor(getColor(R.color.muted))
+        } else {
+            bodyInput.setTextSize(15f)
+            bodyInput.setTextColor(getColor(R.color.text))
+        }
         val itemId = intent.getStringExtra(EXTRA_ID)
         val presetCategory = intent.getStringExtra(EXTRA_CATEGORY)
 

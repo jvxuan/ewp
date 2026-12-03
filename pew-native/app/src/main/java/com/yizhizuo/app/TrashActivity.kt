@@ -51,7 +51,7 @@ class TrashActivity : BaseActivity() {
         list.adapter = adapter
         emptyView = findViewById(R.id.empty_view)
 
-        findViewById<TextView>(R.id.btn_back).setOnClickListener { finish() }
+        findViewById<android.widget.ImageButton>(R.id.btn_back).setOnClickListener { finish() }
         findViewById<TextView>(R.id.btn_empty).setOnClickListener { confirmEmptyTrash() }
 
         renderChips()

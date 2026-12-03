@@ -41,8 +41,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="16dp"
-            android:textSize="14sp"
-            android:lineSpacingExtra="5dp"
-            android:textColor="@color/text" />
+            android:textSize="12sp"
+            android:lineSpacingExtra="6dp"
+            android:textColor="@color/muted" />
     </ScrollView>
 </LinearLayout>

@@ -40,30 +40,61 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:gravity="center_horizontal"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="32dp"
+            android:paddingBottom="24dp">
+
+            <ImageView
+                android:id="@+id/about_icon"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/about_icon_bg"
+                android:padding="4dp"
+                android:src="@mipmap/ic_launcher"
+                android:contentDescription="PEW" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/text"
+                android:text="PEW" />
+
+            <TextView
+                android:id="@+id/about_version"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="13sp"
+                android:textColor="@color/muted" />
 
             <TextView
                 android:id="@+id/about_desc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="15sp"
-                android:lineSpacingExtra="6dp"
-                android:textColor="@color/text" />
+                android:layout_marginTop="6dp"
+                android:textSize="13sp"
+                android:lineSpacingExtra="5dp"
+                android:gravity="center"
+                android:textColor="@color/muted" />
 
             <TextView
                 android:id="@+id/about_meta"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:textSize="13sp"
-                android:textColor="@color/muted" />
-
-            <TextView
-                android:id="@+id/about_version"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:textSize="13sp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/input_box"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:textSize="12sp"
+                android:lineSpacingExtra="4dp"
+                android:gravity="center"
                 android:textColor="@color/muted" />
         </LinearLayout>
     </ScrollView>

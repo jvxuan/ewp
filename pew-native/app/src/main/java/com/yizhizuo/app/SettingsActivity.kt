@@ -26,22 +26,22 @@ class SettingsActivity : BaseActivity() {
         list = findViewById(R.id.settings_list)
         findViewById<android.widget.ImageButton>(R.id.btn_back).setOnClickListener { finish() }
 
-        addRow(R.string.setting_language) { showLangPicker() }
-        addRow(R.string.setting_navOrder) { showNavOrderPicker() }
-        addRow(R.string.setting_backup) {
+        addRow(R.drawable.ic_set_language, R.string.setting_language) { showLangPicker() }
+        addRow(R.drawable.ic_set_navorder, R.string.setting_navOrder) { showNavOrderPicker() }
+        addRow(R.drawable.ic_set_backup, R.string.setting_backup) {
             startActivity(Intent(this, BackupActivity::class.java))
         }
-        addRow(R.string.setting_trash) {
+        addRow(R.drawable.ic_set_trash, R.string.setting_trash) {
             startActivity(Intent(this, TrashActivity::class.java))
         }
-        addRow(R.string.setting_clear_all) { confirmClearAll() }
-        addRow(R.string.setting_sponsor) {
+        addRow(R.drawable.ic_set_trash, R.string.setting_clear_all) { confirmClearAll() }
+        addRow(R.drawable.ic_set_sponsor, R.string.setting_sponsor) {
             startActivity(Intent(this, SponsorActivity::class.java))
         }
-        addRow(R.string.setting_privacy) {
+        addRow(R.drawable.ic_set_privacy, R.string.setting_privacy) {
             startActivity(Intent(this, PrivacyActivity::class.java))
         }
-        addRow(R.string.setting_about) {
+        addRow(R.drawable.ic_set_about, R.string.setting_about) {
             startActivity(Intent(this, AboutActivity::class.java))
         }
     }
@@ -124,7 +124,7 @@ class SettingsActivity : BaseActivity() {
         renderNavOrderRows(list, keys)
     }
 
-    private fun addRow(labelRes: Int, action: () -> Unit) {
+    private fun addRow(iconRes: Int, labelRes: Int, action: () -> Unit) {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = android.view.Gravity.CENTER_VERTICAL
@@ -139,6 +139,12 @@ class SettingsActivity : BaseActivity() {
             layoutParams = lp
             setOnClickListener { action() }
         }
+        val icon = ImageView(this).apply {
+            setImageResource(iconRes)
+            layoutParams = LinearLayout.LayoutParams(dp(20), dp(20)).apply {
+                marginEnd = dp(8)
+            }
+        }
         val label = TextView(this).apply {
             text = getString(labelRes)
             textSize = 14f
@@ -150,6 +156,7 @@ class SettingsActivity : BaseActivity() {
             rotation = -90f
             layoutParams = LinearLayout.LayoutParams(dp(18), dp(18))
         }
+        row.addView(icon)
         row.addView(label)
         row.addView(arrow)
         list.addView(row)
