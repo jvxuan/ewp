@@ -395,6 +395,7 @@ class MainActivity : AppCompatActivity() {
                 lifecycleScope.launch {
                     repository.renameCategory(currentKind, from, to)
                     repository.renameCatMeta(currentKind, from, to)
+                    if (currentFilter == from) currentFilter = to
                     toast(R.string.toast_renamed)
                     refresh()
                 }
@@ -413,6 +414,7 @@ class MainActivity : AppCompatActivity() {
                 lifecycleScope.launch {
                     repository.deleteCategory(currentKind, cat, fallback)
                     repository.deleteCatMeta(currentKind, cat, ItemRepository.presetCats(currentKind))
+                    if (currentFilter == cat) currentFilter = ALL_CAT
                     toast(R.string.toast_cat_deleted)
                     refresh()
                 }
