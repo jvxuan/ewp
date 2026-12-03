@@ -35,7 +35,7 @@ class TrashActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_trash)
 
-        repository = ItemRepository(AppDb.get(this).itemDao())
+        repository = ItemRepository(AppDb.get(this).itemDao(), AppDb.get(this).catMetaDao())
 
         val list = findViewById<RecyclerView>(R.id.trash_list)
         list.layoutManager = LinearLayoutManager(this)

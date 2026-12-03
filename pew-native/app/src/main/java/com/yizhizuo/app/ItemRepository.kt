@@ -10,7 +10,7 @@ import java.util.UUID
 const val DONE_RETENTION_DAYS = 30L
 private const val TS_PATTERN = "yyyy-MM-dd'T'HH:mm:ss"
 
-class ItemRepository(private val dao: ItemDao) {
+class ItemRepository(private val dao: ItemDao, private val metaDao: CatMetaDao) {
 
     fun observeActive(kind: String): Flow<List<ItemEntity>> = dao.observeActive(kind)
 
@@ -137,6 +137,49 @@ class ItemRepository(private val dao: ItemDao) {
     suspend fun deleteCategory(kind: String, cat: String, fallback: String) {
         dao.allActive().filter { it.kind == kind && it.category == cat }
             .forEach { dao.upsert(it.copy(category = fallback)) }
+    }
+
+    /** 分类池（按手动顺序）：元数据未退役项 ∪ 标配 ∪ 记录中已出现的自定义。 */
+    suspend fun orderedCatPool(kind: String): List<String> {
+        val preset = presetCats(kind)
+        val existing = dao.allActive().filter { it.kind == kind }
+            .map { it.category }.filter { it.isNotBlank() }.distinct()
+        val metas = metaDao.list(kind).filter { !it.retired }
+        val ordered = LinkedHashSet<String>()
+        metas.sortedBy { it.sortOrder }.forEach { ordered.add(it.catId) }
+        preset.forEach { ordered.add(it) }
+        existing.forEach { ordered.add(it) }
+        return ordered.toList()
+    }
+
+    /** 新增自定义分类并落库。 */
+    suspend fun addCustomCat(kind: String, name: String) {
+        val maxOrder = metaDao.list(kind).maxByOrNull { it.sortOrder }?.sortOrder ?: 0
+        metaDao.upsert(CatMetaEntity(kind = kind, catId = name, custom = true, sortOrder = maxOrder + 1))
+    }
+
+    /** 分类改名：同步元数据 ID。 */
+    suspend fun renameCatMeta(kind: String, from: String, to: String) {
+        val meta = metaDao.list(kind).firstOrNull { it.catId == from }
+        metaDao.delete(kind, from)
+        metaDao.upsert(
+            CatMetaEntity(kind = kind, catId = to, custom = meta?.custom ?: false,
+                retired = false, sortOrder = meta?.sortOrder ?: 0)
+        )
+    }
+
+    /** 删除分类元数据；标配退役标记，自定义直接移除。 */
+    suspend fun deleteCatMeta(kind: String, cat: String, preset: List<String>) {
+        if (cat in preset) {
+            metaDao.upsert(CatMetaEntity(kind = kind, catId = cat, custom = false, retired = true))
+        } else {
+            metaDao.delete(kind, cat)
+        }
+    }
+
+    /** 分类顺序落库：按传入列表顺序写入 sortOrder。 */
+    suspend fun persistCatOrder(kind: String, cats: List<String>) {
+        cats.forEachIndexed { i, c -> metaDao.updateOrder(kind, c, i) }
     }
 
     /** 排序模式：交换相邻两条记录的次序。 */

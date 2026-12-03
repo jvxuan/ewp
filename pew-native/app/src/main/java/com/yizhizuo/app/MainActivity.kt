@@ -33,6 +33,7 @@ class MainActivity : AppCompatActivity() {
     private var currentKind: String = KIND_TODO
     private var currentFilter: String = ALL_CAT
     private var active: List<ItemEntity> = emptyList()
+    private var catPool: List<String> = emptyList()
     private var collectJob: Job? = null
 
     private var sortMode = false
@@ -50,7 +51,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        repository = ItemRepository(AppDb.get(this).itemDao())
+        repository = ItemRepository(AppDb.get(this).itemDao(), AppDb.get(this).catMetaDao())
 
         val list = findViewById<RecyclerView>(R.id.list)
         list.layoutManager = LinearLayoutManager(this)
@@ -124,6 +125,10 @@ class MainActivity : AppCompatActivity() {
                 active = rows
                 renderCatBar()
                 renderList()
+                launch {
+                    catPool = repository.orderedCatPool(currentKind)
+                    renderCatBar()
+                }
             }
         }
     }
@@ -131,9 +136,11 @@ class MainActivity : AppCompatActivity() {
     /** 左侧竖向分类栏：首要总览 + 标配/现有分类。 */
     private fun renderCatBar() {
         catBar.removeAllViews()
-        val preset = ItemRepository.presetCats(currentKind)
-        val existing = active.map { it.category }.filter { it.isNotBlank() }.distinct()
-        val cats = LinkedHashSet<String>().apply { addAll(preset); addAll(existing) }
+        val cats = catPool.ifEmpty {
+            val preset = ItemRepository.presetCats(currentKind)
+            val existing = active.map { it.category }.filter { it.isNotBlank() }.distinct()
+            LinkedHashSet<String>().apply { addAll(preset); addAll(existing) }.toList()
+        }
 
         addCatItem(getString(R.string.cat_all), ALL_CAT, currentFilter == ALL_CAT)
         cats.forEach { c ->
@@ -316,15 +323,32 @@ class MainActivity : AppCompatActivity() {
 
         dialog.findViewById<ImageButton>(R.id.cm_close).setOnClickListener { dialog.dismiss() }
 
+        var pool: List<String> = catPool()
+
+        fun moveCat(cats: List<String>, idx: Int, dir: Int) {
+            val j = idx + dir
+            if (j < 0 || j >= cats.size) return
+            val swapped = cats.toMutableList().apply {
+                val t = this[idx]; this[idx] = this[j]; this[j] = t
+            }
+            lifecycleScope.launch {
+                repository.persistCatOrder(currentKind, swapped)
+                pool = swapped
+                refresh(); renderList()
+            }
+        }
+
         fun renderList() {
             list.removeAllViews()
-            val cats = catPool()
+            val cats = pool
             cats.forEachIndexed { idx, c ->
                 val row = LayoutInflater.from(this)
                     .inflate(R.layout.cm_item, list, false)
                 row.findViewById<TextView>(R.id.cm_name).text = CatLabels.label(this, c)
                 row.findViewById<ImageButton>(R.id.cm_up).isEnabled = idx > 0
                 row.findViewById<ImageButton>(R.id.cm_down).isEnabled = idx < cats.size - 1
+                row.findViewById<ImageButton>(R.id.cm_up).setOnClickListener { moveCat(cats, idx, -1) }
+                row.findViewById<ImageButton>(R.id.cm_down).setOnClickListener { moveCat(cats, idx, 1) }
                 row.findViewById<ImageButton>(R.id.cm_rename).setOnClickListener { renameCat(c) }
                 row.findViewById<ImageButton>(R.id.cm_del).setOnClickListener { deleteCat(c, cats) }
                 list.addView(row)
@@ -336,13 +360,21 @@ class MainActivity : AppCompatActivity() {
             if (name.isBlank()) {
                 toast(R.string.toast_name_empty); return@setOnClickListener
             }
-            if (catPool().any { it == name || CatLabels.label(this, it) == name }) {
+            if (pool.any { it == name || CatLabels.label(this, it) == name }) {
                 toast(R.string.toast_cat_exists); return@setOnClickListener
             }
-            input.setText("")
-            Toast.makeText(this, R.string.common_coming_soon, Toast.LENGTH_SHORT).show()
+            lifecycleScope.launch {
+                repository.addCustomCat(currentKind, name)
+                input.setText("")
+                pool = repository.orderedCatPool(currentKind)
+                refresh(); renderList()
+            }
         }
 
+        lifecycleScope.launch {
+            pool = repository.orderedCatPool(currentKind)
+            renderList()
+        }
         renderList()
         dialog.show()
     }
@@ -362,6 +394,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 lifecycleScope.launch {
                     repository.renameCategory(currentKind, from, to)
+                    repository.renameCatMeta(currentKind, from, to)
                     toast(R.string.toast_renamed)
                     refresh()
                 }
@@ -379,6 +412,7 @@ class MainActivity : AppCompatActivity() {
             .setPositiveButton(R.string.delete) { _, _ ->
                 lifecycleScope.launch {
                     repository.deleteCategory(currentKind, cat, fallback)
+                    repository.deleteCatMeta(currentKind, cat, ItemRepository.presetCats(currentKind))
                     toast(R.string.toast_cat_deleted)
                     refresh()
                 }

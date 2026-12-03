@@ -23,7 +23,7 @@ class EditorActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_editor)
 
-        repository = ItemRepository(AppDb.get(this).itemDao())
+        repository = ItemRepository(AppDb.get(this).itemDao(), AppDb.get(this).catMetaDao())
 
         val titleInput = findViewById<EditText>(R.id.input_title)
         val bodyInput = findViewById<EditText>(R.id.input_body)
@@ -90,9 +90,7 @@ class EditorActivity : AppCompatActivity() {
 
     private fun openCatPicker(kind: String) {
         lifecycleScope.launch {
-            val preset = ItemRepository.presetCats(kind)
-            val existing = repository.existingCategories(kind)
-            val candidates = LinkedHashSet<String>().apply { addAll(preset); addAll(existing) }.toList()
+            val candidates = repository.orderedCatPool(kind)
             val labels = candidates.map { CatLabels.label(this@EditorActivity, it) }.toTypedArray()
             AlertDialog.Builder(this@EditorActivity)
                 .setTitle(R.string.category)
