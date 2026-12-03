@@ -55,4 +55,13 @@
     <string name="about_desc">A personal note assistant\nTrack pay / notes / work todos\nwith priorities highlighted\n(Data stays on your device and works offline)</string>
     <string name="about_meta">Open source: github.com/jvxuan/pew</string>
     <string name="about_version">Version</string>
+    <string name="backup_export_all">Export all data (JSON)</string>
+    <string name="backup_import_all">Import backup (JSON)</string>
+    <string name="backup_export">Export</string>
+    <string name="backup_import">Import</string>
+    <string name="backup_exported">All data exported</string>
+    <string name="backup_imported">Backup imported</string>
+    <string name="backup_bad_file">Invalid backup file</string>
+    <string name="backup_import_title">Import backup</string>
+    <string name="backup_import_msg">Importing will overwrite all current local records. Continue?</string>
 </resources>

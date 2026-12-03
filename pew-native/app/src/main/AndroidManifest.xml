@@ -30,5 +30,9 @@
         <activity
             android:name=".AboutActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".BackupActivity"
+            android:exported="false" />
     </application>
 </manifest>

@@ -21,7 +21,9 @@ class SettingsActivity : AppCompatActivity() {
 
         addRow(R.string.setting_language) { comingSoon() }
         addRow(R.string.setting_navOrder) { comingSoon() }
-        addRow(R.string.setting_backup) { comingSoon() }
+        addRow(R.string.setting_backup) {
+            startActivity(Intent(this, BackupActivity::class.java))
+        }
         addRow(R.string.setting_trash) {
             startActivity(Intent(this, TrashActivity::class.java))
         }
