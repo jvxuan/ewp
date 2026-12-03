@@ -9,6 +9,7 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        installCrashHandler()
         MainScope().launch {
             LangPrefs.current = PrefsStore.loadLang(this@App)
             if (PrefsStore.hasConsent(this@App)) {
@@ -16,6 +17,21 @@ class App : Application() {
                 Analytics.track(this@App, if (installed) "launch" else "install")
                 PrefsStore.markInstalled(this@App)
             }
+        }
+    }
+
+    /** 未捕获异常落盘到 filesDir/crash.txt，便于无设备环境下取证；随后转默认处理器。 */
+    private fun installCrashHandler() {
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
+            runCatching {
+                val trace = android.util.Log.getStackTraceString(throwable)
+                filesDir.resolve("crash.txt").writeText(
+                    "thread=${thread.name}\n$trace",
+                    Charsets.UTF_8
+                )
+            }
+            previous?.uncaughtException(thread, throwable)
         }
     }
 

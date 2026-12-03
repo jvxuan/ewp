@@ -4,8 +4,8 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
-import android.widget.Switch
 import android.widget.TextView
+import androidx.appcompat.widget.SwitchCompat
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -29,7 +29,7 @@ class EditorActivity : BaseActivity() {
         val bodyInput = findViewById<EditText>(R.id.input_body)
         val picker = findViewById<LinearLayout>(R.id.cat_picker)
         catName = findViewById(R.id.cat_picker_name)
-        val pinnedSwitch = findViewById<Switch>(R.id.switch_pinned)
+        val pinnedSwitch = findViewById<SwitchCompat>(R.id.switch_pinned)
         val kind = intent.getStringExtra(EXTRA_KIND) ?: MainActivity.KIND_TODO
         val itemId = intent.getStringExtra(EXTRA_ID)
         val presetCategory = intent.getStringExtra(EXTRA_CATEGORY)
