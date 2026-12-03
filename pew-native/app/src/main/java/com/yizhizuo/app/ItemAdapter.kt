@@ -66,6 +66,7 @@ class ItemAdapter(
         holder.body.text = item.body
         holder.body.visibility = if (item.body.isBlank()) View.GONE else View.VISIBLE
         holder.category.text = CatLabels.label(ctx, item.category)
+        holder.category.visibility = if (overview) View.VISIBLE else View.GONE
 
         if (item.done) {
             holder.title.paintFlags = holder.title.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG

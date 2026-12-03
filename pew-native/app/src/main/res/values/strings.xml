@@ -4,6 +4,7 @@
     <string name="nav_todo">支付</string>
     <string name="nav_note">执行</string>
     <string name="nav_work">工作</string>
+    <string name="nav_settings">设置</string>
     <string name="add">新增</string>
     <string name="title">标题</string>
     <string name="body">内容</string>
