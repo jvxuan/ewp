@@ -41,4 +41,13 @@ interface ItemDao {
 
     @Query("SELECT COUNT(*) FROM items WHERE deleted = 1")
     suspend fun trashCount(): Int
+
+    @Query("SELECT * FROM items")
+    suspend fun all(): List<ItemEntity>
+
+    @Query("DELETE FROM items")
+    suspend fun clearAll()
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(items: List<ItemEntity>)
 }

@@ -1,6 +1,8 @@
 package com.yizhizuo.app
 
 import kotlinx.coroutines.flow.Flow
+import org.json.JSONArray
+import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -196,4 +198,83 @@ class ItemRepository(private val dao: ItemDao, private val metaDao: CatMetaDao) 
     }
 
     suspend fun trashCount(): Int = dao.trashCount()
+
+    /** 导出全部记录为兼容 H5 备份格式的 JSON（todos / notes / workNotes）。 */
+    suspend fun exportAll(): JSONObject {
+        val root = JSONObject()
+        root.put("todos", itemsArray(KIND_TODO))
+        root.put("notes", itemsArray(KIND_NOTE))
+        root.put("workNotes", itemsArray(KIND_WORK))
+        return root
+    }
+
+    private suspend fun itemsArray(kind: String): JSONArray {
+        val arr = JSONArray()
+        dao.all().filter { it.kind == kind }.forEach { item ->
+            val o = JSONObject()
+            o.put("id", item.id)
+            if (kind == KIND_TODO) {
+                o.put("text", item.title); o.put("note", item.body)
+            } else {
+                o.put("title", item.title); o.put("content", item.body)
+            }
+            o.put("category", item.category)
+            o.put("done", item.done)
+            o.put("deleted", item.deleted)
+            o.put("pinned", item.pinned)
+            o.put("order", item.sortOrder)
+            o.put("created_at", item.createdAt)
+            o.put("updated_at", item.updatedAt)
+            item.doneAt?.let { o.put("done_at", it) }
+            arr.put(o)
+        }
+        return arr
+    }
+
+    /** 导入备份：清空本地后按 H5 备份格式解析三表，并补录自定义分类元数据。 */
+    suspend fun importBackup(payload: JSONObject) {
+        dao.clearAll()
+        val imported = mutableListOf<ItemEntity>()
+        imported += parseArray(payload.optJSONArray("todos"), KIND_TODO)
+        imported += parseArray(payload.optJSONArray("notes"), KIND_NOTE)
+        imported += parseArray(payload.optJSONArray("workNotes"), KIND_WORK)
+        dao.insertAll(imported)
+        // 补录备份中出现的非标配自定义分类元数据。
+        imported.forEach { item ->
+            val preset = presetCats(item.kind)
+            if (item.category.isNotBlank() && item.category !in preset) {
+                metaDao.upsert(
+                    CatMetaEntity(kind = item.kind, catId = item.category, custom = true)
+                )
+            }
+        }
+    }
+
+    private fun parseArray(arr: JSONArray?, kind: String): List<ItemEntity> {
+        val list = mutableListOf<ItemEntity>()
+        arr ?: return list
+        for (i in 0 until arr.length()) {
+            val o = arr.optJSONObject(i) ?: continue
+            val title = if (kind == KIND_TODO) o.optString("text") else o.optString("title")
+            val body = if (kind == KIND_TODO) o.optString("note") else o.optString("content")
+            val cat = o.optString("category").ifBlank { presetCats(kind).firstOrNull() ?: "" }
+            list.add(
+                ItemEntity(
+                    id = o.optString("id").ifBlank { UUID.randomUUID().toString() },
+                    kind = kind,
+                    title = title,
+                    body = body,
+                    category = cat,
+                    done = o.optBoolean("done"),
+                    pinned = o.optBoolean("pinned"),
+                    sortOrder = o.optInt("order", 0),
+                    createdAt = o.optString("created_at").ifBlank { now() },
+                    updatedAt = o.optString("updated_at").ifBlank { now() },
+                    doneAt = o.optString("done_at").takeIf { it.isNotBlank() },
+                    deleted = o.optBoolean("deleted")
+                )
+            )
+        }
+        return list
+    }
 }
