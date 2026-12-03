@@ -202,8 +202,8 @@
 
 ### 待办（M4 收尾）
 
-- release 签名打包（复用 `.keystore/pew-release.keystore`，DN `CN=PEW, OU=Mobile, O=PEW, L=Foshan, ST=Guangdong, C=CN`；versionCode 332 / versionName 3.32）。
-- 真机/emulator 像素回归：当前仅 aapt2 badging + apksigner 静态校验；语言 locale 注入、底导动态重排、备份 SAF 读写、清空后刷新链路均仅编译期校验，需设备回验。
+- release 签名打包：已完成。`.keystore/pew-release.keystore`（别名 pew-release，DN `CN=PEW, OU=Mobile, O=PEW, L=Foshan, ST=Guangdong, C=CN`，SHA-256 `cf36628e…7704e74e`）；`assembleRelease` 后 zipalign + apksigner 签名，v1/v2/v3 scheme 全 true；产物 `PEW-release-v3.32.apk`（versionCode 332 / versionName 3.32）。release 构建已关闭 lint 依赖拉取（本机 Maven TLS/PKIX 不可达）。
+- 真机/emulator 像素回归（待设备，#196）：当前仅 aapt2 badging + apksigner 静态校验；语言 locale 注入、底导动态重排、备份 SAF 读写、清空后刷新链路、兜底置顶/政策页/赞助页视觉均仅编译期校验，需设备回验。
 - 次要文案缺口（不影响主流程）：空态文案 H5 分 homeAll/homeCat/notesAll/notesCat 四组，原生统一为两句；备份导出目录提示 `exportHint`（H5 本身未渲染元素）。
 
 ### 环境约束（已验证走不通）
