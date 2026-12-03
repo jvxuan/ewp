@@ -12,4 +12,5 @@
     <string name="save">儲存</string>
     <string name="delete">刪除</string>
     <string name="back">返回</string>
+    <string name="empty">暫無記錄</string>
 </resources>

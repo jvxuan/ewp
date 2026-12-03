@@ -2,7 +2,10 @@
 <resources>
     <style name="Theme.PEW" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">#0d0d0d</item>
+        <item name="colorPrimaryDark">#ffffff</item>
         <item name="colorOnPrimary">#ffffff</item>
         <item name="colorSecondary">#E8B547</item>
+        <item name="android:statusBarColor">#ffffff</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>
