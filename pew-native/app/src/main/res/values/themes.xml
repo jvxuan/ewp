@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.PEW" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Theme.PEW" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="colorPrimary">#0d0d0d</item>
         <item name="colorPrimaryDark">#ffffff</item>
         <item name="colorOnPrimary">#ffffff</item>
