@@ -27,7 +27,9 @@ class SettingsActivity : AppCompatActivity() {
         }
         addRow(R.string.setting_sponsor) { comingSoon() }
         addRow(R.string.setting_privacy) { comingSoon() }
-        addRow(R.string.setting_about) { comingSoon() }
+        addRow(R.string.setting_about) {
+            startActivity(Intent(this, AboutActivity::class.java))
+        }
     }
 
     private fun addRow(labelRes: Int, action: () -> Unit) {
