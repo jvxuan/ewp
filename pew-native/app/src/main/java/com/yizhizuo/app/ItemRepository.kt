@@ -199,6 +199,8 @@ class ItemRepository(private val dao: ItemDao, private val metaDao: CatMetaDao) 
 
     suspend fun trashCount(): Int = dao.trashCount()
 
+    suspend fun clearAll() = dao.clearAll()
+
     /** 导出全部记录为兼容 H5 备份格式的 JSON（todos / notes / workNotes）。 */
     suspend fun exportAll(): JSONObject {
         val root = JSONObject()

@@ -6,16 +6,21 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 
 class SettingsActivity : AppCompatActivity() {
 
     private lateinit var list: LinearLayout
+    private lateinit var repository: ItemRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
 
+        repository = ItemRepository(AppDb.get(this).itemDao(), AppDb.get(this).catMetaDao())
         list = findViewById(R.id.settings_list)
         findViewById<android.widget.ImageButton>(R.id.btn_back).setOnClickListener { finish() }
 
@@ -27,11 +32,26 @@ class SettingsActivity : AppCompatActivity() {
         addRow(R.string.setting_trash) {
             startActivity(Intent(this, TrashActivity::class.java))
         }
+        addRow(R.string.setting_clear_all) { confirmClearAll() }
         addRow(R.string.setting_sponsor) { comingSoon() }
         addRow(R.string.setting_privacy) { comingSoon() }
         addRow(R.string.setting_about) {
             startActivity(Intent(this, AboutActivity::class.java))
         }
+    }
+
+    private fun confirmClearAll() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.setting_clear_all)
+            .setMessage(R.string.clear_msg)
+            .setPositiveButton(R.string.delete) { _, _ ->
+                lifecycleScope.launch {
+                    repository.clearAll()
+                    Toast.makeText(this@SettingsActivity, R.string.toast_deleted, Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun addRow(labelRes: Int, action: () -> Unit) {

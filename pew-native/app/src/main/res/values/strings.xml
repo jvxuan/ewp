@@ -64,4 +64,6 @@
     <string name="backup_bad_file">备份文件无效</string>
     <string name="backup_import_title">导入备份</string>
     <string name="backup_import_msg">导入将覆盖当前本地全部记录，确定继续？</string>
+    <string name="setting_clear_all">清空本地全部数据</string>
+    <string name="clear_msg">将永久清空本地全部记录（含回收站），此操作不可恢复。确定继续？</string>
 </resources>
