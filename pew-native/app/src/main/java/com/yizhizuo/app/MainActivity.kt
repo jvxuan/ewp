@@ -427,6 +427,6 @@ class MainActivity : AppCompatActivity() {
         if (a.done != b.done) return if (a.done) 1 else -1
         if (a.pinned != b.pinned) return if (b.pinned) 1 else -1
         if (a.sortOrder != b.sortOrder) return a.sortOrder - b.sortOrder
-        return b.updatedAt.compareTo(a.updatedAt)
+        return a.updatedAt.compareTo(b.updatedAt)
     }
 }

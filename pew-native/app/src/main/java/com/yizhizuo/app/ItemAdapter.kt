@@ -99,11 +99,12 @@ class ItemAdapter(
             }
         } else {
             holder.moveCtrl.visibility = View.GONE
-            holder.itemView.background = if (position == 0 && !overview) {
-                ctx.getDrawable(R.drawable.card_bg_first)
-            } else {
-                ctx.getDrawable(R.drawable.card_bg)
+            val bg = when {
+                overview -> R.drawable.card_bg_overview
+                position == 0 -> R.drawable.card_bg_first
+                else -> R.drawable.card_bg
             }
+            holder.itemView.background = ctx.getDrawable(bg)
         }
 
         holder.check.setOnCheckedChangeListener { _, checked ->

@@ -55,7 +55,8 @@ class EditorActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btn_save).setOnClickListener {
             val title = titleInput.text.toString().trim()
             val body = bodyInput.text.toString().trim()
-            if (title.isBlank() && body.isBlank()) {
+            val empty = if (kind == MainActivity.KIND_TODO) title.isBlank() else (title.isBlank() && body.isBlank())
+            if (empty) {
                 Toast.makeText(this, R.string.empty, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
