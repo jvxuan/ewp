@@ -22,10 +22,10 @@ class ItemAdapter(
     }
 
     inner class VH(view: View) : RecyclerView.ViewHolder(view) {
+        val index: TextView = view.findViewById(R.id.item_index)
         val title: TextView = view.findViewById(R.id.item_title)
         val body: TextView = view.findViewById(R.id.item_body)
         val category: TextView = view.findViewById(R.id.item_category)
-        val pin: TextView = view.findViewById(R.id.item_pin)
         val check: CheckBox = view.findViewById(R.id.chk_done)
     }
 
@@ -39,6 +39,7 @@ class ItemAdapter(
         val item = items[position]
         val ctx = holder.itemView.context
 
+        holder.index.text = (position + 1).toString()
         holder.check.setOnCheckedChangeListener(null)
         holder.check.isChecked = item.done
 
@@ -47,8 +48,6 @@ class ItemAdapter(
         holder.body.text = item.body
         holder.body.visibility = if (item.body.isBlank()) View.GONE else View.VISIBLE
         holder.category.text = CatLabels.label(ctx, item.category)
-        holder.pin.visibility = if (item.pinned) View.VISIBLE else View.GONE
-        holder.pin.text = ctx.getString(R.string.cat_all)
 
         if (item.done) {
             holder.title.paintFlags = holder.title.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
@@ -56,6 +55,12 @@ class ItemAdapter(
         } else {
             holder.title.paintFlags = holder.title.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
             holder.title.setTextColor(ctx.getColor(R.color.text))
+        }
+
+        holder.itemView.background = if (position == 0) {
+            ctx.getDrawable(R.drawable.card_bg_first)
+        } else {
+            ctx.getDrawable(R.drawable.card_bg)
         }
 
         holder.check.setOnCheckedChangeListener { _, checked ->

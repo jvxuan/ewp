@@ -62,14 +62,12 @@ class TrashActivity : AppCompatActivity() {
         val bar = findViewById<LinearLayout>(R.id.chip_bar)
         bar.removeAllViews()
         kinds.forEach { (kind, labelRes) ->
-            val btn = Button(this).apply {
+            val tv = TextView(this).apply {
                 setText(labelRes)
                 textSize = 13f
-                minHeight = 32
-                minWidth = 0
-                elevation = 0f
+                gravity = android.view.Gravity.CENTER
                 val pad = (10 * resources.displayMetrics.density).toInt()
-                setPadding(pad, 6, pad, 6)
+                setPadding(pad, 10, pad, 10)
                 setOnClickListener {
                     currentKind = kind
                     renderChips(); refresh()
@@ -87,7 +85,7 @@ class TrashActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
             lp.marginEnd = 8
-            bar.addView(btn, lp)
+            bar.addView(tv, lp)
         }
     }
 

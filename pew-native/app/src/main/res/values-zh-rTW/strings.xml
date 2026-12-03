@@ -31,4 +31,6 @@
     <string name="confirm">確定</string>
     <string name="cancel">取消</string>
     <string name="card_untitled">無標題</string>
+    <string name="action_manage">管理分類</string>
+    <string name="common_coming_soon">開發中..</string>
 </resources>

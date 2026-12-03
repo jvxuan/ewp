@@ -31,4 +31,6 @@
     <string name="confirm">OK</string>
     <string name="cancel">Cancel</string>
     <string name="card_untitled">Untitled</string>
+    <string name="action_manage">Manage categories</string>
+    <string name="common_coming_soon">Coming soon..</string>
 </resources>

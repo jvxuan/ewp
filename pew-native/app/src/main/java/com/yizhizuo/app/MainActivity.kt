@@ -2,8 +2,9 @@ package com.yizhizuo.app
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
-import android.widget.Button
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -11,7 +12,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
@@ -23,7 +23,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var adapter: ItemAdapter
     private lateinit var emptyView: View
     private lateinit var topTitle: TextView
-    private lateinit var chipBar: LinearLayout
+    private lateinit var catBar: LinearLayout
 
     private var currentKind: String = KIND_TODO
     private var currentFilter: String = ALL_CAT
@@ -55,18 +55,17 @@ class MainActivity : AppCompatActivity() {
 
         emptyView = findViewById(R.id.empty_view)
         topTitle = findViewById(R.id.top_title)
-        chipBar = findViewById(R.id.chip_bar)
+        catBar = findViewById(R.id.cat_bar)
 
-        findViewById<FloatingActionButton>(R.id.fab_add).setOnClickListener {
+        findViewById<ImageButton>(R.id.btn_add).setOnClickListener {
             startActivity(
                 Intent(this, EditorActivity::class.java)
                     .putExtra(EditorActivity.EXTRA_KIND, currentKind)
                     .putExtra(EditorActivity.EXTRA_CATEGORY, currentFilter)
             )
         }
-
-        findViewById<TextView>(R.id.btn_trash).setOnClickListener {
-            startActivity(Intent(this, TrashActivity::class.java))
+        findViewById<ImageButton>(R.id.btn_manage).setOnClickListener {
+            Toast.makeText(this, R.string.common_coming_soon, Toast.LENGTH_SHORT).show()
         }
 
         val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
@@ -107,55 +106,42 @@ class MainActivity : AppCompatActivity() {
         collectJob = lifecycleScope.launch {
             repository.observeActive(currentKind).collectLatest { rows ->
                 active = rows
-                renderChips()
+                renderCatBar()
                 renderList()
             }
         }
     }
 
-    /** 分类 chips：标配在前，现有条目反推的自定义分类在后。 */
-    private fun renderChips() {
-        chipBar.removeAllViews()
+    /** 左侧竖向分类栏：首要总览 + 标配/现有分类。 */
+    private fun renderCatBar() {
+        catBar.removeAllViews()
         val preset = ItemRepository.presetCats(currentKind)
         val existing = active.map { it.category }.filter { it.isNotBlank() }.distinct()
         val cats = LinkedHashSet<String>().apply { addAll(preset); addAll(existing) }
 
-        addChip(getString(R.string.cat_all), currentFilter == ALL_CAT) {
-            currentFilter = ALL_CAT
-            renderChips(); renderList()
-        }
+        addCatItem(getString(R.string.cat_all), ALL_CAT, currentFilter == ALL_CAT)
         cats.forEach { c ->
-            addChip(CatLabels.label(this, c), currentFilter == c) {
-                currentFilter = c
-                renderChips(); renderList()
-            }
+            addCatItem(CatLabels.label(this, c), c, currentFilter == c)
         }
     }
 
-    private fun addChip(label: String, selected: Boolean, onClick: () -> Unit) {
-        val btn = Button(this).apply {
-            text = label
-            textSize = 13f
-            minHeight = 32
-            minWidth = 0
-            elevation = 0f
-            setOnClickListener { onClick() }
-            val pad = (10 * resources.displayMetrics.density).toInt()
-            setPadding(pad, 6, pad, 6)
-            if (selected) {
-                setBackgroundResource(R.drawable.chip_selected)
-                setTextColor(getColor(R.color.panel))
-            } else {
-                setBackgroundResource(R.drawable.chip_normal)
-                setTextColor(getColor(R.color.muted))
-            }
+    private fun addCatItem(label: String, key: String, selected: Boolean) {
+        val view = LayoutInflater.from(this)
+            .inflate(R.layout.cat_item, catBar, false)
+        val name = view.findViewById<TextView>(R.id.cat_name)
+        name.text = label
+        if (selected) {
+            view.background = getDrawable(R.drawable.cat_item_active)
+            name.setTextColor(getColor(R.color.brand))
+        } else {
+            view.background = null
+            name.setTextColor(getColor(R.color.muted))
         }
-        val lp = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
-        )
-        lp.marginEnd = 8
-        chipBar.addView(btn, lp)
+        view.setOnClickListener {
+            currentFilter = key
+            renderCatBar(); renderList()
+        }
+        catBar.addView(view)
     }
 
     /** 总览：每分类取排序后首条（且该分类存在未完成）；具体分类：展示该分类全部。 */
