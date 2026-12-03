@@ -93,4 +93,6 @@
     <string name="sponsor_kofi">Ko-fi</string>
     <string name="sponsor_crypto">加密錢包</string>
     <string name="setting_cloud_sync">同步到雲端</string>
+    <string name="copy">複製</string>
+    <string name="crash_title">發生錯誤（可複製回報）</string>
 </resources>

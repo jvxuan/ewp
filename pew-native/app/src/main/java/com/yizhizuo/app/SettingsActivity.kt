@@ -16,13 +16,11 @@ import kotlinx.coroutines.launch
 class SettingsActivity : BaseActivity() {
 
     private lateinit var list: LinearLayout
-    private lateinit var repository: ItemRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
 
-        repository = ItemRepository(AppDb.get(this).itemDao(), AppDb.get(this).catMetaDao())
         list = findViewById(R.id.settings_list)
         findViewById<android.widget.ImageButton>(R.id.btn_back).setOnClickListener { finish() }
 
@@ -34,7 +32,6 @@ class SettingsActivity : BaseActivity() {
         addRow(R.drawable.ic_set_trash, R.string.setting_trash) {
             startActivity(Intent(this, TrashActivity::class.java))
         }
-        addRow(R.drawable.ic_set_trash, R.string.setting_clear_all) { confirmClearAll() }
         addRow(R.drawable.ic_set_sponsor, R.string.setting_sponsor) {
             startActivity(Intent(this, SponsorActivity::class.java))
         }
@@ -44,20 +41,6 @@ class SettingsActivity : BaseActivity() {
         addRow(R.drawable.ic_set_about, R.string.setting_about) {
             startActivity(Intent(this, AboutActivity::class.java))
         }
-    }
-
-    private fun confirmClearAll() {
-        AlertDialog.Builder(this)
-            .setTitle(R.string.setting_clear_all)
-            .setMessage(R.string.clear_msg)
-            .setPositiveButton(R.string.delete) { _, _ ->
-                lifecycleScope.launch {
-                    repository.clearAll()
-                    Toast.makeText(this@SettingsActivity, R.string.toast_deleted, Toast.LENGTH_SHORT).show()
-                }
-            }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
     }
 
     private fun showLangPicker() {
@@ -154,6 +137,7 @@ class SettingsActivity : BaseActivity() {
         val arrow = ImageView(this).apply {
             setImageResource(R.drawable.ic_arrow_down)
             rotation = -90f
+            imageTintList = android.content.res.ColorStateList.valueOf(0xffb8b8b8.toInt())
             layoutParams = LinearLayout.LayoutParams(dp(18), dp(18))
         }
         row.addView(icon)

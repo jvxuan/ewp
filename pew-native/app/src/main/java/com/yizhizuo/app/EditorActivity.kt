@@ -9,6 +9,7 @@ import androidx.appcompat.widget.SwitchCompat
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 
@@ -21,76 +22,80 @@ class EditorActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_editor)
+        try {
+            setContentView(R.layout.activity_editor)
 
-        repository = ItemRepository(AppDb.get(this).itemDao(), AppDb.get(this).catMetaDao())
+            repository = ItemRepository(AppDb.get(this).itemDao(), AppDb.get(this).catMetaDao())
 
-        val titleInput = findViewById<EditText>(R.id.input_title)
-        val bodyInput = findViewById<EditText>(R.id.input_body)
-        val picker = findViewById<LinearLayout>(R.id.cat_picker)
-        catName = findViewById(R.id.cat_picker_name)
-        val pinnedSwitch = findViewById<SwitchCompat>(R.id.switch_pinned)
-        val kind = intent.getStringExtra(EXTRA_KIND) ?: MainActivity.KIND_TODO
+            val titleInput = findViewById<EditText>(R.id.input_title)
+            val bodyInput = findViewById<EditText>(R.id.input_body)
+            val picker = findViewById<LinearLayout>(R.id.cat_picker)
+            catName = findViewById(R.id.cat_picker_name)
+            val pinnedSwitch = findViewById<SwitchCompat>(R.id.switch_pinned)
+            val kind = intent.getStringExtra(EXTRA_KIND) ?: MainActivity.KIND_TODO
 
-        if (kind == MainActivity.KIND_TODO) {
-            bodyInput.setTextSize(14f)
-            bodyInput.setTextColor(getColor(R.color.muted))
-        } else {
-            bodyInput.setTextSize(15f)
-            bodyInput.setTextColor(getColor(R.color.text))
-        }
-        val itemId = intent.getStringExtra(EXTRA_ID)
-        val presetCategory = intent.getStringExtra(EXTRA_CATEGORY)
+            if (kind == MainActivity.KIND_TODO) {
+                bodyInput.setTextSize(14f)
+                bodyInput.setTextColor(ContextCompat.getColor(this, R.color.muted))
+            } else {
+                bodyInput.setTextSize(15f)
+                bodyInput.setTextColor(ContextCompat.getColor(this, R.color.text))
+            }
+            val itemId = intent.getStringExtra(EXTRA_ID)
+            val presetCategory = intent.getStringExtra(EXTRA_CATEGORY)
 
-        if (itemId != null) {
-            lifecycleScope.launch {
-                existing = repository.findById(itemId)
-                existing?.let {
-                    titleInput.setText(it.title)
-                    bodyInput.setText(it.body)
-                    selectedCat = it.category
-                    refreshCatLabel()
-                    pinnedSwitch.isChecked = it.pinned
+            if (itemId != null) {
+                lifecycleScope.launch {
+                    existing = repository.findById(itemId)
+                    existing?.let {
+                        titleInput.setText(it.title)
+                        bodyInput.setText(it.body)
+                        selectedCat = it.category
+                        refreshCatLabel()
+                        pinnedSwitch.isChecked = it.pinned
+                    }
+                }
+            } else if (!presetCategory.isNullOrBlank() && presetCategory != MainActivity.ALL_CAT) {
+                selectedCat = presetCategory
+                refreshCatLabel()
+            }
+
+            picker.setOnClickListener { openCatPicker(kind) }
+
+            findViewById<Button>(R.id.btn_save).setOnClickListener {
+                val title = titleInput.text.toString().trim()
+                val body = bodyInput.text.toString().trim()
+                val empty = if (kind == MainActivity.KIND_TODO) title.isBlank() else (title.isBlank() && body.isBlank())
+                if (empty) {
+                    Toast.makeText(this, R.string.empty, Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                lifecycleScope.launch {
+                    repository.save(
+                        existing = existing,
+                        kind = kind,
+                        title = title,
+                        body = body,
+                        category = selectedCat ?: ItemRepository.presetCats(kind).firstOrNull() ?: "",
+                        pinned = pinnedSwitch.isChecked
+                    )
+                    Toast.makeText(this@EditorActivity, R.string.toast_saved, Toast.LENGTH_SHORT).show()
+                    finish()
                 }
             }
-        } else if (!presetCategory.isNullOrBlank() && presetCategory != MainActivity.ALL_CAT) {
-            selectedCat = presetCategory
-            refreshCatLabel()
-        }
 
-        picker.setOnClickListener { openCatPicker(kind) }
-
-        findViewById<Button>(R.id.btn_save).setOnClickListener {
-            val title = titleInput.text.toString().trim()
-            val body = bodyInput.text.toString().trim()
-            val empty = if (kind == MainActivity.KIND_TODO) title.isBlank() else (title.isBlank() && body.isBlank())
-            if (empty) {
-                Toast.makeText(this, R.string.empty, Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
+            findViewById<Button>(R.id.btn_delete).setOnClickListener {
+                lifecycleScope.launch {
+                    existing?.let { repository.softDelete(it.id) }
+                    Toast.makeText(this@EditorActivity, R.string.toast_deleted, Toast.LENGTH_SHORT).show()
+                    finish()
+                }
             }
-            lifecycleScope.launch {
-                repository.save(
-                    existing = existing,
-                    kind = kind,
-                    title = title,
-                    body = body,
-                    category = selectedCat ?: ItemRepository.presetCats(kind).firstOrNull() ?: "",
-                    pinned = pinnedSwitch.isChecked
-                )
-                Toast.makeText(this@EditorActivity, R.string.toast_saved, Toast.LENGTH_SHORT).show()
-                finish()
-            }
-        }
 
-        findViewById<Button>(R.id.btn_delete).setOnClickListener {
-            lifecycleScope.launch {
-                existing?.let { repository.softDelete(it.id) }
-                Toast.makeText(this@EditorActivity, R.string.toast_deleted, Toast.LENGTH_SHORT).show()
-                finish()
-            }
+            findViewById<Button>(R.id.btn_back).setOnClickListener { finish() }
+        } catch (t: Throwable) {
+            CrashReport.showDialog(this, t)
         }
-
-        findViewById<Button>(R.id.btn_back).setOnClickListener { finish() }
     }
 
     private fun refreshCatLabel() {

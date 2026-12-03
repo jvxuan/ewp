@@ -102,6 +102,7 @@
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        app:itemBackground="@android:color/transparent"
         app:itemIconTint="@color/nav_tint"
         app:itemTextColor="@color/nav_tint"
         app:menu="@menu/bottom_menu" />
