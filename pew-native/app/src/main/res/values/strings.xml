@@ -13,4 +13,22 @@
     <string name="delete">删除</string>
     <string name="back">返回</string>
     <string name="empty">暂无记录</string>
+    <string name="empty_cat">该分类暂无记录</string>
+    <string name="cat_all">首要</string>
+    <string name="cat_uncat">未分类</string>
+    <string name="trash">回收站</string>
+    <string name="trash_restore">恢复</string>
+    <string name="trash_forever">彻底删除</string>
+    <string name="trash_empty">回收站为空</string>
+    <string name="trash_empty_bin">清空回收站</string>
+    <string name="trash_empty_msg">将永久删除回收站中的全部记录？此操作不可恢复。</string>
+    <string name="trash_forever_msg">将永久删除这条记录？此操作不可恢复。</string>
+    <string name="trash_count">共 %1$d 条</string>
+    <string name="trash_auto_note">（勾选完成满30天后自动移入回收站）</string>
+    <string name="toast_restored">已恢复</string>
+    <string name="toast_deleted">已删除</string>
+    <string name="toast_saved">已保存</string>
+    <string name="confirm">确定</string>
+    <string name="cancel">取消</string>
+    <string name="card_untitled">无标题</string>
 </resources>

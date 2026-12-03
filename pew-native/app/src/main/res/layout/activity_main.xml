@@ -4,28 +4,54 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#f7f7f8">
+    android:background="@color/bg">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:background="#ffffff"
+        android:background="@color/panel"
         android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:paddingEnd="12dp"
         android:paddingTop="14dp"
         android:paddingBottom="14dp">
 
         <TextView
             android:id="@+id/top_title"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:textSize="18sp"
-            android:textColor="#0d0d0d"
+            android:textColor="@color/text"
             android:textStyle="bold"
             android:text="@string/nav_todo" />
+
+        <TextView
+            android:id="@+id/btn_trash"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:textColor="@color/muted"
+            android:padding="6dp"
+            android:text="@string/trash" />
     </LinearLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/chip_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp" />
+    </HorizontalScrollView>
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -44,7 +70,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:textSize="14sp"
-            android:textColor="#8e8e8e"
+            android:textColor="@color/muted"
             android:text="@string/empty" />
     </FrameLayout>
 
@@ -55,9 +81,9 @@
         android:layout_gravity="end"
         android:layout_margin="16dp"
         android:src="@android:drawable/ic_input_add"
-        app:backgroundTint="#ffffff"
+        app:backgroundTint="@color/panel"
         app:borderWidth="1dp"
-        app:tint="#0d0d0d"
+        app:tint="@color/text"
         android:contentDescription="@string/add" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView

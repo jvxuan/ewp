@@ -18,5 +18,9 @@
         <activity
             android:name=".EditorActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".TrashActivity"
+            android:exported="false" />
     </application>
 </manifest>

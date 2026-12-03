@@ -13,4 +13,22 @@
     <string name="delete">Delete</string>
     <string name="back">Back</string>
     <string name="empty">No records</string>
+    <string name="empty_cat">No records in this category.</string>
+    <string name="cat_all">Primary</string>
+    <string name="cat_uncat">Uncategorized</string>
+    <string name="trash">Trash</string>
+    <string name="trash_restore">Restore</string>
+    <string name="trash_forever">Delete forever</string>
+    <string name="trash_empty">Trash is empty</string>
+    <string name="trash_empty_bin">Empty trash</string>
+    <string name="trash_empty_msg">Permanently delete all records in trash? This cannot be undone.</string>
+    <string name="trash_forever_msg">Permanently delete this record? This cannot be undone.</string>
+    <string name="trash_count">%1$d items</string>
+    <string name="trash_auto_note">(Completed records move to trash automatically 30 days after being checked)</string>
+    <string name="toast_restored">Restored</string>
+    <string name="toast_deleted">Deleted</string>
+    <string name="toast_saved">Saved</string>
+    <string name="confirm">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="card_untitled">Untitled</string>
 </resources>
