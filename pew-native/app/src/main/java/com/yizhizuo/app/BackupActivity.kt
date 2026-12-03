@@ -8,7 +8,6 @@ import android.widget.ImageButton
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -81,7 +80,7 @@ class BackupActivity : BaseActivity() {
             }
             Toast.makeText(
                 this@BackupActivity,
-                if (success) R.string.backup_exported else R.string.backup_exported,
+                if (success) R.string.backup_exported else R.string.backup_export_failed,
                 Toast.LENGTH_SHORT
             ).show()
         }

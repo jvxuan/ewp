@@ -62,6 +62,7 @@
     <string name="backup_exported">All data exported</string>
     <string name="backup_imported">Backup imported</string>
     <string name="backup_bad_file">Invalid backup file</string>
+    <string name="backup_export_failed">Export failed, please check storage</string>
     <string name="backup_import_title">Import backup</string>
     <string name="backup_import_msg">Importing will overwrite all current local records. Continue?</string>
     <string name="setting_clear_all">Clear all local data</string>

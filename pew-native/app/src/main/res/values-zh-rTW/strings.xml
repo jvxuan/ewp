@@ -62,6 +62,7 @@
     <string name="backup_exported">已匯出全部資料</string>
     <string name="backup_imported">已匯入備份</string>
     <string name="backup_bad_file">備份檔案無效</string>
+    <string name="backup_export_failed">匯出失敗，請檢查儲存空間</string>
     <string name="backup_import_title">匯入備份</string>
     <string name="backup_import_msg">匯入將覆蓋目前本機全部記錄，確定繼續？</string>
     <string name="setting_clear_all">清空本機全部資料</string>
