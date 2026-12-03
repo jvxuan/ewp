@@ -112,6 +112,17 @@ class ItemRepository(private val dao: ItemDao, private val metaDao: CatMetaDao) 
         }
     }
 
+    /** 兜底置顶：每个分类若没有置顶的未完成条目，则把该分类首条未完成条目置顶（对齐 H5 ensurePinnedPerCategory）。 */
+    suspend fun ensurePinnedPerCategory() {
+        val all = dao.allActive()
+        all.groupBy { it.kind to it.category }.forEach { (_, rows) ->
+            val hasPin = rows.any { it.pinned && !it.done }
+            if (!hasPin) {
+                rows.firstOrNull { !it.done }?.let { dao.upsert(it.copy(pinned = true)) }
+            }
+        }
+    }
+
     suspend fun softDelete(id: String) = dao.softDelete(id, now())
 
     suspend fun restore(item: ItemEntity) {

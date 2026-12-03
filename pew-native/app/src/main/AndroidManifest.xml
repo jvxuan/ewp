@@ -45,5 +45,9 @@
         <activity
             android:name=".SponsorActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".PolicyActivity"
+            android:exported="false" />
     </application>
 </manifest>

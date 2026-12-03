@@ -123,7 +123,10 @@ class MainActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        lifecycleScope.launch { repository.pruneExpiredDone() }
+        lifecycleScope.launch {
+            repository.pruneExpiredDone()
+            repository.ensurePinnedPerCategory()
+        }
     }
 
     private fun applyTitle() {

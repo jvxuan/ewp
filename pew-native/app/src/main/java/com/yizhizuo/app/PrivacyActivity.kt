@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SwitchCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
@@ -18,11 +17,7 @@ class PrivacyActivity : BaseActivity() {
         findViewById<ImageButton>(R.id.btn_back).setOnClickListener { finish() }
 
         findViewById<LinearLayout>(R.id.privacy_policy_row)?.setOnClickListener {
-            AlertDialog.Builder(this)
-                .setTitle(R.string.setting_privacy)
-                .setMessage(R.string.privacy_summary)
-                .setPositiveButton(R.string.confirm, null)
-                .show()
+            startActivity(android.content.Intent(this, PolicyActivity::class.java))
         }
 
         val switch = findViewById<SwitchCompat>(R.id.analytics_switch)
