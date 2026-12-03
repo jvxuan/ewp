@@ -50,6 +50,7 @@ class ItemAdapter(
         val locked = sortMode && (item.pinned || item.done)
 
         holder.index.text = (position + 1).toString()
+        holder.index.visibility = if (item.done) View.GONE else View.VISIBLE
 
         // 总览隐藏勾选；排序态下可排序条目隐藏勾选，锁定条目保留。
         val showCheck = when {

@@ -26,7 +26,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var repository: ItemRepository
     private lateinit var adapter: ItemAdapter
-    private lateinit var emptyView: View
+    private lateinit var emptyView: TextView
     private lateinit var topTitle: TextView
     private lateinit var catBar: LinearLayout
 
@@ -189,6 +189,7 @@ class MainActivity : AppCompatActivity() {
     private fun renderList() {
         val rows = visibleRows()
         adapter.submit(rows, currentFilter == ALL_CAT, sortMode)
+        emptyView.text = if (currentFilter == ALL_CAT) getString(R.string.empty) else getString(R.string.empty_cat)
         emptyView.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
         renderSortBar(rows)
     }
