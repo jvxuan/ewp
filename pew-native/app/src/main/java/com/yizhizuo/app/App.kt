@@ -20,16 +20,12 @@ class App : Application() {
         }
     }
 
-    /** 未捕获异常落盘到 filesDir/crash.txt，便于无设备环境下取证；随后转默认处理器。 */
+    /** 未捕获异常落盘到 filesDir 与外部公共目录 crash.txt；随后转默认处理器。 */
     private fun installCrashHandler() {
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             runCatching {
-                val trace = android.util.Log.getStackTraceString(throwable)
-                filesDir.resolve("crash.txt").writeText(
-                    "thread=${thread.name}\n$trace",
-                    Charsets.UTF_8
-                )
+                CrashReport.record(this@App, throwable)
             }
             previous?.uncaughtException(thread, throwable)
         }

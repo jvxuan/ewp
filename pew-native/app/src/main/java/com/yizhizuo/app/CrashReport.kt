@@ -16,10 +16,15 @@ object CrashReport {
     fun record(context: Context, throwable: Throwable): String {
         val trace = Log.getStackTraceString(throwable)
         val stamp = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
+        val body = "\n===== $stamp =====\n$trace\n"
         runCatching {
-            val file = File(context.filesDir, "crash.txt")
-            val existing = if (file.exists()) file.readText(Charsets.UTF_8) else ""
-            file.writeText("$existing\n===== $stamp =====\n$trace\n", Charsets.UTF_8)
+            listOfNotNull(
+                File(context.filesDir, "crash.txt"),
+                context.getExternalFilesDir(null)?.let { File(it, "crash.txt") }
+            ).forEach { file ->
+                val existing = if (file.exists()) file.readText(Charsets.UTF_8) else ""
+                file.writeText("$existing$body", Charsets.UTF_8)
+            }
         }
         return trace
     }
