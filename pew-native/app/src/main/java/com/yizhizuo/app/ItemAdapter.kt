@@ -101,6 +101,7 @@ class ItemAdapter(
         } else {
             holder.moveCtrl.visibility = View.GONE
             val bg = when {
+                item.done -> R.drawable.card_bg_done
                 overview -> R.drawable.card_bg_overview
                 position == 0 -> R.drawable.card_bg_first
                 else -> R.drawable.card_bg

@@ -53,6 +53,7 @@
     <string name="setting_trash">回收站</string>
     <string name="setting_sponsor">赞助支持</string>
     <string name="setting_privacy">隐私保护</string>
+    <string name="setting_policy">隐私政策</string>
     <string name="setting_about">关于</string>
     <string name="about_desc">一款个人记事助理\n记录支付 / 执行 / 工作的待办事项\n突出首要\n（数据保存在本机，离线可用）</string>
     <string name="about_meta">开源仓库：github.com/jvxuan/pew</string>

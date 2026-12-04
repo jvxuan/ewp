@@ -60,7 +60,7 @@
                 android:layout_weight="1"
                 android:textSize="14sp"
                 android:textColor="@color/text"
-                android:text="@string/setting_privacy" />
+                android:text="@string/setting_policy" />
 
             <ImageView
                 android:layout_width="18dp"

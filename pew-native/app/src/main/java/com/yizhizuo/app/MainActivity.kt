@@ -384,7 +384,7 @@ class MainActivity : BaseActivity() {
         )
         if (selected) {
             if (key == ALL_CAT) {
-                view.background = getDrawable(R.drawable.btn_primary)
+                view.background = getDrawable(R.drawable.cat_item_all_active)
                 name.setTextColor(getColor(R.color.panel))
                 icon.imageTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.panel))
             } else {
