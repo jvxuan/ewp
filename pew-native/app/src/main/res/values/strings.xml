@@ -9,7 +9,7 @@
     <string name="title">标题</string>
     <string name="body">内容</string>
     <string name="category">分类</string>
-    <string name="pinned">首要置顶</string>
+    <string name="pinned">首要</string>
     <string name="save">保存</string>
     <string name="delete">删除</string>
     <string name="back">返回</string>
@@ -55,7 +55,10 @@
     <string name="setting_privacy">隐私保护</string>
     <string name="setting_policy">隐私政策</string>
     <string name="setting_about">关于</string>
-    <string name="about_desc">一款个人记事助理\n记录支付 / 执行 / 工作的待办事项\n突出首要\n（数据保存在本机，离线可用）</string>
+    <string name="about_desc">一款个人记事助理
+记录支付 / 执行 / 工作的待办事项
+突出首要</string>
+    <string name="about_note">（数据保存在本机，离线可用）</string>
     <string name="about_meta">开源仓库：github.com/jvxuan/pew</string>
     <string name="about_version">版本</string>
     <string name="backup_export_all">导出全部数据（JSON）</string>
@@ -74,6 +77,8 @@
     <string name="lang_zh">简体中文</string>
     <string name="lang_zh_tw">繁體中文</string>
     <string name="lang_en">English</string>
+    <string name="lang_zh_s">简体</string>
+    <string name="lang_tw_s">繁體</string>
     <string name="privacy_summary">PEW 是一款本地待办与记录工具，不要求注册账号。你录入的内容仅保存在本机；在你同意后，仅会上传匿名使用统计（不含条目文字）。请阅读并同意隐私政策后继续使用。</string>
     <string name="consent_agree">同意并继续</string>
     <string name="consent_decline">拒绝</string>

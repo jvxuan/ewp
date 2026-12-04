@@ -23,7 +23,7 @@
         android:autoLink="web"
         android:linksClickable="true" />
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/addr_copy"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

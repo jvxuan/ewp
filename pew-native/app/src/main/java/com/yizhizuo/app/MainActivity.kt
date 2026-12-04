@@ -186,7 +186,7 @@ class MainActivity : BaseActivity() {
     }
 
     private fun buildSettingsRows() {
-        addSettingRow(R.drawable.ic_set_language, R.string.setting_language) { showLangPicker() }
+        addLangRow()
         addSettingRow(R.drawable.ic_set_navorder, R.string.setting_navOrder) { showNavOrderPicker() }
         addSettingRow(R.drawable.ic_set_backup, R.string.setting_backup) {
             startActivity(Intent(this, BackupActivity::class.java))
@@ -244,6 +244,68 @@ class MainActivity : BaseActivity() {
         settingsList.addView(row)
     }
 
+    /** 语言行：内嵌三语直选按钮，选中黑底白字。 */
+    private fun addLangRow() {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            background = getDrawable(R.drawable.input_box)
+            val hPad = dp(16)
+            setPadding(hPad, dp(14), hPad, dp(14))
+            val lp = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            lp.bottomMargin = dp(10)
+            layoutParams = lp
+        }
+        val icon = ImageView(this).apply {
+            setImageResource(R.drawable.ic_set_language)
+            layoutParams = LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(8) }
+        }
+        val label = TextView(this).apply {
+            text = getString(R.string.setting_language)
+            textSize = 14f
+            setTextColor(getColor(R.color.text))
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        val group = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+        }
+        val opts = listOf(
+            LangPrefs.KEY_ZH to R.string.lang_zh_s,
+            LangPrefs.KEY_ZH_TW to R.string.lang_tw_s,
+            LangPrefs.KEY_EN to R.string.lang_en
+        )
+        opts.forEachIndexed { i, (key, res) ->
+            val active = LangPrefs.current == key
+            val b = TextView(this).apply {
+                text = getString(res)
+                textSize = 13f
+                setTextColor(if (active) getColor(R.color.panel) else getColor(R.color.muted))
+                background = getDrawable(if (active) R.drawable.lang_opt_active else R.drawable.lang_opt_inactive)
+                setPadding(dp(10), dp(5), dp(10), dp(5))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { if (i > 0) marginStart = dp(6) }
+                setOnClickListener {
+                    lifecycleScope.launch {
+                        PrefsStore.saveLang(this@MainActivity, key)
+                        LangPrefs.current = key
+                        recreate()
+                    }
+                }
+            }
+            group.addView(b)
+        }
+        row.addView(icon)
+        row.addView(label)
+        row.addView(group)
+        settingsList.addView(row)
+    }
+
     private fun showLangPicker() {
         val keys = listOf(LangPrefs.KEY_SYSTEM, LangPrefs.KEY_ZH, LangPrefs.KEY_ZH_TW, LangPrefs.KEY_EN)
         val labels = listOf(
@@ -274,13 +336,23 @@ class MainActivity : BaseActivity() {
             val keys = PrefsStore.loadNavOrder(this@MainActivity).toMutableList()
             val dialog = android.app.Dialog(this@MainActivity)
             dialog.setContentView(R.layout.nav_order_dialog)
+            dialog.window?.apply {
+                setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+                val lp = attributes
+                lp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT
+                lp.height = (resources.displayMetrics.heightPixels * 0.6f).toInt()
+                lp.gravity = android.view.Gravity.BOTTOM
+                attributes = lp
+            }
             val list = dialog.findViewById<LinearLayout>(R.id.no_list)
 
             renderNavOrderRows(list, keys)
 
-            dialog.findViewById<Button>(R.id.no_done).setOnClickListener {
+            dialog.findViewById<ImageButton>(R.id.no_close).setOnClickListener { dialog.dismiss() }
+            dialog.findViewById<androidx.appcompat.widget.AppCompatButton>(R.id.no_done).setOnClickListener {
                 lifecycleScope.launch {
                     PrefsStore.saveNavOrder(this@MainActivity, keys)
+                    applyNavOrder(findViewById(R.id.bottom_nav))
                 }
                 dialog.dismiss()
             }
@@ -291,12 +363,12 @@ class MainActivity : BaseActivity() {
     private fun renderNavOrderRows(list: LinearLayout, keys: MutableList<String>) {
         list.removeAllViews()
         keys.forEachIndexed { idx, key ->
-            val row = LayoutInflater.from(this).inflate(R.layout.cm_item, list, false)
-            row.findViewById<TextView>(R.id.cm_name).text = navLabel(key)
-            row.findViewById<ImageButton>(R.id.cm_up).isEnabled = idx > 0
-            row.findViewById<ImageButton>(R.id.cm_down).isEnabled = idx < keys.size - 1
-            row.findViewById<ImageButton>(R.id.cm_up).setOnClickListener { moveNavItem(keys, list, idx, -1) }
-            row.findViewById<ImageButton>(R.id.cm_down).setOnClickListener { moveNavItem(keys, list, idx, 1) }
+            val row = LayoutInflater.from(this).inflate(R.layout.nav_order_item, list, false)
+            row.findViewById<TextView>(R.id.no_name).text = navLabel(key)
+            row.findViewById<ImageButton>(R.id.no_up).isEnabled = idx > 0
+            row.findViewById<ImageButton>(R.id.no_down).isEnabled = idx < keys.size - 1
+            row.findViewById<ImageButton>(R.id.no_up).setOnClickListener { moveNavItem(keys, list, idx, -1) }
+            row.findViewById<ImageButton>(R.id.no_down).setOnClickListener { moveNavItem(keys, list, idx, 1) }
             list.addView(row)
         }
     }
@@ -481,6 +553,10 @@ class MainActivity : BaseActivity() {
         b.setPadding(dp(14), dp(9), dp(14), dp(9))
         b.minHeight = dp(36)
         b.gravity = android.view.Gravity.CENTER
+        b.layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply { marginStart = dp(6) }
         b.setOnClickListener { commitSort() }
         return b
     }
@@ -547,7 +623,7 @@ class MainActivity : BaseActivity() {
             setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
             val lp = attributes
             lp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT
-            lp.height = android.view.WindowManager.LayoutParams.WRAP_CONTENT
+            lp.height = (resources.displayMetrics.heightPixels * 0.72f).toInt()
             lp.gravity = android.view.Gravity.BOTTOM
             attributes = lp
         }

@@ -27,15 +27,17 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btn_save"
             android:layout_width="wrap_content"
-            android:layout_height="36dp"
+            android:layout_height="34dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
             android:background="@drawable/btn_primary"
             android:textColor="@color/panel"
             android:textSize="13sp"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:text="@string/save" />
     </LinearLayout>
 
@@ -102,14 +104,28 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:background="@drawable/input_box"
-                android:padding="10dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
                 android:layout_marginTop="12dp">
 
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switch_pinned"
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/pinned" />
+                    android:text="@string/pinned"
+                    android:textSize="15sp"
+                    android:textColor="@color/text" />
+
+                <CheckBox
+                    android:id="@+id/check_pinned"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginStart="8dp"
+                    android:buttonTint="@color/pinned_check_tint"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
@@ -130,12 +146,19 @@
         android:paddingTop="10dp"
         android:paddingBottom="14dp">
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btn_delete"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/btn_normal"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:background="@drawable/btn_danger_soft"
             android:textColor="@color/danger"
+            android:textSize="14sp"
             android:text="@string/delete" />
     </LinearLayout>
 </LinearLayout>

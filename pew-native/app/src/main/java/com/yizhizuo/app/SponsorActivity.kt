@@ -35,6 +35,15 @@ class SponsorActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sponsor)
 
+        window?.apply {
+            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+            val lp = attributes
+            lp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT
+            lp.height = (resources.displayMetrics.heightPixels * 0.72f).toInt()
+            lp.gravity = android.view.Gravity.BOTTOM
+            attributes = lp
+        }
+
         findViewById<android.widget.ImageButton>(R.id.btn_back).setOnClickListener { finish() }
 
         body = findViewById(R.id.sp_body)

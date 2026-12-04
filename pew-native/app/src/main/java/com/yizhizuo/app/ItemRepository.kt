@@ -190,9 +190,21 @@ class ItemRepository(private val dao: ItemDao, private val metaDao: CatMetaDao) 
         }
     }
 
-    /** 分类顺序落库：按传入列表顺序写入 sortOrder。 */
+    /** 分类顺序落库：按传入列表顺序写入 sortOrder；缺失元数据行补齐，保留原有自定义/退役标记。 */
     suspend fun persistCatOrder(kind: String, cats: List<String>) {
-        cats.forEachIndexed { i, c -> metaDao.updateOrder(kind, c, i) }
+        val existing = metaDao.list(kind).associateBy { it.catId }
+        cats.forEachIndexed { i, c ->
+            val old = existing[c]
+            metaDao.upsert(
+                CatMetaEntity(
+                    kind = kind,
+                    catId = c,
+                    custom = old?.custom ?: false,
+                    retired = old?.retired ?: false,
+                    sortOrder = i
+                )
+            )
+        }
     }
 
     /** 排序模式：交换相邻两条记录的次序。 */

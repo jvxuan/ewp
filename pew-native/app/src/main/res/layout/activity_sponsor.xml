@@ -3,32 +3,31 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/bg">
+    android:background="@drawable/drawer_bg">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:background="@color/panel"
-        android:paddingStart="12dp"
-        android:paddingEnd="16dp">
-
-        <ImageButton
-            android:id="@+id/btn_back"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:background="@android:color/transparent"
-            android:src="@drawable/ic_back"
-            android:contentDescription="@string/back" />
+        android:paddingStart="18dp"
+        android:paddingEnd="14dp">
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:textSize="18sp"
+            android:textSize="16sp"
             android:textColor="@color/text"
             android:text="@string/setting_sponsor" />
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/ic_close"
+            android:contentDescription="@string/cancel" />
     </LinearLayout>
 
     <ScrollView
@@ -68,7 +67,7 @@
                 android:orientation="horizontal"
                 android:layout_marginBottom="14dp">
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/sp_tab_wechat"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -81,7 +80,7 @@
                     android:textColor="@color/muted"
                     android:minHeight="0dp" />
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/sp_tab_alipay"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -94,7 +93,7 @@
                     android:textColor="@color/muted"
                     android:minHeight="0dp" />
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/sp_tab_intl"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

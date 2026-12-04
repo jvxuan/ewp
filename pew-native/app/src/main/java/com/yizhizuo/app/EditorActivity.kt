@@ -2,11 +2,11 @@ package com.yizhizuo.app
 
 import android.os.Bundle
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.widget.SwitchCompat
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -32,7 +32,7 @@ class EditorActivity : BaseActivity() {
             val bodyInput = findViewById<EditText>(R.id.input_body)
             val picker = findViewById<LinearLayout>(R.id.cat_picker)
             catName = findViewById(R.id.cat_picker_name)
-            val pinnedSwitch = findViewById<SwitchCompat>(R.id.switch_pinned)
+            val pinnedSwitch = findViewById<CheckBox>(R.id.check_pinned)
             val kind = intent.getStringExtra(EXTRA_KIND) ?: MainActivity.KIND_TODO
 
             if (kind == MainActivity.KIND_TODO) {
