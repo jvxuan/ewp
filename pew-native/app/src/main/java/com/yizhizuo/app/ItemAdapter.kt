@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.CheckBox
 import android.widget.ImageButton
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 
 class ItemAdapter(
@@ -71,10 +72,10 @@ class ItemAdapter(
 
         if (item.done) {
             holder.title.paintFlags = holder.title.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
-            holder.title.setTextColor(ctx.getColor(R.color.muted))
+            holder.title.setTextColor(ContextCompat.getColor(ctx, R.color.muted))
         } else {
             holder.title.paintFlags = holder.title.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
-            holder.title.setTextColor(ctx.getColor(R.color.text))
+            holder.title.setTextColor(ContextCompat.getColor(ctx, R.color.text))
         }
 
         // 排序态：非锁定显示上下箭头，黄边框；锁定保持默认。

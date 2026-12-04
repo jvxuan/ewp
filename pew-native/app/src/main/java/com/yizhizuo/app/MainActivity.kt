@@ -48,61 +48,65 @@ class MainActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        try {
+            setContentView(R.layout.activity_main)
 
-        repository = ItemRepository(AppDb.get(this).itemDao(), AppDb.get(this).catMetaDao())
+            repository = ItemRepository(AppDb.get(this).itemDao(), AppDb.get(this).catMetaDao())
 
-        val list = findViewById<RecyclerView>(R.id.list)
-        list.layoutManager = LinearLayoutManager(this)
-        adapter = ItemAdapter(
-            onClick = { openEditor(it.id) },
-            onToggleDone = { item, checked ->
-                lifecycleScope.launch { repository.toggleDone(item, checked) }
-            },
-            onMove = { id, dir -> moveRow(id, dir) }
-        )
-        list.adapter = adapter
-
-        emptyView = findViewById(R.id.empty_view)
-        topTitle = findViewById(R.id.top_title)
-        catBar = findViewById(R.id.cat_bar)
-        sortBar = findViewById(R.id.sort_bar)
-
-        findViewById<ImageButton>(R.id.btn_add).setOnClickListener {
-            startActivity(
-                Intent(this, EditorActivity::class.java)
-                    .putExtra(EditorActivity.EXTRA_KIND, currentKind)
-                    .putExtra(EditorActivity.EXTRA_CATEGORY, currentFilter)
+            val list = findViewById<RecyclerView>(R.id.list)
+            list.layoutManager = LinearLayoutManager(this)
+            adapter = ItemAdapter(
+                onClick = { openEditor(it.id) },
+                onToggleDone = { item, checked ->
+                    lifecycleScope.launch { repository.toggleDone(item, checked) }
+                },
+                onMove = { id, dir -> moveRow(id, dir) }
             )
-        }
-        findViewById<ImageButton>(R.id.btn_manage).setOnClickListener {
-            openCatManager()
-        }
+            list.adapter = adapter
 
-        val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
-        nav.setOnItemSelectedListener { item ->
-            if (item.itemId == R.id.nav_settings) {
-                startActivity(Intent(this, SettingsActivity::class.java))
-                return@setOnItemSelectedListener false
+            emptyView = findViewById(R.id.empty_view)
+            topTitle = findViewById(R.id.top_title)
+            catBar = findViewById(R.id.cat_bar)
+            sortBar = findViewById(R.id.sort_bar)
+
+            findViewById<ImageButton>(R.id.btn_add).setOnClickListener {
+                startActivity(
+                    Intent(this, EditorActivity::class.java)
+                        .putExtra(EditorActivity.EXTRA_KIND, currentKind)
+                        .putExtra(EditorActivity.EXTRA_CATEGORY, currentFilter)
+                )
             }
-            resetSort()
-            currentKind = when (item.itemId) {
-                R.id.nav_todo -> KIND_TODO
-                R.id.nav_note -> KIND_NOTE
-                R.id.nav_work -> KIND_WORK
-                else -> KIND_TODO
+            findViewById<ImageButton>(R.id.btn_manage).setOnClickListener {
+                openCatManager()
             }
-            currentFilter = ALL_CAT
+
+            val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
+            nav.setOnItemSelectedListener { item ->
+                if (item.itemId == R.id.nav_settings) {
+                    startActivity(Intent(this, SettingsActivity::class.java))
+                    return@setOnItemSelectedListener false
+                }
+                resetSort()
+                currentKind = when (item.itemId) {
+                    R.id.nav_todo -> KIND_TODO
+                    R.id.nav_note -> KIND_NOTE
+                    R.id.nav_work -> KIND_WORK
+                    else -> KIND_TODO
+                }
+                currentFilter = ALL_CAT
+                applyTitle()
+                refresh()
+                nav.selectedItemId = item.itemId
+                true
+            }
+
             applyTitle()
+            applyNavOrder(nav)
             refresh()
-            nav.selectedItemId = item.itemId
-            true
+            checkConsent()
+        } catch (t: Throwable) {
+            CrashReport.showDialog(this, t)
         }
-
-        applyTitle()
-        applyNavOrder(nav)
-        refresh()
-        checkConsent()
     }
 
     private fun checkConsent() {
