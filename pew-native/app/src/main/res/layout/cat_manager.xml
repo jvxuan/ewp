@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="18dp"
-    android:background="@color/panel">
+    android:paddingStart="18dp"
+    android:paddingEnd="18dp"
+    android:paddingTop="18dp"
+    android:paddingBottom="24dp"
+    android:background="@drawable/drawer_bg">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,12 +21,12 @@
             android:layout_weight="1"
             android:textSize="16sp"
             android:textColor="@color/text"
-            android:text="@string/action_manage" />
+            android:text="@string/cat_manage" />
 
         <ImageButton
             android:id="@+id/cm_close"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
             android:background="@android:color/transparent"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/cancel" />
@@ -42,25 +45,25 @@
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:background="@drawable/input_box"
-            android:padding="10dp"
+            android:padding="9dp"
             android:textSize="14sp"
-            android:hint="@string/category" />
+            android:hint="@string/ph_new_cat" />
 
         <Button
             android:id="@+id/cm_add"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:background="@drawable/btn_normal"
-            android:textColor="@color/text"
+            android:background="@drawable/btn_primary"
+            android:textColor="@color/panel"
             android:text="@string/add" />
     </LinearLayout>
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginTop="14dp">
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:maxHeight="320dp">
 
         <LinearLayout
             android:id="@+id/cm_list"
@@ -68,4 +71,13 @@
             android:layout_height="wrap_content"
             android:orientation="vertical" />
     </ScrollView>
+
+    <Button
+        android:id="@+id/cm_done"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/btn_normal"
+        android:textColor="@color/text"
+        android:text="@string/sort_done" />
 </LinearLayout>

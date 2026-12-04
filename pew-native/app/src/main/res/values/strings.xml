@@ -33,6 +33,8 @@
     <string name="cancel">取消</string>
     <string name="card_untitled">无标题</string>
     <string name="action_manage">管理分类</string>
+    <string name="cat_manage">分类管理</string>
+    <string name="ph_new_cat">输入新分类名称</string>
     <string name="common_coming_soon">开发中..</string>
     <string name="sort_adjust">调整排序</string>
     <string name="sort_cancel">取消</string>

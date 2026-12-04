@@ -4,8 +4,12 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:paddingTop="10dp"
-    android:paddingBottom="10dp">
+    android:background="@drawable/cm_item_bg"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="11dp"
+    android:paddingBottom="11dp"
+    android:layout_marginBottom="8dp">
 
     <TextView
         android:id="@+id/cm_name"
@@ -17,32 +21,32 @@
 
     <ImageButton
         android:id="@+id/cm_up"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:background="@android:color/transparent"
         android:src="@drawable/ic_arrow_up"
         android:contentDescription="@string/sort_adjust" />
 
     <ImageButton
         android:id="@+id/cm_down"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:background="@android:color/transparent"
         android:src="@drawable/ic_arrow_down"
         android:contentDescription="@string/sort_adjust" />
 
     <ImageButton
         android:id="@+id/cm_rename"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:background="@android:color/transparent"
         android:src="@drawable/ic_edit"
-        android:contentDescription="@string/action_manage" />
+        android:contentDescription="@string/action_rename" />
 
     <ImageButton
         android:id="@+id/cm_del"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:background="@android:color/transparent"
         android:src="@drawable/ic_trash"
         android:contentDescription="@string/delete" />

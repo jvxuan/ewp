@@ -543,10 +543,19 @@ class MainActivity : BaseActivity() {
     private fun openCatManager() {
         val dialog = Dialog(this)
         dialog.setContentView(R.layout.cat_manager)
+        dialog.window?.apply {
+            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+            val lp = attributes
+            lp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT
+            lp.height = android.view.WindowManager.LayoutParams.WRAP_CONTENT
+            lp.gravity = android.view.Gravity.BOTTOM
+            attributes = lp
+        }
         val list = dialog.findViewById<LinearLayout>(R.id.cm_list)
         val input = dialog.findViewById<EditText>(R.id.cm_input)
 
         dialog.findViewById<ImageButton>(R.id.cm_close).setOnClickListener { dialog.dismiss() }
+        dialog.findViewById<Button>(R.id.cm_done).setOnClickListener { dialog.dismiss() }
 
         var pool: List<String> = catPool()
 
