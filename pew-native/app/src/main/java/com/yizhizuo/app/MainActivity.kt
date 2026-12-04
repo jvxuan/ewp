@@ -106,6 +106,14 @@ class MainActivity : BaseActivity() {
             checkConsent()
         } catch (t: Throwable) {
             CrashReport.showDialog(this, t)
+            val fallback = android.widget.TextView(this).apply {
+                text = "启动出错：\n" + android.util.Log.getStackTraceString(t).take(1500)
+                setTextIsSelectable(true)
+                setPadding(60, 160, 60, 60)
+                setTextColor(0xff0d0d0d.toInt())
+                textSize = 13f
+            }
+            setContentView(fallback)
         }
     }
 
