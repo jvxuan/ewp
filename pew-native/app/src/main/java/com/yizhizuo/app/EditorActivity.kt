@@ -3,6 +3,7 @@ package com.yizhizuo.app
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.widget.SwitchCompat
@@ -92,7 +93,7 @@ class EditorActivity : BaseActivity() {
                 }
             }
 
-            findViewById<Button>(R.id.btn_back).setOnClickListener { finish() }
+            findViewById<ImageButton>(R.id.btn_back).setOnClickListener { finish() }
         } catch (t: Throwable) {
             CrashReport.showDialog(this, t)
         }
