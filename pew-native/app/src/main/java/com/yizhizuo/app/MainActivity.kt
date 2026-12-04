@@ -96,7 +96,6 @@ class MainActivity : BaseActivity() {
                 currentFilter = ALL_CAT
                 applyTitle()
                 refresh()
-                nav.selectedItemId = item.itemId
                 true
             }
 
@@ -140,7 +139,8 @@ class MainActivity : BaseActivity() {
             repository.pruneExpiredDone()
             repository.ensurePinnedPerCategory()
         }
-        findViewById<BottomNavigationView>(R.id.bottom_nav).selectedItemId = navItemId(currentKind)
+        findViewById<BottomNavigationView>(R.id.bottom_nav).menu
+            .findItem(navItemId(currentKind))?.isChecked = true
     }
 
     private fun applyTitle() {
@@ -182,12 +182,13 @@ class MainActivity : BaseActivity() {
             }
             menu.add(android.view.Menu.NONE, R.id.nav_settings, order.size, R.string.nav_settings)
                 .setIcon(R.drawable.ic_tab_settings)
-            nav.selectedItemId = navItemId(currentKind)
+            nav.menu.findItem(navItemId(currentKind))?.isChecked = true
         }
     }
 
     private fun refresh() {
         collectJob?.cancel()
+        collectJob = null
         collectJob = lifecycleScope.launch {
             repository.observeActive(currentKind).collectLatest { rows ->
                 active = rows
