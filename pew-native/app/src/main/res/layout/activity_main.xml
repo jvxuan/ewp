@@ -47,6 +47,7 @@
         android:background="@color/border" />
 
     <LinearLayout
+        android:id="@+id/home_pane"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -97,6 +98,22 @@
                 android:visibility="gone" />
         </FrameLayout>
     </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/settings_pane"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/settings_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp" />
+    </ScrollView>
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav"

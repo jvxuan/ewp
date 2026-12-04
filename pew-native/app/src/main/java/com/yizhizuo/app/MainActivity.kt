@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -34,6 +35,11 @@ class MainActivity : BaseActivity() {
     private var active: List<ItemEntity> = emptyList()
     private var catPool: List<String> = emptyList()
     private var collectJob: Job? = null
+    private var isSettings = false
+
+    private lateinit var homePane: LinearLayout
+    private lateinit var settingsPane: ScrollView
+    private lateinit var settingsList: LinearLayout
 
     private var sortMode = false
     private var sortSnapshot: Map<String, Int?> = emptyMap()
@@ -68,6 +74,11 @@ class MainActivity : BaseActivity() {
             topTitle = findViewById(R.id.top_title)
             catBar = findViewById(R.id.cat_bar)
             sortBar = findViewById(R.id.sort_bar)
+            homePane = findViewById(R.id.home_pane)
+            settingsPane = findViewById(R.id.settings_pane)
+            settingsList = findViewById(R.id.settings_list)
+
+            buildSettingsRows()
 
             findViewById<ImageButton>(R.id.btn_add).setOnClickListener {
                 startActivity(
@@ -83,9 +94,11 @@ class MainActivity : BaseActivity() {
             val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
             nav.setOnItemSelectedListener { item ->
                 if (item.itemId == R.id.nav_settings) {
-                    startActivity(Intent(this, SettingsActivity::class.java))
-                    return@setOnItemSelectedListener false
+                    isSettings = true
+                    switchPane()
+                    return@setOnItemSelectedListener true
                 }
+                isSettings = false
                 resetSort()
                 currentKind = when (item.itemId) {
                     R.id.nav_todo -> KIND_TODO
@@ -96,12 +109,14 @@ class MainActivity : BaseActivity() {
                 currentFilter = ALL_CAT
                 applyTitle()
                 refresh()
+                switchPane()
                 true
             }
 
             applyTitle()
             applyNavOrder(nav)
             refresh()
+            switchPane()
             checkConsent()
         } catch (t: Throwable) {
             CrashReport.showDialog(this, t)
@@ -139,8 +154,25 @@ class MainActivity : BaseActivity() {
             repository.pruneExpiredDone()
             repository.ensurePinnedPerCategory()
         }
-        findViewById<BottomNavigationView>(R.id.bottom_nav).menu
-            .findItem(navItemId(currentKind))?.isChecked = true
+        val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
+        val id = if (isSettings) R.id.nav_settings else navItemId(currentKind)
+        nav.menu.findItem(id)?.isChecked = true
+    }
+
+    private fun switchPane() {
+        homePane.visibility = if (isSettings) View.GONE else View.VISIBLE
+        settingsPane.visibility = if (isSettings) View.VISIBLE else View.GONE
+        val addBtn = findViewById<ImageButton>(R.id.btn_add)
+        val manageBtn = findViewById<ImageButton>(R.id.btn_manage)
+        if (isSettings) {
+            topTitle.setText(R.string.nav_settings)
+            addBtn.visibility = View.GONE
+            manageBtn.visibility = View.GONE
+        } else {
+            applyTitle()
+            addBtn.visibility = View.VISIBLE
+            manageBtn.visibility = View.VISIBLE
+        }
     }
 
     private fun applyTitle() {
@@ -151,6 +183,129 @@ class MainActivity : BaseActivity() {
                 else -> R.string.nav_todo
             }
         )
+    }
+
+    private fun buildSettingsRows() {
+        addSettingRow(R.drawable.ic_set_language, R.string.setting_language) { showLangPicker() }
+        addSettingRow(R.drawable.ic_set_navorder, R.string.setting_navOrder) { showNavOrderPicker() }
+        addSettingRow(R.drawable.ic_set_backup, R.string.setting_backup) {
+            startActivity(Intent(this, BackupActivity::class.java))
+        }
+        addSettingRow(R.drawable.ic_set_trash, R.string.setting_trash) {
+            startActivity(Intent(this, TrashActivity::class.java))
+        }
+        addSettingRow(R.drawable.ic_set_sponsor, R.string.setting_sponsor) {
+            startActivity(Intent(this, SponsorActivity::class.java))
+        }
+        addSettingRow(R.drawable.ic_set_privacy, R.string.setting_privacy) {
+            startActivity(Intent(this, PrivacyActivity::class.java))
+        }
+        addSettingRow(R.drawable.ic_set_about, R.string.setting_about) {
+            startActivity(Intent(this, AboutActivity::class.java))
+        }
+    }
+
+    private fun addSettingRow(iconRes: Int, labelRes: Int, action: () -> Unit) {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            background = getDrawable(R.drawable.input_box)
+            val hPad = dp(16)
+            setPadding(hPad, dp(14), hPad, dp(14))
+            val lp = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            lp.bottomMargin = dp(10)
+            layoutParams = lp
+            setOnClickListener { action() }
+        }
+        val icon = ImageView(this).apply {
+            setImageResource(iconRes)
+            layoutParams = LinearLayout.LayoutParams(dp(20), dp(20)).apply {
+                marginEnd = dp(8)
+            }
+        }
+        val label = TextView(this).apply {
+            text = getString(labelRes)
+            textSize = 14f
+            setTextColor(getColor(R.color.text))
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        val arrow = ImageView(this).apply {
+            setImageResource(R.drawable.ic_arrow_down)
+            rotation = -90f
+            imageTintList = android.content.res.ColorStateList.valueOf(0xffb8b8b8.toInt())
+            layoutParams = LinearLayout.LayoutParams(dp(18), dp(18))
+        }
+        row.addView(icon)
+        row.addView(label)
+        row.addView(arrow)
+        settingsList.addView(row)
+    }
+
+    private fun showLangPicker() {
+        val keys = listOf(LangPrefs.KEY_SYSTEM, LangPrefs.KEY_ZH, LangPrefs.KEY_ZH_TW, LangPrefs.KEY_EN)
+        val labels = listOf(
+            getString(R.string.lang_system), getString(R.string.lang_zh),
+            getString(R.string.lang_zh_tw), getString(R.string.lang_en)
+        )
+        AlertDialog.Builder(this)
+            .setTitle(R.string.setting_language)
+            .setItems(labels.toTypedArray()) { _, which ->
+                val chosen = keys[which]
+                lifecycleScope.launch {
+                    PrefsStore.saveLang(this@MainActivity, chosen)
+                    LangPrefs.current = chosen
+                    recreate()
+                }
+            }
+            .show()
+    }
+
+    private fun navLabel(key: String): String = when (key) {
+        "note" -> getString(R.string.nav_note)
+        "work" -> getString(R.string.nav_work)
+        else -> getString(R.string.nav_todo)
+    }
+
+    private fun showNavOrderPicker() {
+        lifecycleScope.launch {
+            val keys = PrefsStore.loadNavOrder(this@MainActivity).toMutableList()
+            val dialog = android.app.Dialog(this@MainActivity)
+            dialog.setContentView(R.layout.nav_order_dialog)
+            val list = dialog.findViewById<LinearLayout>(R.id.no_list)
+
+            renderNavOrderRows(list, keys)
+
+            dialog.findViewById<Button>(R.id.no_done).setOnClickListener {
+                lifecycleScope.launch {
+                    PrefsStore.saveNavOrder(this@MainActivity, keys)
+                }
+                dialog.dismiss()
+            }
+            dialog.show()
+        }
+    }
+
+    private fun renderNavOrderRows(list: LinearLayout, keys: MutableList<String>) {
+        list.removeAllViews()
+        keys.forEachIndexed { idx, key ->
+            val row = LayoutInflater.from(this).inflate(R.layout.cm_item, list, false)
+            row.findViewById<TextView>(R.id.cm_name).text = navLabel(key)
+            row.findViewById<ImageButton>(R.id.cm_up).isEnabled = idx > 0
+            row.findViewById<ImageButton>(R.id.cm_down).isEnabled = idx < keys.size - 1
+            row.findViewById<ImageButton>(R.id.cm_up).setOnClickListener { moveNavItem(keys, list, idx, -1) }
+            row.findViewById<ImageButton>(R.id.cm_down).setOnClickListener { moveNavItem(keys, list, idx, 1) }
+            list.addView(row)
+        }
+    }
+
+    private fun moveNavItem(keys: MutableList<String>, list: LinearLayout, idx: Int, dir: Int) {
+        val j = idx + dir
+        if (j < 0 || j >= keys.size) return
+        val t = keys[idx]; keys[idx] = keys[j]; keys[j] = t
+        renderNavOrderRows(list, keys)
     }
 
     private fun navItemId(key: String): Int = when (key) {
@@ -182,7 +337,8 @@ class MainActivity : BaseActivity() {
             }
             menu.add(android.view.Menu.NONE, R.id.nav_settings, order.size, R.string.nav_settings)
                 .setIcon(R.drawable.ic_tab_settings)
-            nav.menu.findItem(navItemId(currentKind))?.isChecked = true
+            val selId = if (isSettings) R.id.nav_settings else navItemId(currentKind)
+            nav.menu.findItem(selId)?.isChecked = true
         }
     }
 
