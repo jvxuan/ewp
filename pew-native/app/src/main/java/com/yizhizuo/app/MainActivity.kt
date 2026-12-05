@@ -351,6 +351,7 @@ class MainActivity : BaseActivity() {
             val keys = PrefsStore.loadNavOrder(this@MainActivity).toMutableList()
             val dialog = android.app.Dialog(this@MainActivity)
             dialog.setContentView(R.layout.nav_order_dialog)
+            dialog.setCanceledOnTouchOutside(true)
             dialog.window?.apply {
                 setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
                 setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT,
@@ -639,6 +640,7 @@ class MainActivity : BaseActivity() {
     private fun openCatManager() {
         val dialog = Dialog(this)
         dialog.setContentView(R.layout.cat_manager)
+        dialog.setCanceledOnTouchOutside(true)
         dialog.window?.apply {
             setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
             val lp = attributes

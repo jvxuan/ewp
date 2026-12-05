@@ -143,6 +143,7 @@ class EditorActivity : BaseActivity() {
             val candidates = repository.orderedCatPool(kind)
             val dlg = android.app.Dialog(this@EditorActivity)
             dlg.setContentView(R.layout.cat_picker_dialog)
+            dlg.setCanceledOnTouchOutside(true)
             dlg.window?.apply {
                 setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
                 val lp = attributes
