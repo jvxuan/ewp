@@ -1,14 +1,16 @@
 package com.yizhizuo.app
 
 import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
@@ -93,20 +95,34 @@ class EditorActivity : BaseActivity() {
                     MainActivity.KIND_WORK -> R.string.modal_del_work
                     else -> R.string.modal_del_todo
                 }
-                val dlg = AlertDialog.Builder(this)
-                    .setTitle(titleRes)
-                    .setMessage(R.string.modal_del_confirm)
-                    .setNegativeButton(R.string.cancel, null)
-                    .setPositiveButton(R.string.delete) { _, _ ->
-                        lifecycleScope.launch {
-                            repository.softDelete(target.id)
-                            Toast.makeText(this@EditorActivity, R.string.toast_deleted, Toast.LENGTH_SHORT).show()
-                            finish()
-                        }
+                val dlg = android.app.Dialog(this)
+                dlg.setContentView(R.layout.dialog_modal)
+                dlg.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(0x00000000))
+                dlg.window?.setLayout(
+                    android.view.WindowManager.LayoutParams.MATCH_PARENT,
+                    android.view.WindowManager.LayoutParams.WRAP_CONTENT
+                )
+                dlg.window?.attributes?.horizontalMargin = 0.08f
+                val title = dlg.findViewById<TextView>(R.id.modal_title)
+                val msg = dlg.findViewById<TextView>(R.id.modal_msg)
+                val cancel = dlg.findViewById<Button>(R.id.modal_cancel)
+                val ok = dlg.findViewById<Button>(R.id.modal_ok)
+                title.setText(titleRes)
+                msg.visibility = android.view.View.VISIBLE
+                msg.setText(R.string.modal_del_confirm)
+                ok.setText(R.string.delete)
+                ok.background = getDrawable(R.drawable.btn_danger)
+                ok.setTextColor(getColor(R.color.panel))
+                cancel.setOnClickListener { dlg.dismiss() }
+                ok.setOnClickListener {
+                    lifecycleScope.launch {
+                        repository.softDelete(target.id)
+                        Toast.makeText(this@EditorActivity, R.string.toast_deleted, Toast.LENGTH_SHORT).show()
+                        finish()
                     }
-                    .show()
-                dlg.getButton(AlertDialog.BUTTON_POSITIVE)
-                    .setTextColor(ContextCompat.getColor(this, R.color.danger))
+                    dlg.dismiss()
+                }
+                dlg.show()
             }
 
             findViewById<ImageButton>(R.id.btn_back).setOnClickListener { finish() }
@@ -122,14 +138,36 @@ class EditorActivity : BaseActivity() {
     private fun openCatPicker(kind: String) {
         lifecycleScope.launch {
             val candidates = repository.orderedCatPool(kind)
-            val labels = candidates.map { CatLabels.label(this@EditorActivity, it) }.toTypedArray()
-            AlertDialog.Builder(this@EditorActivity)
-                .setTitle(R.string.category)
-                .setItems(labels) { _, which ->
-                    selectedCat = candidates[which]
+            val dlg = android.app.Dialog(this@EditorActivity)
+            dlg.setContentView(R.layout.cat_picker_dialog)
+            dlg.window?.apply {
+                setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+                val lp = attributes
+                lp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT
+                lp.height = (resources.displayMetrics.heightPixels * 0.6f).toInt()
+                lp.gravity = android.view.Gravity.BOTTOM
+                attributes = lp
+            }
+            val list = dlg.findViewById<LinearLayout>(R.id.cp_list)
+            candidates.forEach { c ->
+                val row = LayoutInflater.from(this@EditorActivity)
+                    .inflate(R.layout.cp_item, list, false)
+                row.findViewById<TextView>(R.id.cp_name).text = CatLabels.label(this@EditorActivity, c)
+                val active = c == selectedCat
+                row.background = getDrawable(
+                    if (active) R.drawable.cp_item_bg_active else R.drawable.cm_item_bg
+                )
+                row.findViewById<ImageView>(R.id.cp_check).visibility =
+                    if (active) View.VISIBLE else View.GONE
+                row.setOnClickListener {
+                    selectedCat = c
                     refreshCatLabel()
+                    dlg.dismiss()
                 }
-                .show()
+                list.addView(row)
+            }
+            dlg.findViewById<Button>(R.id.cp_close).setOnClickListener { dlg.dismiss() }
+            dlg.show()
         }
     }
 

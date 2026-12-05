@@ -81,13 +81,11 @@
 
     <androidx.appcompat.widget.AppCompatCheckBox
         android:id="@+id/chk_done"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
-        android:scaleX="0.72"
-        android:scaleY="0.72"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
         android:layout_marginStart="2dp"
         android:minWidth="0dp"
         android:minHeight="0dp"
         android:padding="0dp"
-        app:buttonTint="@color/chk_tint" />
+        android:button="@drawable/chk_button" />
 </LinearLayout>

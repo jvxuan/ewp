@@ -339,8 +339,9 @@ class MainActivity : BaseActivity() {
             dialog.setContentView(R.layout.nav_order_dialog)
             dialog.window?.apply {
                 setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+                setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT,
+                    android.view.WindowManager.LayoutParams.WRAP_CONTENT)
                 val lp = attributes
-                lp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT
                 lp.height = (resources.displayMetrics.heightPixels * 0.6f).toInt()
                 lp.gravity = android.view.Gravity.BOTTOM
                 attributes = lp
@@ -366,10 +367,14 @@ class MainActivity : BaseActivity() {
         keys.forEachIndexed { idx, key ->
             val row = LayoutInflater.from(this).inflate(R.layout.nav_order_item, list, false)
             row.findViewById<TextView>(R.id.no_name).text = navLabel(key)
-            row.findViewById<ImageButton>(R.id.no_up).isEnabled = idx > 0
-            row.findViewById<ImageButton>(R.id.no_down).isEnabled = idx < keys.size - 1
-            row.findViewById<ImageButton>(R.id.no_up).setOnClickListener { moveNavItem(keys, list, idx, -1) }
-            row.findViewById<ImageButton>(R.id.no_down).setOnClickListener { moveNavItem(keys, list, idx, 1) }
+            val up = row.findViewById<ImageButton>(R.id.no_up)
+            val down = row.findViewById<ImageButton>(R.id.no_down)
+            up.isEnabled = idx > 0
+            down.isEnabled = idx < keys.size - 1
+            up.alpha = if (idx > 0) 1f else 0.35f
+            down.alpha = if (idx < keys.size - 1) 1f else 0.35f
+            up.setOnClickListener { moveNavItem(keys, list, idx, -1) }
+            down.setOnClickListener { moveNavItem(keys, list, idx, 1) }
             list.addView(row)
         }
     }
@@ -634,35 +639,35 @@ class MainActivity : BaseActivity() {
         dialog.findViewById<ImageButton>(R.id.cm_close).setOnClickListener { dialog.dismiss() }
         dialog.findViewById<Button>(R.id.cm_done).setOnClickListener { dialog.dismiss() }
 
-        var pool: List<String> = catPool()
+        val pool = catPool().toMutableList()
 
-        fun moveCat(cats: List<String>, idx: Int, dir: Int) {
+        fun moveCat(idx: Int, dir: Int) {
             val j = idx + dir
-            if (j < 0 || j >= cats.size) return
-            val swapped = cats.toMutableList().apply {
-                val t = this[idx]; this[idx] = this[j]; this[j] = t
-            }
-            pool = swapped
+            if (j < 0 || j >= pool.size) return
+            val t = pool[idx]; pool[idx] = pool[j]; pool[j] = t
             renderList()
             lifecycleScope.launch {
-                repository.persistCatOrder(currentKind, swapped)
+                repository.persistCatOrder(currentKind, pool.toList())
                 refresh()
             }
         }
 
         fun renderList() {
             list.removeAllViews()
-            val cats = pool
-            cats.forEachIndexed { idx, c ->
+            pool.forEachIndexed { idx, c ->
                 val row = LayoutInflater.from(this)
                     .inflate(R.layout.cm_item, list, false)
                 row.findViewById<TextView>(R.id.cm_name).text = CatLabels.label(this, c)
-                row.findViewById<ImageButton>(R.id.cm_up).isEnabled = idx > 0
-                row.findViewById<ImageButton>(R.id.cm_down).isEnabled = idx < cats.size - 1
-                row.findViewById<ImageButton>(R.id.cm_up).setOnClickListener { moveCat(cats, idx, -1) }
-                row.findViewById<ImageButton>(R.id.cm_down).setOnClickListener { moveCat(cats, idx, 1) }
+                val up = row.findViewById<ImageButton>(R.id.cm_up)
+                val down = row.findViewById<ImageButton>(R.id.cm_down)
+                up.isEnabled = idx > 0
+                down.isEnabled = idx < pool.size - 1
+                up.alpha = if (idx > 0) 1f else 0.35f
+                down.alpha = if (idx < pool.size - 1) 1f else 0.35f
+                up.setOnClickListener { moveCat(idx, -1) }
+                down.setOnClickListener { moveCat(idx, 1) }
                 row.findViewById<ImageButton>(R.id.cm_rename).setOnClickListener { renameCat(c) }
-                row.findViewById<ImageButton>(R.id.cm_del).setOnClickListener { deleteCat(c, cats) }
+                row.findViewById<ImageButton>(R.id.cm_del).setOnClickListener { deleteCat(c, pool.toList()) }
                 list.addView(row)
             }
         }
@@ -678,13 +683,15 @@ class MainActivity : BaseActivity() {
             lifecycleScope.launch {
                 repository.addCustomCat(currentKind, name)
                 input.setText("")
-                pool = repository.orderedCatPool(currentKind)
+                pool.clear()
+                pool.addAll(repository.orderedCatPool(currentKind))
                 refresh(); renderList()
             }
         }
 
         lifecycleScope.launch {
-            pool = repository.orderedCatPool(currentKind)
+            pool.clear()
+            pool.addAll(repository.orderedCatPool(currentKind))
             renderList()
         }
         renderList()

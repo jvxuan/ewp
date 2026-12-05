@@ -3,10 +3,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="@color/panel"
+    android:background="@drawable/card_bg"
     android:padding="13dp"
-    android:layout_marginBottom="10dp"
-    android:elevation="1dp">
+    android:layout_marginBottom="10dp">
 
     <TextView
         android:id="@+id/trash_title"
@@ -30,21 +29,36 @@
         android:layout_marginTop="10dp"
         android:gravity="end">
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btn_restore"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:stateListAnimator="@null"
+            android:background="@drawable/btn_row_normal"
+            android:textColor="@color/text"
             android:textSize="13sp"
-            android:minHeight="36dp"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:text="@string/trash_restore" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btn_forever"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="13sp"
-            android:minHeight="36dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:stateListAnimator="@null"
+            android:background="@drawable/btn_danger_outline"
             android:textColor="@color/danger"
+            android:textSize="13sp"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:layout_marginStart="8dp"
             android:text="@string/trash_forever" />
     </LinearLayout>

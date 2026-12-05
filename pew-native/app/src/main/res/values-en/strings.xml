@@ -31,6 +31,7 @@
     <string name="toast_saved">Saved</string>
     <string name="confirm">OK</string>
     <string name="cancel">Cancel</string>
+    <string name="choose_cat">Choose category</string>
     <string name="modal_del_confirm">Are you sure you want to delete this record? This cannot be undone.</string>
     <string name="modal_del_todo">Delete todo</string>
     <string name="modal_del_note">Delete note</string>

@@ -21,33 +21,37 @@
 
     <ImageButton
         android:id="@+id/cm_up"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
         android:background="@android:color/transparent"
+        android:tint="@color/muted"
         android:src="@drawable/ic_arrow_up"
         android:contentDescription="@string/sort_adjust" />
 
     <ImageButton
         android:id="@+id/cm_down"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
         android:background="@android:color/transparent"
+        android:tint="@color/muted"
         android:src="@drawable/ic_arrow_down"
         android:contentDescription="@string/sort_adjust" />
 
     <ImageButton
         android:id="@+id/cm_rename"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
         android:background="@android:color/transparent"
+        android:tint="@color/muted"
         android:src="@drawable/ic_edit"
         android:contentDescription="@string/action_rename" />
 
     <ImageButton
         android:id="@+id/cm_del"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
         android:background="@android:color/transparent"
+        android:tint="@color/danger"
         android:src="@drawable/ic_trash"
         android:contentDescription="@string/delete" />
 </LinearLayout>
