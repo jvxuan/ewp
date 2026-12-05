@@ -86,11 +86,27 @@ class EditorActivity : BaseActivity() {
             }
 
             findViewById<Button>(R.id.btn_delete).setOnClickListener {
-                lifecycleScope.launch {
-                    existing?.let { repository.softDelete(it.id) }
-                    Toast.makeText(this@EditorActivity, R.string.toast_deleted, Toast.LENGTH_SHORT).show()
-                    finish()
+                val target = existing
+                if (target == null) { finish(); return@setOnClickListener }
+                val titleRes = when (kind) {
+                    MainActivity.KIND_NOTE -> R.string.modal_del_note
+                    MainActivity.KIND_WORK -> R.string.modal_del_work
+                    else -> R.string.modal_del_todo
                 }
+                val dlg = AlertDialog.Builder(this)
+                    .setTitle(titleRes)
+                    .setMessage(R.string.modal_del_confirm)
+                    .setNegativeButton(R.string.cancel, null)
+                    .setPositiveButton(R.string.delete) { _, _ ->
+                        lifecycleScope.launch {
+                            repository.softDelete(target.id)
+                            Toast.makeText(this@EditorActivity, R.string.toast_deleted, Toast.LENGTH_SHORT).show()
+                            finish()
+                        }
+                    }
+                    .show()
+                dlg.getButton(AlertDialog.BUTTON_POSITIVE)
+                    .setTextColor(ContextCompat.getColor(this, R.color.danger))
             }
 
             findViewById<ImageButton>(R.id.btn_back).setOnClickListener { finish() }

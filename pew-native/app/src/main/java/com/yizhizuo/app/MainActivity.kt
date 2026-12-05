@@ -92,6 +92,7 @@ class MainActivity : BaseActivity() {
             }
 
             val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
+            nav.itemIconTintList = null
             nav.setOnItemSelectedListener { item ->
                 if (item.itemId == R.id.nav_settings) {
                     isSettings = true
@@ -641,10 +642,11 @@ class MainActivity : BaseActivity() {
             val swapped = cats.toMutableList().apply {
                 val t = this[idx]; this[idx] = this[j]; this[j] = t
             }
+            pool = swapped
+            renderList()
             lifecycleScope.launch {
                 repository.persistCatOrder(currentKind, swapped)
-                pool = swapped
-                refresh(); renderList()
+                refresh()
             }
         }
 
@@ -691,27 +693,38 @@ class MainActivity : BaseActivity() {
 
     private fun renameCat(from: String) {
         val current = CatLabels.label(this, from)
-        val input = EditText(this).apply { setText(current); setPadding(dp(14), dp(10), dp(14), dp(10)) }
-        AlertDialog.Builder(this)
-            .setTitle(R.string.modal_rename_cat)
-            .setView(input)
-            .setPositiveButton(R.string.confirm) { _, _ ->
-                val to = input.text.toString().trim()
-                if (to.isBlank()) { toast(R.string.toast_name_empty); return@setPositiveButton }
-                if (to == from || to == current) return@setPositiveButton
-                if (catPool().any { it == to || CatLabels.label(this, it) == to }) {
-                    toast(R.string.toast_cat_exists); return@setPositiveButton
-                }
-                lifecycleScope.launch {
-                    repository.renameCategory(currentKind, from, to)
-                    repository.renameCatMeta(currentKind, from, to)
-                    if (currentFilter == from) currentFilter = to
-                    toast(R.string.toast_renamed)
-                    refresh()
-                }
+        val dlg = Dialog(this)
+        dlg.setContentView(R.layout.dialog_modal)
+        dlg.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(0x00000000))
+        dlg.window?.setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT,
+            android.view.WindowManager.LayoutParams.WRAP_CONTENT)
+        dlg.window?.attributes?.horizontalMargin = 0.08f
+        val title = dlg.findViewById<TextView>(R.id.modal_title)
+        val input = dlg.findViewById<EditText>(R.id.modal_input)
+        val cancel = dlg.findViewById<Button>(R.id.modal_cancel)
+        val ok = dlg.findViewById<Button>(R.id.modal_ok)
+        title.setText(R.string.modal_rename_cat)
+        input.visibility = View.VISIBLE
+        input.setText(current)
+        input.setSelection(current.length)
+        cancel.setOnClickListener { dlg.dismiss() }
+        ok.setOnClickListener {
+            val to = input.text.toString().trim()
+            if (to.isBlank()) { toast(R.string.toast_name_empty); return@setOnClickListener }
+            if (to == from || to == current) { dlg.dismiss(); return@setOnClickListener }
+            if (catPool().any { it == to || CatLabels.label(this, it) == to }) {
+                toast(R.string.toast_cat_exists); return@setOnClickListener
             }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+            lifecycleScope.launch {
+                repository.renameCategory(currentKind, from, to)
+                repository.renameCatMeta(currentKind, from, to)
+                if (currentFilter == from) currentFilter = to
+                toast(R.string.toast_renamed)
+                refresh()
+            }
+            dlg.dismiss()
+        }
+        dlg.show()
     }
 
     private fun deleteCat(cat: String, cats: List<String>) {

@@ -31,6 +31,11 @@
     <string name="toast_saved">已儲存</string>
     <string name="confirm">確定</string>
     <string name="cancel">取消</string>
+    <string name="modal_del_confirm">確定刪除這條記錄？此操作不可恢復。</string>
+    <string name="modal_del_todo">刪除待辦</string>
+    <string name="modal_del_note">刪除筆記</string>
+    <string name="modal_del_work">刪除工作記錄</string>
+
     <string name="card_untitled">無標題</string>
     <string name="action_manage">管理分類</string>
     <string name="cat_manage">分類管理</string>
