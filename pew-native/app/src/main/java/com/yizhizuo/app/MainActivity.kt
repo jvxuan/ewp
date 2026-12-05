@@ -655,13 +655,14 @@ class MainActivity : BaseActivity() {
         dialog.findViewById<ImageButton>(R.id.cm_close).setOnClickListener { dialog.dismiss() }
         dialog.findViewById<Button>(R.id.cm_done).setOnClickListener { dialog.dismiss() }
 
-        val pool = catPool().toMutableList()
+        val pool = (catPool.ifEmpty { catPool() }).toMutableList()
+        var redraw: () -> Unit = {}
 
         fun moveCat(idx: Int, dir: Int) {
             val j = idx + dir
             if (j < 0 || j >= pool.size) return
             val t = pool[idx]; pool[idx] = pool[j]; pool[j] = t
-            renderList()
+            redraw()
             lifecycleScope.launch {
                 repository.persistCatOrder(currentKind, pool.toList())
                 refresh()
@@ -687,6 +688,7 @@ class MainActivity : BaseActivity() {
                 list.addView(row)
             }
         }
+        redraw = { renderList() }
 
         dialog.findViewById<Button>(R.id.cm_add).setOnClickListener {
             val name = input.text.toString().trim()
