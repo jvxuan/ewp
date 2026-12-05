@@ -112,12 +112,14 @@ class ItemRepository(private val dao: ItemDao, private val metaDao: CatMetaDao) 
         }
     }
 
-    /** 兜底置顶：每个分类若没有置顶的未完成条目，则把该分类首条未完成条目置顶（对齐 H5 ensurePinnedPerCategory）。 */
+    /** 兜底置顶：每个分类若没有置顶的未完成条目，则把该分类首条未完成条目置顶；同分类多个首要时只保留第一条（清理历史/导入遗留的双首要）。 */
     suspend fun ensurePinnedPerCategory() {
         val all = dao.allActive()
         all.groupBy { it.kind to it.category }.forEach { (_, rows) ->
-            val hasPin = rows.any { it.pinned && !it.done }
-            if (!hasPin) {
+            val pinned = rows.filter { it.pinned && !it.done }
+            if (pinned.size > 1) {
+                pinned.drop(1).forEach { dao.upsert(it.copy(pinned = false)) }
+            } else if (pinned.isEmpty()) {
                 rows.firstOrNull { !it.done }?.let { dao.upsert(it.copy(pinned = true)) }
             }
         }
