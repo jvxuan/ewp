@@ -62,9 +62,7 @@
     <string name="setting_privacy">隱私保護</string>
     <string name="setting_policy">隱私政策</string>
     <string name="setting_about">關於</string>
-    <string name="about_desc">一款個人記事助理
-記錄支付 / 執行 / 工作的待辦事項
-突出首要</string>
+    <string name="about_desc">一款個人記事助理\n記錄支付 / 執行 / 工作的待辦事項\n突出首要</string>
     <string name="about_note">（資料保存在本機，離線可用）</string>
     <string name="about_meta">開源倉庫：github.com/jvxuan/pew</string>
     <string name="about_version">版本</string>

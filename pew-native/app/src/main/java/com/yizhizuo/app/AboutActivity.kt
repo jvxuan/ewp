@@ -20,6 +20,6 @@ class AboutActivity : BaseActivity() {
             packageManager.getPackageInfo(packageName, 0).versionName ?: ""
         } catch (_: Exception) { "" }
         findViewById<TextView>(R.id.about_version).text =
-            "${getString(R.string.about_version)}：$version"
+            "${getString(R.string.about_version)}: $version"
     }
 }
