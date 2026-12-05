@@ -94,7 +94,7 @@ with priorities highlighted</string>
     <string name="analytics_off">Off</string>
     <string name="analytics_toast_on">Data collection enabled</string>
     <string name="analytics_toast_off">Data collection disabled</string>
-    <string name="analytics_desc">Only anonymous device and version info is collected, no note text; nothing is uploaded when off.</string>
+    <string name="analytics_desc">When on, only anonymous device and version info (OS, browser, screen, language, app version) is sent; no page visits or item counts are recorded, and no note or todo text is included. When off, no usage data is uploaded.</string>
     <string name="setting_analytics">Data collection</string>
     <string name="sponsor_thanks_main">Thanks for using PEW. If it helps, </string>
     <string name="sponsor_thanks_cta">buy me a coffee ☕</string>

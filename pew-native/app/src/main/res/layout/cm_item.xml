@@ -7,8 +7,8 @@
     android:background="@drawable/cm_item_bg"
     android:paddingStart="12dp"
     android:paddingEnd="12dp"
-    android:paddingTop="11dp"
-    android:paddingBottom="11dp"
+    android:paddingTop="9dp"
+    android:paddingBottom="9dp"
     android:layout_marginBottom="8dp">
 
     <TextView
@@ -21,8 +21,8 @@
 
     <ImageButton
         android:id="@+id/cm_up"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:background="@android:color/transparent"
         android:tint="@color/muted"
         android:src="@drawable/ic_arrow_up"
@@ -30,8 +30,8 @@
 
     <ImageButton
         android:id="@+id/cm_down"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:background="@android:color/transparent"
         android:tint="@color/muted"
         android:src="@drawable/ic_arrow_down"
@@ -39,8 +39,8 @@
 
     <ImageButton
         android:id="@+id/cm_rename"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:background="@android:color/transparent"
         android:tint="@color/muted"
         android:src="@drawable/ic_edit"
@@ -48,8 +48,8 @@
 
     <ImageButton
         android:id="@+id/cm_del"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:background="@android:color/transparent"
         android:tint="@color/danger"
         android:src="@drawable/ic_trash"

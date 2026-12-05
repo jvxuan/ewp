@@ -47,6 +47,10 @@ class EditorActivity : BaseActivity() {
             val itemId = intent.getStringExtra(EXTRA_ID)
             val presetCategory = intent.getStringExtra(EXTRA_CATEGORY)
 
+            val btnDelete = findViewById<Button>(R.id.btn_delete)
+            // 新增记录尚无对象可删，底部不显示删除按钮
+            btnDelete.visibility = if (itemId != null) View.VISIBLE else View.GONE
+
             if (itemId != null) {
                 lifecycleScope.launch {
                     existing = repository.findById(itemId)
@@ -105,18 +109,21 @@ class EditorActivity : BaseActivity() {
                     android.view.WindowManager.LayoutParams.MATCH_PARENT,
                     android.view.WindowManager.LayoutParams.WRAP_CONTENT
                 )
-                dlg.window?.attributes?.horizontalMargin = 0.08f
+                dlg.window?.attributes?.horizontalMargin = 0.10f
                 val title = dlg.findViewById<TextView>(R.id.modal_title)
                 val msg = dlg.findViewById<TextView>(R.id.modal_msg)
                 val cancel = dlg.findViewById<Button>(R.id.modal_cancel)
                 val ok = dlg.findViewById<Button>(R.id.modal_ok)
+                val close = dlg.findViewById<ImageButton>(R.id.modal_close)
                 title.setText(titleRes)
                 msg.visibility = android.view.View.VISIBLE
                 msg.setText(R.string.modal_del_confirm)
                 ok.setText(R.string.delete)
                 ok.background = getDrawable(R.drawable.btn_danger)
                 ok.setTextColor(getColor(R.color.panel))
-                cancel.setOnClickListener { dlg.dismiss() }
+                close.visibility = View.VISIBLE
+                close.setOnClickListener { dlg.dismiss() }
+                cancel.visibility = View.GONE
                 ok.setOnClickListener {
                     lifecycleScope.launch {
                         repository.softDelete(target.id)

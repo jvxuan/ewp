@@ -52,7 +52,6 @@ class TrashActivity : BaseActivity() {
         emptyView = findViewById(R.id.empty_view)
 
         findViewById<android.widget.ImageButton>(R.id.btn_back).setOnClickListener { finish() }
-        findViewById<TextView>(R.id.btn_empty).setOnClickListener { confirmEmptyTrash() }
 
         renderChips()
         refresh()
@@ -64,10 +63,11 @@ class TrashActivity : BaseActivity() {
         kinds.forEach { (kind, labelRes) ->
             val tv = TextView(this).apply {
                 setText(labelRes)
-                textSize = 13f
+                textSize = 14f
                 gravity = android.view.Gravity.CENTER
-                val pad = (10 * resources.displayMetrics.density).toInt()
-                setPadding(pad, 10, pad, 10)
+                val padH = (14 * resources.displayMetrics.density).toInt()
+                val padV = (11 * resources.displayMetrics.density).toInt()
+                setPadding(padH, padV, padH, padV)
                 setOnClickListener {
                     currentKind = kind
                     renderChips(); refresh()
@@ -84,7 +84,7 @@ class TrashActivity : BaseActivity() {
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
-            lp.marginEnd = 8
+            lp.marginEnd = 10
             bar.addView(tv, lp)
         }
     }

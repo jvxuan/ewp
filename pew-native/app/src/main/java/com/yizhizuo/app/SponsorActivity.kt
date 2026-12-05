@@ -31,6 +31,18 @@ class SponsorActivity : BaseActivity() {
 
     private fun hasIntl() = PAYPAL_URL.isNotEmpty() || KOFI_URL.isNotEmpty()
 
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
+        if (ev.action == android.view.MotionEvent.ACTION_DOWN) {
+            // 弹窗占底部 72%，其上方区域为外部遮罩，点击即关闭
+            val contentTop = (resources.displayMetrics.heightPixels * 0.28f).toInt()
+            if (ev.y < contentTop) {
+                finish()
+                return true
+            }
+        }
+        return super.dispatchTouchEvent(ev)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sponsor)
@@ -88,7 +100,7 @@ class SponsorActivity : BaseActivity() {
     }
 
     private fun setTab(btn: Button, active: Boolean) {
-        btn.background = getDrawable(if (active) R.drawable.btn_primary else R.drawable.btn_normal)
+        btn.background = getDrawable(if (active) R.drawable.btn_primary else R.drawable.sp_tab_normal)
         btn.setTextColor(getColor(if (active) R.color.panel else R.color.muted))
         btn.setTypeface(
             if (active) android.graphics.Typeface.DEFAULT_BOLD else android.graphics.Typeface.DEFAULT
@@ -100,7 +112,7 @@ class SponsorActivity : BaseActivity() {
             setImageResource(res)
             scaleType = ImageView.ScaleType.CENTER_INSIDE
             background = getDrawable(R.drawable.input_box)
-            val pad = dp(1)
+            val pad = dp(12)
             setPadding(pad, pad, pad, pad)
             val lp = LinearLayout.LayoutParams(dp(180), dp(180))
             lp.gravity = Gravity.CENTER

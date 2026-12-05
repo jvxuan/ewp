@@ -93,6 +93,7 @@ class MainActivity : BaseActivity() {
 
             val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
             nav.itemIconTintList = null
+            nav.elevation = 0f
             nav.setOnItemSelectedListener { item ->
                 if (item.itemId == R.id.nav_settings) {
                     isSettings = true
