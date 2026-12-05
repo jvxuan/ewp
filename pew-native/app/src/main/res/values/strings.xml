@@ -94,7 +94,7 @@
     <string name="analytics_off">关闭</string>
     <string name="analytics_toast_on">已开启信息收集</string>
     <string name="analytics_toast_off">已关闭信息收集</string>
-    <string name="analytics_desc">开启后仅上传匿名设备与版本信息（系统、浏览器、屏幕、语言、应用版本），不记录页面访问与条目数量，也不含任何条目文字；关闭则不上报任何使用数据。</string>
+    <string name="analytics_desc">仅收集匿名设备与版本信息，不含条目内容；关闭后不上报任何数据。</string>
     <string name="setting_analytics">信息收集</string>
     <string name="sponsor_thanks_main">感谢你使用 PEW，若觉得有帮助，</string>
     <string name="sponsor_thanks_cta">欢迎请作者喝杯咖啡 ☕</string>

@@ -61,6 +61,9 @@ class EditorActivity : BaseActivity() {
             } else if (!presetCategory.isNullOrBlank() && presetCategory != MainActivity.ALL_CAT) {
                 selectedCat = presetCategory
                 refreshCatLabel()
+            } else {
+                selectedCat = ItemRepository.presetCats(kind).firstOrNull()
+                refreshCatLabel()
             }
 
             picker.setOnClickListener { openCatPicker(kind) }
@@ -71,10 +74,6 @@ class EditorActivity : BaseActivity() {
                 val empty = if (kind == MainActivity.KIND_TODO) title.isBlank() else (title.isBlank() && body.isBlank())
                 if (empty) {
                     Toast.makeText(this, R.string.empty, Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener
-                }
-                if (existing == null && selectedCat.isNullOrBlank()) {
-                    Toast.makeText(this, R.string.toast_cat_empty, Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
                 lifecycleScope.launch {
@@ -148,7 +147,7 @@ class EditorActivity : BaseActivity() {
                 setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
                 val lp = attributes
                 lp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT
-                lp.height = (resources.displayMetrics.heightPixels * 0.6f).toInt()
+                lp.height = android.view.WindowManager.LayoutParams.WRAP_CONTENT
                 lp.gravity = android.view.Gravity.BOTTOM
                 attributes = lp
             }
@@ -171,6 +170,7 @@ class EditorActivity : BaseActivity() {
                 list.addView(row)
             }
             dlg.findViewById<Button>(R.id.cp_close).setOnClickListener { dlg.dismiss() }
+            dlg.findViewById<ImageButton>(R.id.cp_dismiss).setOnClickListener { dlg.dismiss() }
             dlg.show()
         }
     }

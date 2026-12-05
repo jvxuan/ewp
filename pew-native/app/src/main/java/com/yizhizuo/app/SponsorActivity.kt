@@ -37,6 +37,8 @@ class SponsorActivity : BaseActivity() {
 
         window?.apply {
             setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+            addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            setDimAmount(0.45f)
             val lp = attributes
             lp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT
             lp.height = (resources.displayMetrics.heightPixels * 0.72f).toInt()
@@ -98,6 +100,8 @@ class SponsorActivity : BaseActivity() {
             setImageResource(res)
             scaleType = ImageView.ScaleType.CENTER_INSIDE
             background = getDrawable(R.drawable.input_box)
+            val pad = dp(1)
+            setPadding(pad, pad, pad, pad)
             val lp = LinearLayout.LayoutParams(dp(180), dp(180))
             lp.gravity = Gravity.CENTER
             layoutParams = lp

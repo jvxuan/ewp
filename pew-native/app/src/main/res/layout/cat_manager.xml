@@ -56,14 +56,14 @@
             android:minHeight="0dp"
             android:minWidth="0dp"
             android:stateListAnimator="@null"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="9dp"
+            android:paddingBottom="9dp"
             android:layout_marginStart="8dp"
             android:background="@drawable/btn_primary"
             android:textColor="@color/panel"
-            android:textSize="13sp"
+            android:textSize="14sp"
             android:text="@string/add" />
     </LinearLayout>
 

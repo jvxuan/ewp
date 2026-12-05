@@ -356,7 +356,7 @@ class MainActivity : BaseActivity() {
                 setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT,
                     android.view.WindowManager.LayoutParams.WRAP_CONTENT)
                 val lp = attributes
-                lp.height = (resources.displayMetrics.heightPixels * 0.6f).toInt()
+                lp.height = android.view.WindowManager.LayoutParams.WRAP_CONTENT
                 lp.gravity = android.view.Gravity.BOTTOM
                 attributes = lp
             }

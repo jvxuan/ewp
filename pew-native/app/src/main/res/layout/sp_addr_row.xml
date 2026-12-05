@@ -19,9 +19,7 @@
         android:layout_marginEnd="8dp"
         android:textSize="13sp"
         android:lineSpacingExtra="2dp"
-        android:textColor="@color/text"
-        android:autoLink="web"
-        android:linksClickable="true" />
+        android:textColor="@color/text" />
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/addr_copy"
