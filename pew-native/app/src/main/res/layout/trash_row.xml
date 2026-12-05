@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:background="@drawable/card_bg"
     android:padding="13dp"
-    android:layout_marginBottom="10dp">
+    android:layout_marginBottom="8dp">
 
     <TextView
         android:id="@+id/trash_title"
@@ -39,10 +39,10 @@
             android:background="@drawable/btn_row_normal"
             android:textColor="@color/text"
             android:textSize="13sp"
-            android:paddingStart="9dp"
-            android:paddingEnd="9dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="9dp"
+            android:paddingBottom="9dp"
             android:text="@string/trash_restore" />
 
         <androidx.appcompat.widget.AppCompatButton
@@ -55,11 +55,11 @@
             android:background="@drawable/btn_danger_outline"
             android:textColor="@color/danger"
             android:textSize="13sp"
-            android:paddingStart="9dp"
-            android:paddingEnd="9dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
-            android:layout_marginStart="8dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="9dp"
+            android:paddingBottom="9dp"
+            android:layout_marginStart="12dp"
             android:text="@string/trash_forever" />
     </LinearLayout>
 </LinearLayout>

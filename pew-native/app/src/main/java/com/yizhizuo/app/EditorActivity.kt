@@ -73,6 +73,10 @@ class EditorActivity : BaseActivity() {
                     Toast.makeText(this, R.string.empty, Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
+                if (existing == null && selectedCat.isNullOrBlank()) {
+                    Toast.makeText(this, R.string.toast_cat_empty, Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
                 lifecycleScope.launch {
                     repository.save(
                         existing = existing,

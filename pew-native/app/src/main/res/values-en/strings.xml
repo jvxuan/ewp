@@ -49,6 +49,7 @@
     <string name="toast_name_empty">Name cannot be empty</string>
     <string name="toast_cat_exists">This category already exists</string>
     <string name="toast_one_cat">Keep at least one category</string>
+    <string name="toast_cat_empty">Please choose a category</string>
     <string name="toast_renamed">Renamed</string>
     <string name="toast_cat_deleted">Category deleted</string>
     <string name="modal_rename_cat">Rename category</string>

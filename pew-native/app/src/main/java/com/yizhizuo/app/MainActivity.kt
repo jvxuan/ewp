@@ -247,8 +247,8 @@ class MainActivity : BaseActivity() {
 
     /** 语言行：内嵌三语直选按钮，选中黑底白字。 */
     private fun addLangRow() {
-        val row = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
             gravity = android.view.Gravity.CENTER_VERTICAL
             background = getDrawable(R.drawable.input_box)
             val hPad = dp(16)
@@ -260,6 +260,10 @@ class MainActivity : BaseActivity() {
             lp.bottomMargin = dp(10)
             layoutParams = lp
         }
+        val top = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+        }
         val icon = ImageView(this).apply {
             setImageResource(R.drawable.ic_set_language)
             layoutParams = LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(8) }
@@ -270,9 +274,18 @@ class MainActivity : BaseActivity() {
             setTextColor(getColor(R.color.text))
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         }
+        top.addView(icon)
+        top.addView(label)
+
         val group = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = android.view.Gravity.CENTER_VERTICAL
+            val glp = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            glp.topMargin = dp(10)
+            layoutParams = glp
         }
         val opts = listOf(
             LangPrefs.KEY_ZH to R.string.lang_zh_s,
@@ -284,12 +297,14 @@ class MainActivity : BaseActivity() {
             val b = TextView(this).apply {
                 text = getString(res)
                 textSize = 13f
+                gravity = android.view.Gravity.CENTER
                 setTextColor(if (active) getColor(R.color.panel) else getColor(R.color.muted))
                 background = getDrawable(if (active) R.drawable.lang_opt_active else R.drawable.lang_opt_inactive)
                 setPadding(dp(10), dp(5), dp(10), dp(5))
                 layoutParams = LinearLayout.LayoutParams(
+                    0,
                     LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
+                    1f
                 ).apply { if (i > 0) marginStart = dp(6) }
                 setOnClickListener {
                     lifecycleScope.launch {
@@ -301,10 +316,9 @@ class MainActivity : BaseActivity() {
             }
             group.addView(b)
         }
-        row.addView(icon)
-        row.addView(label)
-        row.addView(group)
-        settingsList.addView(row)
+        root.addView(top)
+        root.addView(group)
+        settingsList.addView(root)
     }
 
     private fun showLangPicker() {
@@ -629,7 +643,7 @@ class MainActivity : BaseActivity() {
             setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
             val lp = attributes
             lp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT
-            lp.height = (resources.displayMetrics.heightPixels * 0.72f).toInt()
+            lp.height = android.view.WindowManager.LayoutParams.WRAP_CONTENT
             lp.gravity = android.view.Gravity.BOTTOM
             attributes = lp
         }

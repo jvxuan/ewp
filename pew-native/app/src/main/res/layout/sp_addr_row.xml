@@ -27,6 +27,7 @@
         android:id="@+id/addr_copy"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:stateListAnimator="@null"
         android:background="@drawable/btn_normal"
         android:textSize="12sp"
         android:textColor="@color/text"

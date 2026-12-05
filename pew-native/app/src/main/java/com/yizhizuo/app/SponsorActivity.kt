@@ -88,6 +88,9 @@ class SponsorActivity : BaseActivity() {
     private fun setTab(btn: Button, active: Boolean) {
         btn.background = getDrawable(if (active) R.drawable.btn_primary else R.drawable.btn_normal)
         btn.setTextColor(getColor(if (active) R.color.panel else R.color.muted))
+        btn.setTypeface(
+            if (active) android.graphics.Typeface.DEFAULT_BOLD else android.graphics.Typeface.DEFAULT
+        )
     }
 
     private fun addQr(res: Int) {

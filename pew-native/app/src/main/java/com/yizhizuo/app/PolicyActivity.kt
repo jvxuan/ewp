@@ -52,7 +52,6 @@ class PolicyActivity : BaseActivity() {
             <ul>
             <li>本应用不含社交、私信或公开发布功能；未成年人应在监护人指导下使用。</li>
             </ul>
-            <p>联络邮箱：【待填写】</p>
         """
 
         private const val ZH_TW_HTML = """
@@ -82,7 +81,6 @@ class PolicyActivity : BaseActivity() {
             <ul>
             <li>本應用不含社交、私信或公開發布功能；未成年人應在監護人指導下使用。</li>
             </ul>
-            <p>聯絡信箱：【待填寫】</p>
         """
 
         private const val EN_HTML = """
@@ -112,7 +110,6 @@ class PolicyActivity : BaseActivity() {
             <ul>
             <li>The App has no social, messaging, or public posting features; minors should use it under guardian supervision.</li>
             </ul>
-            <p>Contact email: [to be provided]</p>
         """
     }
 }
