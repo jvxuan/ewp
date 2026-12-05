@@ -120,10 +120,10 @@
 
                 <CheckBox
                     android:id="@+id/check_pinned"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:layout_marginStart="8dp"
-                    android:buttonTint="@color/pinned_check_tint"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="10dp"
+                    android:button="@drawable/pin_button"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp" />
